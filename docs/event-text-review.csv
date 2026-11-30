@@ -1,0 +1,403 @@
+id,tier,old_text,new_text,why
+t1-tokyo-olympics,1,The first Olympic Games in Asia open,The Tokyo Olympics open,riddle: which Games were first in Asia
+t1-i-have-a-dream,1,Martin Luther King Jr. says “I have a dream”,,quotes the speech's own title; names the speaker
+t1-tryst-with-destiny,1,Nehru’s “Tryst with Destiny” speech,,quotes the speech's own title; names the speaker
+t1-zanzibar-war,1,The shortest war in history,The Anglo-Zanzibar War,"riddle (superlative), no name"
+t1-ich-bin-ein-berliner,1,Kennedy says “Ich bin ein Berliner”,,quotes the speech's own title; names the speaker
+t1-bastogne,1,“Nuts!”: the siege of Bastogne,The siege of Bastogne (Battle of the Bulge),led by a quotation
+t1-world-cup-1930,1,The first World Cup final,,"periphrasis, but only one first final"
+t1-valdivia-earthquake,1,The strongest earthquake ever recorded,The Valdivia earthquake,"riddle (superlative), no name"
+t1-fort-sumter,1,The first shots of the American Civil War,,"periphrasis, but Fort Sumter is core knowledge"
+t1-lexington-concord,1,“The shot heard round the world”,The Battles of Lexington and Concord,quotation
+t1-nautilus-north-pole,1,A submarine passes under the North Pole,USS Nautilus passes under the North Pole,generic: any submarine
+t2-raffles-singapore,2,Stamford Raffles founds a British trading post,,Raffles is known for one trading post: Singapore
+t2-alaska-1964,2,The Good Friday earthquake,,"recognised name, though less used than 'Alaska earthquake'"
+t2-leipzig,2,The Battle of the Nations,,"nickname, but the standard alternative name"
+t2-stockton-darlington,2,The first public steam railway opens,,"no proper noun, but unambiguous and well known; allowlisted"
+t2-iron-bridge,2,The world’s first iron bridge opens,,"no proper noun, but unambiguous (the Iron Bridge); allowlisted"
+t3-granada,3,The last Muslim kingdom in Spain surrenders,,"periphrasis, but Granada 1492 is well known"
+t3-warsaw-1920,3,The Miracle on the Vistula,,"nickname, but the standard name for the battle"
+t3-romulus-augustulus,3,The last emperor of the West is deposed,,"periphrasis, but Romulus Augustulus is well known"
+t3-empress-myeongseong,3,Korea’s queen is murdered in her palace,,only one Korean queen murdered in her palace
+t3-chicago-pile-1,3,The first nuclear reactor goes critical,,"no proper noun, but unambiguous (Chicago Pile-1); allowlisted"
+t3-ophir-gold,3,Gold is found at Ophir,,Ophir (NSW) could be confused with the biblical Ophir
+t4-golden-spike,4,The golden spike completes the first transcontinental railroad,,"no proper noun, but unambiguous (Promontory Summit); allowlisted"
+t4-treaty-nanking,4,China signs the treaty ending the First Opium War,,describes the treaty without naming it; well known
+t4-market-garden,4,Operation Market Garden fails at the ‘bridge too far’,,quotes 'a bridge too far' but names the operation
+t4-lanse-aux-meadows,4,Norse explorers camp in North America,,only one confirmed Norse site in North America
+t5-trinity,5,The first atomic bomb is tested,,"no proper noun, but only one first atomic test; allowlisted"
+t5-sutton-hoo,5,An Anglo-Saxon ship burial is unearthed,,Sutton Hoo is the Anglo-Saxon ship burial
+t5-selma,5,‘Bloody Sunday’ on the march from Selma,Bloody Sunday on the Selma to Montgomery march,starts with a quotation mark
+t5-shiroyama,5,The last stand of the samurai,The Battle of Shiroyama (Satsuma Rebellion),allusive ('last stand of the samurai')
+t5-montsegur,5,The Cathars’ last mountain stronghold falls,"The fall of Montségur, the Cathar stronghold",riddle; Quéribus also claims 'last'
+t5-beziers,5,“Kill them all; God will know his own”,The massacre at Béziers (Albigensian Crusade),quotation
+t5-la-rochelle,5,Richelieu starves out the Huguenot stronghold,,Richelieu + Huguenot stronghold = La Rochelle
+t5-toulon,5,A young artillery officer named Bonaparte makes his name,,names Bonaparte; his siege of Toulon is well known
+t5-marengo,5,Napoleon’s narrow victory over the Austrians,The Battle of Marengo (War of the Second Coalition),generic: fits several of Napoleon's battles
+t5-eylau,5,A battle fought in a snowstorm,The Battle of Eylau (War of the Fourth Coalition),generic
+t5-aspern,5,Napoleon’s first defeat in a decade,The Battle of Aspern–Essling (War of the Fifth Coalition),riddle
+t5-vitoria,5,Wellington captures King Joseph’s baggage train,,names Wellington and Joseph's baggage train
+t5-cape-st-vincent,5,Nelson boards two enemy ships in a row,The Battle of Cape St Vincent (French Revolutionary Wars),allusive (Nelson's 'patent bridge')
+t5-leuthen,5,Frederick the Great’s masterpiece,The Battle of Leuthen (Seven Years’ War),allusive
+t5-fontenoy,5,"“Gentlemen of the French Guard, fire first!”",The Battle of Fontenoy (War of the Austrian Succession),quotation
+t5-dettingen,5,The last British king to lead his troops in battle,The Battle of Dettingen (War of the Austrian Succession),riddle (superlative)
+t5-izmail,5,Suvorov storms a Danube fortress,,Suvorov's storming of Izmail is well known
+t5-zeebrugge,5,The raid to block a U-boat base,The Zeebrugge Raid (First World War),generic: Ostend was raided too
+t5-amiens,5,“The black day of the German army”,The Battle of Amiens (Hundred Days Offensive),quotation
+t5-narvik,5,The battles for an iron-ore port,The Battles of Narvik (Norwegian campaign),allusive
+t5-crete,5,The first great airborne invasion,The Battle of Crete (German airborne invasion),generic
+t5-remagen,5,Americans capture a Rhine bridge intact,,the Rhine bridge taken intact is Remagen
+t5-elbe-day,5,American and Soviet soldiers meet,Elbe Day: American and Soviet troops meet,generic: could be any meeting
+t5-spartacus,5,Gladiators break out of their school,Spartacus’s gladiators break out (Third Servile War),no name; allusive
+t5-boudica,5,Boudica burns the first Roman capital of Britain,,names Boudica; 'first Roman capital' pins Colchester
+t5-diocletian,5,An emperor retires to grow cabbages,Emperor Diocletian retires to his palace,riddle (cabbages)
+t5-maldon,5,Vikings defeat the men of Essex,,"Vikings v. Essex = Maldon, well known from the poem"
+t5-benz,5,The first motor car,Karl Benz patents his Motorwagen,no name; 'first motor car' is disputed
+t5-arbroath,5,The Scots tell the pope they will never submit,,describes the Declaration of Arbroath
+t5-newport-rising,5,The Chartists march on a Welsh town,The Newport Rising (Chartists),allusive
+t5-barcelona-1714,5,A Catalan city falls to the Bourbons,The siege of Barcelona (War of the Spanish Succession),allusive
+t5-lissa,5,The first battle of ironclad fleets,The Battle of Lissa (Third Italian War of Independence),riddle; Hampton Roads often called first
+t5-tumu,5,A Ming emperor is captured by the Mongols,,only time a Ming emperor was captured
+t5-macartney,5,Britain’s first embassy to the Qianlong Emperor,,names Qianlong; describes the Macartney Embassy
+t5-47-ronin,5,The forty-seven rōnin avenge their master,,"no proper noun, but unmistakable (Akō incident); allowlisted"
+t5-siege-busan,5,The Japanese invasion of Korea begins,,the Imjin War began at Busan
+t5-batavia,5,The Dutch East India Company builds its capital,,the VOC capital is Batavia
+t5-banda,5,The Dutch conquer the nutmeg islands,,"'nutmeg islands' = Banda, widely known"
+t5-diponegoro,5,A Javanese prince is seized at peace talks,The arrest of Prince Diponegoro (Java War),allusive
+t5-manila-bay,5,"“You may fire when ready, Gridley”",The Battle of Manila Bay (Spanish–American War),quotation
+t5-talikota,5,The fall of Vijayanagara,The Battle of Talikota (fall of Vijayanagara),"ambiguous: mark is the battlefield, not Hampi"
+t5-rani-jhansi,5,The warrior queen of 1857 dies in battle,The Rani of Jhansi dies in battle (Indian Rebellion of 1857),allusive
+t5-champaran,5,Gandhi’s first satyagraha in India,,names Gandhi; Champaran is his first Indian satyagraha
+t5-kandyan,5,The last Sinhalese kingdom falls,The Kandyan Convention ends the Kingdom of Kandy,riddle
+t5-kut,5,A British army surrenders after a 147-day siege,The siege of Kut (Mesopotamian campaign),riddle
+t5-antioch,5,Crusaders take a great Syrian city,The siege of Antioch (First Crusade),generic
+t5-tyre,5,Alexander builds a causeway to an island city,,"Alexander's causeway = Tyre, well known"
+t5-diriyah,5,The first Saudi capital falls,The siege of Diriyah (Ottoman–Wahhabi War),riddle
+t5-riyadh-1902,5,A young exile seizes a mud-brick fort at dawn,Ibn Saud captures Riyadh,riddle
+t5-marib-dam,5,The great dam of Saba bursts,,Saba (Sheba) + great dam = Marib
+t5-merv,5,The Mongols annihilate a great oasis city,The sack of Merv (Mongol invasion of Khwarazm),generic: many oasis cities fell
+t5-yermak,5,Cossacks take the Siberian khanate’s capital,"Yermak takes Qashliq, capital of the Khanate of Sibir",allusive
+t5-mansurah,5,A French king is captured in Egypt,The Battle of Mansurah (Seventh Crusade),riddle; Louis IX was taken at Fariskur
+t5-toba-fushimi,5,The shogun’s army is routed outside the old capital,The Battle of Toba–Fushimi (Boshin War),allusive
+t5-hakodate,5,The short-lived Republic of Ezo falls,,names the Republic of Ezo
+t5-chillianwala,5,A bloody draw with the Sikhs,The Battle of Chillianwala (Second Anglo-Sikh War),generic
+t5-mandalay-palace,5,The last Burmese kings build a new royal city,Mandalay Palace is built (Konbaung dynasty),allusive
+t5-kota-bharu,5,Japan’s first landing of the Pacific war,The Battle of Kota Bharu (Malayan campaign),riddle
+t5-james-brooke,5,An English adventurer becomes a rajah,James Brooke becomes Rajah of Sarawak,riddle
+t5-fei-river,5,A small army routs a huge one on a riverbank,The Battle of Fei River (Eastern Jin vs Former Qin),generic
+t5-ctesiphon-1915,5,The British advance on Baghdad is stopped,The Battle of Ctesiphon (Mesopotamian campaign),allusive
+t5-dorylaeum,5,The First Crusade wins its first battle,The Battle of Dorylaeum (First Crusade),riddle
+t5-didgori,5,Georgia’s “miraculous victory”,The Battle of Didgori (David the Builder),"allusive, quoted epithet"
+t5-gal-vihara,5,Great Buddhas are carved into a granite cliff,The Buddhas of Gal Vihara are carved,generic
+t5-tsingtao,5,Japan takes a German colony in China,,Germany had one colony in China
+t5-abu-klea,5,A British square is broken in the desert,The Battle of Abu Klea (Mahdist War),generic
+t5-bir-hakeim,5,Free French troops hold a desert fort,The Battle of Bir Hakeim (Western Desert campaign),generic
+t5-antananarivo,5,The French take the Merina capital,The French take Antananarivo (Second Madagascar expedition),allusive
+t5-uganda-railway,5,The “Lunatic Express” reaches a swampy depot,Nairobi is founded as a Uganda Railway depot,"allusive, quoted nickname"
+t5-uganda-martyrs,5,Young Christian converts are burned alive,The execution of the Uganda Martyrs,generic
+t5-taleh,5,Britain bombs the Dervish fortress,Britain bombs the Dervish forts (Somaliland campaign),allusive
+t5-amarna,5,A pharaoh builds a new capital for his one god,Akhenaten founds his new capital at Amarna,riddle
+t5-hatshepsut,5,A woman pharaoh builds her terraced temple,Pharaoh Hatshepsut builds her mortuary temple,riddle
+t5-jebel-barkal,5,Kushite kings conquer Egypt,Piye sets out from Jebel Barkal to conquer Egypt,"misleading: mark is Jebel Barkal, not Egypt"
+t5-vegkop,5,Voortrekkers hold off an army from a wagon laager,The Battle of Vegkop (Great Trek),generic: fits Blood River too
+t5-sennar,5,The Funj found a sultanate on the Blue Nile,,names the Funj sultanate
+t5-igbo-ukwu,5,Bronzes are cast in the Niger forest,The Igbo-Ukwu bronzes are cast,generic
+t5-addis-ababa,5,An empress chooses a site for a new capital,Empress Taytu founds Addis Ababa,riddle
+t5-thaba-bosiu,5,Moshoeshoe defends his mountain fortress,,names Moshoeshoe; his fortress is Thaba Bosiu
+t5-shaykan,5,An Egyptian army under a British officer is annihilated,The Battle of Shaykan (Mahdist War),riddle
+t5-pelusium,5,Persia conquers Egypt,The Battle of Pelusium (Cambyses II conquers Egypt),generic: Persia took Egypt more than once
+t5-omar-mukhtar,5,The “Lion of the Desert” is hanged,Omar Mukhtar is hanged,quoted nickname
+t5-djerba,5,An Ottoman fleet routs a Christian armada,The Battle of Djerba (Ottoman–Habsburg wars),generic
+t5-ibn-battuta,5,A young lawyer sets out on a 29-year journey,Ibn Battuta sets out on his travels,riddle
+t5-fetterman,5,Eighty soldiers are lured into an ambush,The Fetterman Fight (Red Cloud’s War),generic
+t5-crater,5,Union miners blow a crater under Confederate lines,,describes the Battle of the Crater
+t5-donner,5,Snowbound emigrants turn to cannibalism,The Donner Party is trapped by snow,no proper noun
+t5-roanoke,5,The Lost Colony,The Roanoke colonists vanish (the Lost Colony),nickname only
+t5-ticonderoga,5,The Green Mountain Boys seize a fort,,the Green Mountain Boys' fort is Ticonderoga
+t5-frank-slide,5,A mountainside buries a mining town,The Frank Slide,generic
+t5-gjoa,5,Amundsen winters on the Northwest Passage,,names Amundsen; Gjøa Haven
+t5-comstock,5,The first great American silver strike,The Comstock Lode is discovered,riddle
+t5-queretaro,5,A Habsburg emperor is shot in Mexico,,the Habsburg emperor of Mexico is Maximilian
+t5-mormon,5,Brigham Young’s pioneers reach their promised valley,,Brigham Young's 'promised valley' is the Salt Lake Valley
+t5-oka,5,A dispute over a golf course becomes an armed standoff,The Oka Crisis,riddle
+t5-blair-mountain,5,The largest armed uprising since the Civil War,The Battle of Blair Mountain (coal miners’ uprising),riddle (superlative)
+t5-tucapel,5,A Mapuche leader defeats the conquistador who owned him,The Battle of Tucapel (Arauco War),riddle
+t5-tuyuti,5,The largest battle in South American history,The Battle of Tuyutí (Paraguayan War),riddle (superlative)
+t5-canudos,5,The army destroys a backlands holy city,The War of Canudos,allusive
+t5-palmares,5,The fall of a kingdom of escaped slaves,"The fall of Palmares, the quilombo of escaped slaves",riddle
+t5-bonampak,5,Maya murals of battle and celebration,The murals of Bonampak are painted,generic
+t5-balboa,5,A European first sees the Pacific from the Americas,Vasco Núñez de Balboa sights the Pacific,riddle
+t5-chan-chan,5,The largest adobe city in the Americas,The Chimú build Chan Chan,riddle (superlative)
+t5-caral,5,One of the oldest cities in the Americas,Caral flourishes (Norte Chico civilisation),generic
+t5-tula,5,The Toltecs raise their stone warriors,,Toltec stone warriors = the Atlantes of Tula
+t5-otumba,5,The conquistadors survive a desperate battle,The Battle of Otumba (Spanish conquest of the Aztecs),generic
+t5-rancagua,5,Chile’s patriots are crushed,The Battle of Rancagua (Chilean War of Independence),generic
+t5-inconfidencia,5,A plot against Portuguese rule in Brazil’s gold country,The Inconfidência Mineira (Tiradentes),allusive
+t5-jose-marti,5,Cuba’s poet of independence dies in his first battle,José Martí dies in his first battle,riddle
+t5-apia-cyclone,5,A cyclone wrecks six warships,The Apia cyclone (Samoan crisis),generic
+t5-parihaka,5,Troops march into a peaceful Māori village,The invasion of Parihaka,allusive
+t5-port-arthur-tas,5,A convict prison opens on a guarded peninsula,The Port Arthur penal settlement opens,generic
+t5-pt-109,5,A future president’s patrol boat is cut in two,John F. Kennedy’s PT-109 is sunk,riddle
+t5-elephant-island,5,Shackleton’s men wait on a rocky island,,Shackleton's men waited on Elephant Island
+t5-orakau,5,“We will fight on for ever”,The Battle of Ōrākau (Invasion of the Waikato),quotation
+t5-nan-madol,5,Islanders build a city of basalt on a reef,Nan Madol is built,riddle
+t6-malta-1565,6,The Knights of St John withstand a great Ottoman siege,,Knights + great Ottoman siege = Malta (README's own example)
+t6-lewes,6,A rebel earl captures the king of England,The Battle of Lewes (Second Barons’ War),riddle
+t6-morgarten,6,Swiss peasants ambush the Habsburg knights,The Battle of Morgarten (Swiss vs Habsburgs),generic: Sempach too
+t6-sempach,6,A Swiss hero gathers the enemy’s spears,The Battle of Sempach (Arnold von Winkelried),riddle
+t6-neva,6,A prince wins his famous name,The Battle of the Neva (Alexander Nevsky),riddle
+t6-ugra,6,Ivan III outstares the Golden Horde,,names Ivan III and the Golden Horde
+t6-cynoscephalae,6,The legion beats the phalanx,The Battle of Cynoscephalae (Second Macedonian War),generic: Pydna too
+t6-aegospotami,6,Sparta wins the Peloponnesian War at a stroke,The Battle of Aegospotami (Peloponnesian War),riddle
+t6-trebia,6,Hannibal’s first great victory in Italy,The Battle of the Trebia (Second Punic War),riddle
+t6-kunersdorf,6,Frederick the Great’s worst defeat,The Battle of Kunersdorf (Seven Years’ War),riddle (superlative)
+t6-camperdown,6,The Dutch fleet is crushed in the North Sea,The Battle of Camperdown (French Revolutionary Wars),generic
+t6-malplaquet,6,The bloodiest battle of the 18th century,The Battle of Malplaquet (War of the Spanish Succession),riddle (superlative)
+t6-gangut,6,Russia’s first great naval victory,The Battle of Gangut (Great Northern War),riddle
+t6-salamanca,6,“Forty thousand men defeated in forty minutes”,The Battle of Salamanca (Peninsular War),quotation
+t6-alma,6,The first battle of the Crimean War,The Battle of the Alma (Crimean War),riddle
+t6-guadalete,6,The Moors win Spain in a single battle,The Battle of Guadalete (Umayyad conquest of Hispania),riddle
+t6-castillon,6,The last battle of the Hundred Years’ War,The Battle of Castillon (Hundred Years’ War),riddle
+t6-nevilles-cross,6,A Scottish king is taken in battle,The Battle of Neville’s Cross (Wars of Scottish Independence),generic
+t6-sedgemoor,6,The last battle fought on English soil,The Battle of Sedgemoor (Monmouth Rebellion),"riddle, and a disputed claim"
+t6-vinegar-hill,6,The United Irishmen make their stand,The Battle of Vinegar Hill (Irish Rebellion of 1798),generic
+t6-orsha,6,Lithuania routs the Muscovites,The Battle of Orsha (Lithuania vs Muscovy),generic
+t6-zenta,6,Prince Eugene destroys an Ottoman army,The Battle of Zenta (Great Turkish War),generic: Eugene beat the Ottomans thrice
+t6-vaslui,6,Stephen the Great’s victory in the fog,The Battle of Vaslui (Stephen the Great vs the Ottomans),allusive
+t6-marignano,6,The Battle of Giants,The Battle of Marignano (Italian Wars),nickname only
+t6-vittorio-veneto,6,Italy’s final victory over Austria-Hungary,The Battle of Vittorio Veneto (First World War),riddle
+t6-caxton,6,The first book printed in English,William Caxton prints the first book in English,no name
+t6-tulip-mania,6,The tulip bubble bursts,,"no proper noun, but unambiguous (tulip mania); allowlisted"
+t6-mappa-mundi,6,The largest surviving medieval world map is drawn,The Hereford Mappa Mundi is drawn,riddle (superlative)
+t6-ashmolean,6,The first public museum in Britain opens,The Ashmolean Museum opens,riddle
+t6-bayeux-tapestry,6,The Norman Conquest is embroidered,,"allusive, but the Bayeux Tapestry is unmistakable"
+t6-chauvet,6,The oldest known cave paintings in France,The Chauvet Cave is painted,riddle (superlative)
+t6-willendorf,6,A limestone figurine is carved in the Danube valley,The Venus of Willendorf is carved,riddle
+t6-gundestrup,6,A silver cauldron is buried in a Danish bog,The Gundestrup cauldron is buried,allusive
+t6-baekgang,6,Japan’s first battle with China,The Battle of Baekgang (Yamato and Baekje vs Tang and Silla),riddle
+t6-poyang,6,The largest naval battle of the Middle Ages,The Battle of Lake Poyang (Zhu Yuanzhang vs Chen Youliang),riddle (superlative)
+t6-sarhu,6,The Manchus rout the Ming,The Battle of Sarhū (Nurhaci vs the Ming),generic
+t6-ningyuan,6,Portuguese cannon stop Nurhaci,,names Nurhaci; his only defeat
+t6-albazin,6,Russia and China fight over the Amur,The siege of Albazin (Qing vs Russian Cossacks),generic
+t6-salsu,6,A Sui invasion army drowns in a river,The Battle of Salsu (Goguryeo–Sui War),allusive
+t6-kawanakajima,6,Two warlords fight on the same plain five times,The Battles of Kawanakajima (Takeda Shingen vs Uesugi Kenshin),riddle
+t6-mikatagahara,6,Tokugawa Ieyasu’s worst defeat,The Battle of Mikatagahara (Takeda Shingen vs Tokugawa Ieyasu),riddle (superlative)
+t6-ichinotani,6,Riders charge down a cliff,The Battle of Ichi-no-Tani (Genpei War),riddle
+t6-minatogawa,6,A loyal samurai dies for the emperor,The Battle of Minatogawa (Kusunoki Masashige),generic
+t6-kumamoto-1877,6,Rebel samurai besiege a castle,The siege of Kumamoto Castle (Satsuma Rebellion),generic
+t6-chi-lang,6,Vietnam ambushes a Ming army in a mountain pass,The Battle of Chi Lăng (Lam Sơn uprising),generic
+t6-rach-gam,6,The Tây Sơn ambush a Siamese fleet,The Battle of Rạch Gầm–Xoài Mút (Tây Sơn vs Siam),allusive
+t6-ngasaunggyan,6,Mongol archers fight war elephants,The Battle of Ngasaunggyan (first Mongol invasion of Burma),generic
+t6-nong-sarai,6,A duel on elephants,The Battle of Nong Sarai (Naresuan’s elephant duel),riddle
+t6-bubat,6,A royal wedding becomes a massacre,The Battle of Bubat (Majapahit vs Sunda),riddle
+t6-samugarh,6,Aurangzeb defeats his brother for the throne,The Battle of Samugarh (Aurangzeb vs Dara Shikoh),ambiguous: Aurangzeb fought his brothers thrice
+t6-wandiwash,6,Britain wins the war for south India,The Battle of Wandiwash (Third Carnatic War),riddle
+t6-sobraon,6,The last battle of the first Anglo-Sikh war,The Battle of Sobraon (First Anglo-Sikh War),riddle
+t6-longewala,6,A desert post holds off a tank column,The Battle of Longewala (Indo-Pakistani War of 1971),generic
+t6-nahavand,6,The Sasanian Empire is broken,The Battle of Nahavand (Muslim conquest of Persia),ambiguous: al-Qadisiyyah too
+t6-edessa-260,6,A Roman emperor is taken prisoner,The Battle of Edessa (Shapur I captures Valerian),riddle
+t6-montgisard,6,A leper king defeats Saladin,,'leper king' is Baldwin IV; names Saladin
+t6-marj-dabiq,6,The Ottomans destroy the Mamluk army,The Battle of Marj Dabiq (Ottoman–Mamluk War),generic: Ridaniya too
+t6-beersheba,6,The charge of the Light Horse,The Battle of Beersheba (Sinai and Palestine campaign),allusive
+t6-sarikamish,6,An Ottoman army freezes in the Caucasus,The Battle of Sarikamish (Caucasus campaign),allusive
+t6-otrar,6,A governor’s greed brings the Mongols west,The Otrar Catastrophe (Mongol invasion of Khwarazm),riddle
+t6-kalka,6,The Mongols’ first battle with the Rus’,The Battle of the Kalka River (Mongols vs the Rus’),riddle
+t6-sanxingdui,6,Bronze masks are buried in Sichuan,The Sanxingdui bronzes are buried,allusive
+t6-oracle-bones,6,Shang kings consult oracle bones,,oracle bones point to the last Shang capital
+t6-konark,6,A temple is built as the sun god’s chariot,The Konark Sun Temple is built,riddle
+t6-behistun,6,Darius carves his deeds on a cliff,,Darius's cliff inscription = Behistun
+t6-hattusa,6,The capital of the Hittites,Hattusa becomes the Hittite capital,not an event; no name
+t6-gura,6,Ethiopia beats Egypt in the highlands,The Battle of Gura (Ethiopian–Egyptian War),generic
+t6-atbara,6,Kitchener storms a Mahdist camp,The Battle of Atbara (Mahdist War),generic
+t6-mbwila,6,The Portuguese kill the king of Kongo,The Battle of Mbwila (Portugal vs Kongo),allusive
+t6-nsamankow,6,The Asante defeat a British governor,The Battle of Nsamankow (First Anglo-Ashanti War),allusive
+t6-boomplaats,6,British troops defeat the Boers north of the Orange,The Battle of Boomplaats (Orange River Sovereignty),generic
+t6-congella,6,The Boers besiege a British camp at a harbour,The Battle of Congella (Natalia Republic),generic
+t6-hlobane,6,A British column is driven off a mountain,The Battle of Hlobane (Anglo-Zulu War),generic
+t6-amba-alagi,6,An Italian outpost is overrun in the highlands,The Battle of Amba Alagi (First Italo-Ethiopian War),generic
+t6-wayna-daga,6,Ethiopia and Portugal defeat the Adal Sultanate,,names both sides; the decisive battle of that war
+t6-mahiwa,6,The bloodiest battle of the East African campaign,The Battle of Mahiwa (East African campaign),riddle (superlative)
+t6-beda-fomm,6,A whole Italian army is cut off,The Battle of Beda Fomm (Operation Compass),generic
+t6-mers-el-kebir,6,Britain sinks the French fleet,,Britain sinking the French fleet = Mers-el-Kébir
+t6-tricamarum,6,Belisarius retakes North Africa,The Battle of Tricamarum (Vandalic War),ambiguous: Ad Decimum too
+t6-sufetula,6,The Arab conquest of North Africa begins,The Battle of Sufetula (Arab conquest of North Africa),riddle
+t6-kumbi-saleh,6,The capital of ancient Ghana,"Koumbi Saleh, capital of the Ghana Empire, flourishes",not an event; allusive
+t6-gedi,6,A Swahili town is abandoned to the forest,The Swahili town of Gedi is abandoned,generic
+t6-tamai,6,A Black Watch square is broken,The Battle of Tamai (Mahdist War),generic: Abu Klea too
+t6-palo-alto,6,The first battle of the Mexican–American War,The Battle of Palo Alto (Mexican–American War),riddle
+t6-cerro-gordo,6,A young engineer finds the way round,The Battle of Cerro Gordo (Mexican–American War),riddle
+t6-glorieta,6,The Gettysburg of the West,The Battle of Glorieta Pass (American Civil War),nickname only
+t6-pea-ridge,6,The Union saves Missouri,The Battle of Pea Ridge (American Civil War),riddle
+t6-washita,6,Custer attacks a winter village,,Custer's attack on a winter village = the Washita
+t6-big-hole,6,The Nez Perce are attacked at dawn,The Battle of the Big Hole (Nez Perce War),generic
+t6-adobe-walls,6,Buffalo hunters hold off a war party,The Second Battle of Adobe Walls (Red River War),generic
+t6-chateauguay,6,French Canadians turn back an American invasion,The Battle of the Chateauguay (War of 1812),generic
+t6-beaver-dams,6,Laura Secord’s warning,,"names Laura Secord, whose warning is famous"
+t6-duck-lake,6,The North-West Rebellion begins,,"names the North-West Rebellion, which began at Duck Lake"
+t6-seven-oaks,6,Fur traders fight beside the Red River,The Battle of Seven Oaks (Pemmican War),generic
+t6-kings-mountain,6,Frontier militia destroy a Loyalist army,The Battle of Kings Mountain (American Revolutionary War),generic
+t6-monmouth,6,A battle on the hottest day,The Battle of Monmouth (American Revolutionary War),riddle
+t6-brandywine,6,Washington is outflanked in a creek valley,The Battle of Brandywine (American Revolutionary War),generic
+t6-centla,6,"A Maya town gives the Spanish twenty women, among them Malinche",,names Malinche; she was given at Potonchán
+t6-mixton,6,An indigenous rising in western Mexico,The Mixtón War,generic
+t6-pantano-de-vargas,6,The British Legion charges in a swamp,The Battle of Vargas Swamp (Liberation Campaign of New Granada),allusive
+t6-lake-maracaibo,6,Independence is won on a lake,The Battle of Lake Maracaibo (Venezuelan War of Independence),riddle
+t6-bombona,6,Bolívar’s costly victory in the southern Andes,The Battle of Bomboná (Bolívar’s Pasto campaign),allusive
+t6-cancha-rayada,6,A night attack scatters San Martín’s army,The Second Battle of Cancha Rayada (Chilean War of Independence),allusive
+t6-yungay,6,Chile breaks the Peru–Bolivian Confederation,,names the Confederation; Yungay was its end
+t6-cerro-cora,6,Paraguay’s dictator dies fighting,The Battle of Cerro Corá (Paraguayan War),riddle
+t6-humaita,6,The river fortress of Paraguay falls,The siege of Humaitá (Paraguayan War),riddle
+t6-boqueron,6,The first battle of the Chaco War,The Battle of Boquerón (Chaco War),riddle
+t6-crete-a-pierrot,6,The Haitians hold a small fort,The Battle of Crête-à-Pierrot (Haitian Revolution),generic
+t6-chavin,6,A temple with a labyrinth of stone galleries,The temple of Chavín de Huántar is built,riddle
+t6-kuelap,6,A walled city on a mountain ridge,The Chachapoyas build Kuélap,generic
+t6-el-mirador,6,The first great Maya city,The Maya city of El Mirador flourishes,riddle
+t6-rangiriri,6,The British storm a Waikato pā,The Battle of Rangiriri (Invasion of the Waikato),generic
+t6-wau,6,Australians hold an airstrip in the highlands,The Battle of Wau (New Guinea campaign),generic
+t6-edsons-ridge,6,Marines hold a ridge above the airfield,The Battle of Edson’s Ridge (Guadalcanal campaign),generic
+t6-kwajalein,6,The Marshall Islands are taken,The Battle of Kwajalein (Marshall Islands campaign),generic
+t6-philippine-sea,6,The Great Marianas Turkey Shoot,The Battle of the Philippine Sea (the Marianas Turkey Shoot),nickname only
+t6-hollandia,6,MacArthur leaps along New Guinea,The Battle of Hollandia (New Guinea campaign),generic
+t6-kepaniwai,6,The waters of Maui run red,The Battle of Kepaniwai (Kamehameha conquers Maui),riddle
+t6-tulagi,6,Marines land on a small island harbour,The Battle of Tulagi and Gavutu–Tanambogo (Guadalcanal campaign),generic
+t6-lapita,6,Lapita potters reach the far Pacific,,"names the Lapita culture, after its type site"
+t6-haamonga,6,A trilithon is raised in Tonga,,the trilithon in Tonga is the Haʻamonga ʻa Maui
+t7-golden-spurs,7,Flemish militias defeat the French knights,,Flemish militia v. French knights = Courtrai 1302
+t7-nerchinsk,7,Russia and Qing China sign their first treaty,,Russia and Qing's first treaty = Nerchinsk
+t7-alcacer-quibir,7,The Battle of the Three Kings,The Battle of Alcácer Quibir (Battle of the Three Kings),nickname only
+t7-mycale,7,The Greeks burn the Persian fleet ashore,The Battle of Mycale (Greco-Persian Wars),generic
+t7-arausio,7,Rome’s worst defeat since Cannae,The Battle of Arausio (Cimbrian War),riddle (superlative)
+t7-strasbourg-357,7,Julian routs the Alamanni,,Julian's victory over the Alamanni = Strasbourg
+t7-frigidus,7,A wind decides the last battle of the old gods,The Battle of the Frigidus (Theodosius vs Eugenius),riddle
+t7-vouille,7,Clovis drives the Visigoths from Gaul,,Clovis v. the Visigoths = Vouillé
+t7-nechtansmere,7,The Picts stop the Northumbrians,The Battle of Dun Nechtain (Picts vs Northumbrians),generic
+t7-fulford,7,Harald Hardrada’s first victory in England,,Hardrada's only victory in England = Fulford
+t7-tinchebray,7,A king captures his own brother,The Battle of Tinchebray (Henry I vs Robert Curthose),riddle
+t7-lincoln-1217,7,The Fair of Lincoln,The Second Battle of Lincoln (First Barons’ War),nickname only
+t7-otterburn,7,A battle fought by moonlight,The Battle of Otterburn (Percy vs Douglas),riddle
+t7-st-albans,7,The first battle of the Wars of the Roses,The First Battle of St Albans (Wars of the Roses),riddle
+t7-stoke-field,7,The last battle of the Wars of the Roses,The Battle of Stoke Field (Wars of the Roses),riddle
+t7-solway-moss,7,A Scottish army is routed in a bog,The Battle of Solway Moss (Anglo-Scottish Wars),generic
+t7-langside,7,"Mary, Queen of Scots, loses her last battle",,Mary's last battle = Langside
+t7-sheriffmuir,7,A Jacobite battle both sides claimed to have lost,The Battle of Sheriffmuir (Jacobite rising of 1715),riddle
+t7-glenshiel,7,Spanish soldiers fight in the Highlands,The Battle of Glen Shiel (Jacobite rising of 1719),riddle
+t7-aughrim,7,The bloodiest battle in Irish history,The Battle of Aughrim (Williamite War in Ireland),riddle (superlative)
+t7-yellow-ford,7,Hugh O’Neill’s greatest victory,The Battle of the Yellow Ford (Nine Years’ War),riddle
+t7-najera,7,The Black Prince fights in Castile,,the Black Prince's Castilian battle = Nájera
+t7-toro,7,Ferdinand and Isabella secure their crown,The Battle of Toro (War of the Castilian Succession),riddle
+t7-alarcos,7,The Almohads crush Castile,The Battle of Alarcos (Reconquista),generic
+t7-campaldino,7,A young Dante fights in the cavalry,The Battle of Campaldino (Guelphs vs Ghibellines),riddle
+t7-benevento,7,Charles of Anjou wins the Kingdom of Sicily,,Charles of Anjou won Sicily at Benevento
+t7-custoza,7,Austria beats a larger Italian army,The Battle of Custoza (Third Italian War of Independence),generic: two Custozas
+t7-maritsa,7,The Ottomans destroy a Serbian army,The Battle of Maritsa (Ottomans vs the Serbian kings),generic
+t7-slankamen,7,An Ottoman grand vizier dies on the Danube,The Battle of Slankamen (Great Turkish War),riddle
+t7-khotyn,7,Jan Sobieski storms an Ottoman camp,The Battle of Khotyn (Jan Sobieski vs the Ottomans),ambiguous: Vienna 1683 too
+t7-kagul,7,Rumyantsev routs a vast Ottoman army,The Battle of Kagul (Russo-Turkish War),ambiguous: Larga too
+t7-hemmingstedt,7,Peasants flood a king’s army,The Battle of Hemmingstedt (Dithmarschen vs Denmark),riddle
+t7-worringen,7,A city wins freedom from its archbishop,The Battle of Worringen (War of the Limburg Succession),riddle
+t7-fehrbellin,7,Brandenburg beats the Swedes,The Battle of Fehrbellin (Scanian War),generic
+t7-kolin,7,Frederick the Great’s first defeat,The Battle of Kolín (Seven Years’ War),riddle
+t7-lewis-chessmen,7,Norse chess pieces are buried on a Hebridean island,The Lewis chessmen are buried,allusive
+t7-oseberg,7,Two women are buried in a Viking ship,The Oseberg ship burial,generic
+t7-tollund,7,A man is laid in a bog with a noose round his neck,Tollund Man is laid in a bog,generic
+t7-hwangsanbeol,7,Baekje’s last stand,The Battle of Hwangsanbeol (Baekje vs Silla),allusive
+t7-gwiju,7,Goryeo destroys a Khitan army,The Battle of Gwiju (Goryeo–Khitan War),generic
+t7-chilcheollyang,7,Korea’s navy is destroyed without Admiral Yi,,Korea's navy lost without Yi = Chilcheollyang
+t7-yalu-1894,7,Japan’s new navy beats China’s Beiyang Fleet,The Battle of the Yalu River (First Sino-Japanese War),ambiguous: Weihaiwei too
+t7-weihaiwei,7,China’s last fleet surrenders,The Battle of Weihaiwei (First Sino-Japanese War),riddle
+t7-yamazaki,7,Hideyoshi avenges Nobunaga,,Hideyoshi avenged Nobunaga at Yamazaki
+t7-shizugatake,7,The Seven Spears,The Battle of Shizugatake (Hideyoshi vs Shibata Katsuie),nickname only
+t7-odawara,7,The last clan to defy Hideyoshi surrenders,The siege of Odawara (Hideyoshi vs the Hōjō),riddle
+t7-yashima,7,An archer shoots a fan from a boat,The Battle of Yashima (Genpei War),riddle
+t7-tabaruzaka,7,Conscripts fight samurai in the rain,The Battle of Tabaruzaka (Satsuma Rebellion),riddle
+t7-hulao,7,Li Shimin wins two wars in one battle,The Battle of Hulao (Li Shimin vs Dou Jiande),riddle
+t7-caishi,7,Paddle-wheel warships stop the Jin,The Battle of Caishi (Jin–Song wars),riddle
+t7-diaoyu,7,A Mongol Great Khan dies besieging a fortress,The siege of Diaoyucheng (death of Möngke Khan),riddle
+t7-my-son,7,The Cham kings’ holy valley of temples,Champa’s kings build temples at Mỹ Sơn,allusive
+t7-oc-eo,7,A Mekong port trades with Rome,"Óc Eo, the port of Funan, trades with Rome",riddle
+t7-kedukan-bukit,7,The earliest record of Srivijaya,The Kedukan Bukit inscription is carved (Srivijaya),riddle
+t7-ramkhamhaeng,7,An inscription in a new Thai script,The Ram Khamhaeng inscription is carved,riddle
+t7-chausa,7,Sher Shah Suri routs Humayun,The Battle of Chausa (Sher Shah Suri vs Humayun),ambiguous: Kannauj too
+t7-kannauj,7,Humayun loses his empire,The Battle of Kannauj (Sher Shah Suri vs Humayun),ambiguous: Chausa too
+t7-porto-novo,7,Eyre Coote beats Hyder Ali,The Battle of Porto Novo (Second Anglo-Mysore War),ambiguous: Coote beat Hyder thrice
+t7-laswari,7,Lord Lake breaks the Maratha army of the north,The Battle of Laswari (Second Anglo-Maratha War),allusive
+t7-ferozeshah,7,A two-day battle in the Punjab,The Battle of Ferozeshah (First Anglo-Sikh War),generic
+t7-gujrat-1849,7,The Sikh Empire falls,The Battle of Gujrat (Second Anglo-Sikh War),riddle
+t7-danture,7,The Kandyans destroy a Portuguese army,The Campaign of Danture (Kandy vs the Portuguese),generic
+t7-nalapani,7,Gurkhas hold a hill fort,The Battle of Nalapani (Anglo-Nepalese War),generic
+t7-gulnabad,7,Afghans defeat the Safavid army,The Battle of Gulnabad (Hotaki Afghans vs the Safavids),generic
+t7-zab,7,The Abbasids overthrow the Umayyads,,the Abbasid victory over the Umayyads = the Zab
+t7-uhud,7,Muhammad’s followers are beaten below a mountain,The Battle of Uhud (Muslims vs the Quraysh),allusive
+t7-ajnadayn,7,The Arabs’ first great victory over Byzantium,The Battle of Ajnadayn (Muslim conquest of the Levant),riddle
+t7-harran,7,The crusaders’ first great defeat,The Battle of Harran (Crusaders vs Seljuks),riddle
+t7-myriokephalon,7,A Byzantine emperor is ambushed in a pass,The Battle of Myriokephalon (Manuel I vs the Seljuks),generic
+t7-kose-dag,7,The Mongols defeat the Seljuks of Rum,,Mongols v. the Seljuks of Rum = Köse Dağ
+t7-nezib,7,An Egyptian army beats the Ottomans,The Battle of Nezib (Egyptian–Ottoman War),generic
+t7-avarayr,7,Armenians fight for their faith,The Battle of Avarayr (Vardan Mamikonian),generic
+t7-jaxartes,7,Alexander fights the Scythians at the edge of the world,,Alexander v. the Scythians = the Jaxartes
+t7-parwan,7,A Khwarazmian prince beats a Mongol army,The Battle of Parwan (Jalal al-Din vs the Mongols),riddle
+t7-indus-1221,7,A prince leaps his horse into a river to escape Genghis Khan,The Battle of the Indus (Jalal al-Din vs Genghis Khan),riddle
+t7-ad-decimum,7,Belisarius defeats the Vandals at the tenth milestone,The Battle of Ad Decimum (Vandalic War),ambiguous: Tricamarum too
+t7-ruspina,7,Caesar is nearly beaten in Africa,The Battle of Ruspina (Caesar’s Civil War),riddle
+t7-tetuan,7,Spain takes a Moroccan city,The Battle of Tétouan (Hispano-Moroccan War),generic
+t7-ginnis,7,The last battle fought in red coats,The Battle of Ginnis (Mahdist War),riddle
+t7-el-teb,7,British troops beat Osman Digna near the Red Sea,The Second Battle of El Teb (Mahdist War),"ambiguous: Tamai, first El Teb"
+t7-toski,7,A Mahdist invasion of Egypt is stopped,The Battle of Toski (Mahdist War),generic
+t7-coatit,7,Italy beats a Tigrayan army,The Battle of Coatit (First Italo-Ethiopian War),generic
+t7-segale,7,The father of a deposed emperor is defeated,The Battle of Segale (Negus Mikael vs Ras Tafari),riddle
+t7-embabo,7,Shewa wins the south of Ethiopia,The Battle of Embabo (Menelik of Shewa vs Gojjam),allusive
+t7-gallabat,7,An Ethiopian emperor dies fighting the Mahdists,The Battle of Gallabat (Yohannes IV vs the Mahdists),riddle
+t7-kambula,7,The turning point of the Zulu War,The Battle of Kambula (Anglo-Zulu War),riddle
+t7-gingindlovu,7,A British column marches to relieve Eshowe,The Battle of Gingindlovu (Anglo-Zulu War),allusive
+t7-ndondakusuka,7,Cetshwayo wins the Zulu succession,The Battle of Ndondakusuka (Cetshwayo vs Mbuyazi),allusive
+t7-katamanso,7,The Asante are defeated near the coast,"The Battle of Katamanso (Asante vs the British, Danes and Ga)",generic
+t7-blombos,7,Someone engraves a piece of ochre,The Blombos Cave ochre is engraved,generic
+t7-apollo-11-cave,7,Animals are painted on slabs of stone,The Apollo 11 Cave stones are painted,generic
+t7-tassili,7,Rock painters record a green Sahara,The rock art of Tassili n’Ajjer is painted,generic
+t7-nok,7,Terracotta heads are fired in central Nigeria,The Nok culture fires its terracotta heads,generic
+t7-djenne-djenno,7,One of the oldest cities south of the Sahara,The town of Djenné-Djenno is founded,riddle
+t7-kerma,7,A mud-brick temple towers over Nubia,The Western Deffufa rises at Kerma,generic
+t7-engaruka,7,Farmers terrace the foot of the Rift Valley wall,Farmers build the stone terraces of Engaruka,generic
+t7-thulamela,7,A stone-walled hilltop town in the far north,The hilltop town of Thulamela flourishes,generic
+t7-monongahela,7,Braddock’s army is ambushed,,Braddock's ambush = the Monongahela
+t7-fort-necessity,7,A young George Washington surrenders,,Washington's surrender = Fort Necessity
+t7-oriskany,7,An ambush in a ravine,The Battle of Oriskany (Saratoga campaign),generic
+t7-bennington,7,New England militia beat Burgoyne’s raiders,,Burgoyne's raiders were beaten at Bennington
+t7-guilford,7,Cornwallis wins a battle and loses a campaign,The Battle of Guilford Court House (American Revolutionary War),riddle
+t7-blue-licks,7,Daniel Boone’s son dies in an ambush,The Battle of Blue Licks (American Revolutionary War),allusive
+t7-st-clair,7,The worst defeat of the US Army by Native Americans,St. Clair’s defeat (Northwest Indian War),riddle (superlative)
+t7-frenchtown,7,“Remember the Raisin!”,The Battle of Frenchtown (War of 1812),quotation
+t7-chippawa,7,American regulars stand firm,The Battle of Chippawa (War of 1812),generic
+t7-plattsburgh,7,A lake battle ends a British invasion,The Battle of Plattsburgh (War of 1812),generic
+t7-crysler,7,A small force saves Montreal,The Battle of Crysler’s Farm (War of 1812),riddle
+t7-stoney-creek,7,A night attack on an American camp,The Battle of Stoney Creek (War of 1812),generic
+t7-bad-axe,7,Black Hawk’s band is trapped by a river,,Black Hawk's band was trapped at the Bad Axe
+t7-palo-duro,7,The army destroys a hidden canyon camp,The Battle of Palo Duro Canyon (Red River War),generic
+t7-beecher-island,7,Scouts hold a sandbar for nine days,The Battle of Beecher Island (American Indian Wars),riddle
+t7-cut-knife,7,Poundmaker’s Cree beat a Canadian column,,names Poundmaker; his victory was Cut Knife
+t7-serpent-mound,7,A great earthwork serpent,The Serpent Mound is built,allusive
+t7-poverty-point,7,Huge earthen rings in the Mississippi valley,The earthworks of Poverty Point are built,generic
+t7-huamachuco,7,Peru’s last stand in the War of the Pacific,The Battle of Huamachuco (War of the Pacific),riddle
+t7-tarapaca,7,Peru’s last victory of the War of the Pacific,The Battle of Tarapacá (War of the Pacific),riddle
+t7-ituzaingo,7,The largest battle of the Cisplatine War,The Battle of Ituzaingó (Cisplatine War),riddle (superlative)
+t7-las-piedras,7,Artigas wins Uruguay’s first victory,The Battle of Las Piedras (Artigas vs the Spanish royalists),riddle
+t7-tarqui,7,Gran Colombia beats Peru,The Battle of Tarqui (Gran Colombia–Peru War),generic
+t7-acosta-nu,7,Children fight in Paraguay’s last battles,The Battle of Acosta Ñu (Paraguayan War),riddle
+t7-jenipapo,7,Cowboys fight for Brazil’s independence,The Battle of Jenipapo (Brazilian War of Independence),riddle
+t7-mal-tiempo,7,Cuban horsemen charge with machetes,The Battle of Mal Tiempo (Cuban War of Independence),generic
+t7-st-georges-caye,7,Baymen beat off a Spanish fleet,The Battle of St. George’s Caye (Baymen vs Spain),riddle
+t7-cuautla,7,Morelos holds out in a besieged town,The siege of Cuautla (Mexican War of Independence),allusive
+t7-monte-de-las-cruces,7,Hidalgo’s army wins in the mountains,The Battle of Monte de las Cruces (Mexican War of Independence),allusive
+t7-sipan,7,A Moche lord is buried in gold,The Lord of Sipán is buried,allusive
+t7-chankillo,7,A solar observatory of thirteen towers,The solar observatory of Chankillo is built,riddle
+t7-joya-de-ceren,7,An ash fall buries a Maya village,Volcanic ash buries Joya de Cerén,generic
+t7-san-lorenzo,7,The Olmecs carve their colossal heads,The Olmecs carve colossal heads at San Lorenzo,ambiguous: La Venta too
+t7-la-venta,7,An Olmec ceremonial centre rises in the swamps,The Olmec centre of La Venta rises,generic
+t7-ohaeawai,7,A Māori pā defeats a British assault,The Battle of Ōhaeawai (Flagstaff War),generic
+t7-boulcott,7,A dawn attack on a farm stockade,The Battle of Boulcott’s Farm (Hutt Valley campaign),generic
+t7-shaggy-ridge,7,A knife-edge ridge in New Guinea,The Battle of Shaggy Ridge (Finisterre Range campaign),not an event
+t7-sattelberg,7,Australians take a mountain mission,The Battle of Sattelberg (Huon Peninsula campaign),generic
+t7-eniwetok,7,An atoll falls in a week,The Battle of Eniwetok (Marshall Islands campaign),riddle
+t7-makin,7,Marines raid a Pacific atoll,The Makin Island raid (Carlson’s Raiders),generic
+t7-lake-mungo,7,The oldest known burials in Australia,Mungo Lady and Mungo Man are buried,riddle (superlative)
+t7-taputapuatea,7,The great marae of Polynesian voyagers,The marae of Taputapuātea is built,riddle
