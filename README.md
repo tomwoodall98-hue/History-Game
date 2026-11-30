@@ -484,7 +484,7 @@ Questions live in [`src/data/questions.json`](src/data/questions.json):
 | Field         | Notes                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | `id`          | Unique, kebab-case, never reused. By convention `t<tier>-<slug>`.                                    |
-| `event`       | What the player sees. Keep it under ~70 characters.                                                 |
+| `event`       | What the player sees: enough to name the event (see *Writing the event*). Keep it to about 80 characters. |
 | `dateDisplay` | Free text: `"14 October 1066"`, `"AD 79"`, `"c. 2560 BC"`, `"1814–15"`.                              |
 | `year`        | Integer for sorting and checks; negative for BC (no year 0). Must be ≤ 2000 and appear in `dateDisplay`. |
 | `tier`        | 1 (famous event, famous place) … 7 (deep cut).                                                      |
@@ -513,9 +513,34 @@ article's own map pin says.
 place is to pin down. Tiers 1–2 are world-famous events in famous places (the
 name may give the place away). Tiers 3–4 need regional knowledge (Waterloo,
 Runnymede). Tiers 5–6 are less familiar events, or ones whose location isn't
-obvious from the name (Talas, Tordesillas). Tier 7 is for deep cuts. From tier
-5 up, avoid names that hand over the answer: "The Great Siege of Malta" became
-"The Knights of St John withstand a great Ottoman siege".
+obvious from the name (Talas, Tordesillas). Tier 7 is for deep cuts.
+
+**Writing the event.** In every tier, a well-read history enthusiast must be
+able to name the specific event from its text alone. Either describe it by
+the key people and what happened ("Pizarro captures the Inca emperor
+Atahualpa", "Otto the Great defeats the Magyars"), or give its recognised name,
+based on the title of its Wikipedia article, with brief context if that helps:
+the war or campaign, or the people involved ("The Battle of Edson’s Ridge
+(Guadalcanal campaign)"). A description can keep the place out of the text
+("The Knights of St John withstand a great Ottoman siege" for Malta), but only
+if it still pins down one event.
+
+If the event has a vivid or distinctive detail (a famous act, person,
+quotation or outcome), put it after the name: "The Battle of Cape St Vincent:
+Nelson boards two Spanish ships in a row", "The Battle of Fontenoy: “Gentlemen
+of the French Guard, fire first!”". A quotation is fine there, because the name
+makes the event gettable. If the detail would only be vague ("Marines hold a
+ridge above the airfield"), give the name alone. Don't use, on their own:
+- a quotation or slogan ("Gentlemen of the French Guard, fire first!");
+- a line that could fit many events ("Marines hold a ridge above the
+  airfield");
+- a riddle you can only decode if you already know the answer ("The first
+  great airborne invasion", "Frederick the Great’s worst defeat").
+
+Add no location hints beyond the name and that context, in the name or the
+detail: no modern country or region names unless they are part of the name
+("in France", "on the Danube", "south of the Sahara"). `npm run validate`
+flags the likely problems (see below).
 
 **Checking accuracy.**
 
@@ -537,6 +562,15 @@ obvious from the name (Talas, Tordesillas). Tier 7 is for deep cuts. From tier
 
 - Schema and types; kebab-case, unique ids; no duplicate events (ignoring case
   and punctuation); spots under 1 km apart are flagged.
+- **Event text:** it fails event text that starts with a quotation mark, and
+  event text with no capitalised word after the first (no proper noun, so it
+  may fit many events). Both are only likely problems: when the text is fine
+  anyway (often because the name is the first word, as in "Krakatoa erupts"),
+  list the question under that check in
+  [`data/event-text-allowlist.json`](data/event-text-allowlist.json) with a
+  one-line reason. Entries for missing ids fail; entries that are no longer
+  needed are flagged. The heuristics are in
+  [`scripts/lib/event-text.ts`](scripts/lib/event-text.ts).
 - Latitude/longitude in range.
 - Year ≤ 2000, shown in `dateDisplay`, and BC consistent with its sign.
 - Notes are one or two sentences; sources are https URLs, and Wikipedia
