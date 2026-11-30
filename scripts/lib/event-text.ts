@@ -3,8 +3,10 @@
  * well-read history enthusiast name the specific event from the text alone:
  * a description that names the key people and what happened ("Pizarro
  * captures the Inca emperor Atahualpa"), or else the event's recognised name
- * ("The Battle of Edson’s Ridge (Guadalcanal campaign)"). Not a quotation,
- * not a line that fits many events, not a riddle.
+ * ("The Battle of Edson’s Ridge (Guadalcanal campaign)"), followed by a vivid
+ * detail where there is one ("The Battle of Fontenoy: “Gentlemen of the French
+ * Guard, fire first!”"). Never a quotation, a line that fits many events or a
+ * riddle on its own.
  *
  * These checks only catch the likely cases. npm run validate fails on each
  * one unless data/event-text-allowlist.json lists the question with a reason.

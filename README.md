@@ -484,7 +484,7 @@ Questions live in [`src/data/questions.json`](src/data/questions.json):
 | Field         | Notes                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | `id`          | Unique, kebab-case, never reused. By convention `t<tier>-<slug>`.                                    |
-| `event`       | What the player sees: enough to name the event (see *Writing the event*). Keep it under ~70 characters. |
+| `event`       | What the player sees: enough to name the event (see *Writing the event*). Keep it to about 80 characters. |
 | `dateDisplay` | Free text: `"14 October 1066"`, `"AD 79"`, `"c. 2560 BC"`, `"1814–15"`.                              |
 | `year`        | Integer for sorting and checks; negative for BC (no year 0). Must be ≤ 2000 and appear in `dateDisplay`. |
 | `tier`        | 1 (famous event, famous place) … 7 (deep cut).                                                      |
@@ -523,15 +523,23 @@ based on the title of its Wikipedia article, with brief context if that helps:
 the war or campaign, or the people involved ("The Battle of Edson’s Ridge
 (Guadalcanal campaign)"). A description can keep the place out of the text
 ("The Knights of St John withstand a great Ottoman siege" for Malta), but only
-if it still pins down one event. Don't use:
+if it still pins down one event.
+
+If the event has a vivid or distinctive detail (a famous act, person,
+quotation or outcome), put it after the name: "The Battle of Cape St Vincent:
+Nelson boards two Spanish ships in a row", "The Battle of Fontenoy: “Gentlemen
+of the French Guard, fire first!”". A quotation is fine there, because the name
+makes the event gettable. If the detail would only be vague ("Marines hold a
+ridge above the airfield"), give the name alone. Don't use, on their own:
 - a quotation or slogan ("Gentlemen of the French Guard, fire first!");
 - a line that could fit many events ("Marines hold a ridge above the
   airfield");
 - a riddle you can only decode if you already know the answer ("The first
   great airborne invasion", "Frederick the Great’s worst defeat").
 
-When naming an event, add no location hints beyond its name and that context
-(no modern country names unless they are part of the name). `npm run validate`
+Add no location hints beyond the name and that context, in the name or the
+detail: no modern country or region names unless they are part of the name
+("in France", "on the Danube", "south of the Sahara"). `npm run validate`
 flags the likely problems (see below).
 
 **Checking accuracy.**
