@@ -1,0 +1,52 @@
+name: Check coordinates
+
+# Compares every question's coordinates with its Wikipedia article's
+# (npm run check:coords), uploads the reports as an artifact and commits
+# reports/coords.csv, coords-unchecked.csv and coords-summary.md to the branch
+# it was run on. It changes no question. Run it from the Actions tab.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-coords-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compare coordinates with Wikipedia
+        env:
+          WIKI_USER_AGENT: chronomap-coords-check/1.0 (+https://github.com/${{ github.repository }})
+        run: npm run check:coords -- --fresh
+      - name: Summary
+        run: cat reports/coords-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coords-report
+          path: |
+            reports/coords.csv
+            reports/coords-unchecked.csv
+            reports/coords-summary.md
+      - name: Commit the reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/coords.csv reports/coords-unchecked.csv reports/coords-summary.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Compare question coordinates with Wikipedia"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

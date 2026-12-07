@@ -1,0 +1,498 @@
+# Coordinates against Wikipedia
+
+Each question’s lat/lng compared with the primary coordinates of its `source` article (`npm run check:coords`). Over 50 km: review; 10–50 km: check; 10 km or less: ok.
+
+| Result | Questions |
+| --- | ---: |
+| ok (≤ 10 km) | 743 |
+| check (10–50 km) | 66 |
+| review (> 50 km) | 17 |
+| article has no coordinates | 454 |
+| title failed to resolve | 0 |
+| **total** | **1280** |
+
+## The 20 largest discrepancies
+
+| # | id | event | ours | Wikipedia’s | km | article |
+| ---: | --- | --- | --- | --- | ---: | --- |
+| 1 | t1-nautilus-north-pole | USS Nautilus passes under the North Pole | 90, 0 | 41.3872, -72.0883 | 5,406 | USS Nautilus (SSN-571) |
+| 2 | t5-gjoa | Amundsen winters on the Northwest Passage | 68.6253, -95.8775 | 59.9037, 10.699 | 4,570 | Gjøa |
+| 3 | t1-titanic-launch | The Titanic is launched in Belfast | 54.608, -5.9095 | 41.7325, -49.9469 | 3,494 | Titanic |
+| 4 | t6-philippine-sea | The Battle of the Philippine Sea: the “Great Marianas Turkey Shoot” | 15, 137 | 20, 130 | 927 | Battle of the Philippine Sea |
+| 5 | t7-endurance | Shackleton’s Endurance sinks in the ice | -68.7397, -52.3283 | -75.3833, -42.2333 | 813 | Endurance (1912 ship) |
+| 6 | t2-river-plate | The Graf Spee is scuttled off Montevideo | -34.95, -56.3 | -34, -49 | 677 | Battle of the River Plate |
+| 7 | t3-granma | Fidel Castro lands from the Granma | 19.8833, -77.6833 | 23.1408, -82.3569 | 604 | Landing of the Granma |
+| 8 | t3-mexico-1985 | The Mexico City earthquake | 19.4326, -99.1332 | 18.35, -102.39 | 363 | 1985 Mexico City earthquake |
+| 9 | t4-miani | The Battle of Miani | 25.43, 68.36 | 28.3667, 69.7167 | 353 | Battle of Miani |
+| 10 | t2-lisbon-earthquake | An earthquake destroys Lisbon | 38.7075, -9.1364 | 36, -11 | 343 | 1755 Lisbon earthquake |
+| 11 | t5-sennar | The Funj found a sultanate on the Blue Nile | 13.55, 33.6333 | 15.6572, 32.348 | 272 | Funj Sultanate |
+| 12 | t3-kalmar-union | The Kalmar Union | 56.6634, 16.3568 | 55.6667, 12.5667 | 259 | Kalmar Union |
+| 13 | t3-midway | The Battle of Midway | 28.21, -177.37 | 30, -178 | 208 | Battle of Midway |
+| 14 | t6-lake-maracaibo | The Battle of Lake Maracaibo seals Venezuelan independence | 10.6, -71.6 | 9.8158, -71.5567 | 87 | Battle of Lake Maracaibo |
+| 15 | t7-oseberg | The Oseberg ship burial: two women are buried in a Viking ship | 59.32, 10.47 | 59.905, 10.6844 | 66 | Oseberg ship |
+| 16 | t1-suez-canal | The Suez Canal opens | 31.2565, 32.2841 | 30.705, 32.3442 | 62 | Suez Canal |
+| 17 | t4-angamos | The Battle of Angamos | -23, -70.5 | -23, -71 | 51 | Battle of Angamos |
+| 18 | t6-catalaunian | Aetius checks Attila on the Catalaunian Plains | 48.63, 4.23 | 49, 4.5 | 46 | Battle of the Catalaunian Plains |
+| 19 | t3-althing | Iceland’s Althing first meets | 64.2559, -21.1299 | 64.1467, -21.9403 | 41 | Althing |
+| 20 | t7-el-teb | The Second Battle of El Teb: British troops beat Osman Digna | 18.9, 37.5 | 18.6111, 37.6853 | 38 | First and second battles of El Teb |
+
+## Titles that failed to resolve (0)
+
+None.
+
+## Articles with no coordinates (454)
+
+- t1-berlin-wall: “Fall of the Berlin Wall”
+- t1-hiroshima: “Atomic bombings of Hiroshima and Nagasaki”
+- t1-declaration-independence: “United States Declaration of Independence”
+- t1-winter-palace: “October Revolution”
+- t1-athens-olympics: “1896 Summer Olympics”
+- t1-mandela-release: “Nelson Mandela”
+- t1-hastings: “Battle of Hastings”
+- t1-everest: “1953 British Mount Everest expedition”
+- t1-versailles-treaty: “Treaty of Versailles”
+- t1-hong-kong-handover: “Handover of Hong Kong”
+- t1-colosseum: “Inaugural games of the Colosseum”
+- t1-napoleon-moscow: “French invasion of Russia”
+- t1-tokyo-olympics: “1964 Summer Olympics”
+- t1-alexandria-founded: “History of Alexandria”
+- t1-anne-frank: “Anne Frank”
+- t1-castro-havana: “Cuban Revolution”
+- t1-apollo-11: “Apollo 11”
+- t1-lincoln: “Assassination of Abraham Lincoln”
+- t1-wall-street-crash: “Wall Street crash of 1929”
+- t1-alaska-purchase: “Alaska Purchase”
+- t1-montgomery-bus-boycott: “Montgomery bus boycott”
+- t1-watergate: “Watergate scandal”
+- t1-grito-dolores: “Grito de Dolores”
+- t1-tryst-with-destiny: “Tryst with Destiny”
+- t1-crucifixion: “Crucifixion of Jesus”
+- t1-bodh-gaya: “The Buddha”
+- t1-seoul-olympics: “1988 Summer Olympics”
+- t1-mandela-inauguration: “Presidency of Nelson Mandela”
+- t1-dias-cape: “Bartolomeu Dias”
+- t1-zanzibar-war: “Anglo-Zanzibar War”
+- t1-kimberley-diamonds: “Mineral Revolution”
+- t1-witwatersrand: “Witwatersrand Gold Rush”
+- t1-coronation-napoleon: “Coronation of Napoleon”
+- t1-founding-of-rome: “Founding of Rome”
+- t1-olympia: “Ancient Olympic Games”
+- t1-gutenberg: “Gutenberg Bible”
+- t1-potsdam: “Potsdam Conference”
+- t1-coronation-elizabeth: “Coronation of Elizabeth II”
+- t1-world-cup-1966: “1966 FIFA World Cup final”
+- t1-st-petersburg: “History of Saint Petersburg”
+- t1-westerplatte: “Battle of Westerplatte”
+- t1-berlin-airlift: “Berlin Blockade”
+- t1-spanish-armada: “Spanish Armada”
+- t1-penicillin: “History of penicillin”
+- t1-lindbergh: “Spirit of St. Louis”
+- t1-execution-louis-xvi: “Execution of Louis XVI”
+- t1-munich-agreement: “Munich Agreement”
+- t1-mexico-olympics: “1968 Summer Olympics”
+- t1-blondin-niagara: “Charles Blondin”
+- t1-amundsen-south-pole: “Amundsen's South Pole expedition”
+- t1-matterhorn: “First ascent of the Matterhorn”
+- t1-people-power: “People Power Revolution”
+- t1-rugby-1995: “1995 Rugby World Cup final”
+- t1-paul-revere: “Paul Revere's midnight ride”
+- t1-world-cup-1930: “1930 FIFA World Cup final”
+- t1-lourdes: “Our Lady of Lourdes”
+- t1-maracanazo: “Uruguay v Brazil (1950 FIFA World Cup)”
+- t1-halifax-explosion: “Halifax Explosion”
+- t1-klondike: “Klondike Gold Rush”
+- t1-melbourne-olympics: “1956 Summer Olympics”
+- t1-cape-town-founded: “Dutch Cape Colony”
+- t1-tikal: “Tikal Temple I”
+- t1-cortes-veracruz: “Spanish conquest of the Aztec Empire”
+- t1-bikini-atoll: “Operation Crossroads”
+- t1-che-guevara: “Che Guevara”
+- t1-ayutthaya: “Burmese–Siamese War (1765–1767)”
+- t1-palmyra: “Temple of Bel”
+- t2-nagasaki: “Atomic bombings of Hiroshima and Nagasaki”
+- t2-wright-brothers: “Wright Flyer”
+- t2-ninety-five-theses: “Ninety-five Theses”
+- t2-charlemagne: “Charlemagne”
+- t2-tutankhamun: “Discovery of the tomb of Tutankhamun”
+- t2-easter-rising: “Easter Rising”
+- t2-victoria-falls: “David Livingstone”
+- t2-khomeini-returns: “Iranian Revolution”
+- t2-hijra: “Hijrah”
+- t2-ghana-independence: “Ghana Independence Act 1957”
+- t2-galapagos: “Second voyage of HMS Beagle”
+- t2-moai: “Moai”
+- t2-brasilia: “History of Brasília”
+- t2-prague-1968: “Warsaw Pact invasion of Czechoslovakia”
+- t2-raffles-singapore: “1819 Singapore Treaty”
+- t2-israel-declaration: “Israeli Declaration of Independence”
+- t2-gunpowder-plot: “Gunpowder Plot”
+- t2-trial-socrates: “Trial of Socrates”
+- t2-sack-of-rome-410: “Sack of Rome (410)”
+- t2-carnation-revolution: “Carnation Revolution”
+- t2-defenestration: “Defenestrations of Prague”
+- t2-hungarian-revolution: “Hungarian Revolution of 1956”
+- t2-romanian-revolution: “Romanian revolution”
+- t2-potemkin: “Russian battleship Potemkin”
+- t2-garibaldi-marsala: “Expedition of the Thousand”
+- t2-four-minute-mile: “Four-minute mile”
+- t2-lumiere: “Lumière brothers”
+- t2-christmas-truce: “Christmas truce”
+- t2-berlin-1936: “1936 Summer Olympics”
+- t2-rasputin: “Grigori Rasputin”
+- t2-glencoe: “Massacre of Glencoe”
+- t2-hue: “Battle of Huế”
+- t2-ho-chi-minh: “Declaration of independence of the Democratic Republic of Vietnam”
+- t2-phnom-penh-1975: “Fall of Phnom Penh”
+- t2-merdeka: “Malayan Declaration of Independence”
+- t2-indonesia-proclamation: “Proclamation of Indonesian Independence”
+- t2-bataan: “Bataan Death March”
+- t2-vasco-calicut: “Vasco da Gama”
+- t2-kuwait-1990: “Iraqi invasion of Kuwait”
+- t2-macau-handover: “Handover of Macau”
+- t2-battle-pyramids: “Battle of the Pyramids”
+- t2-tobruk: “Siege of Tobruk”
+- t2-casablanca-conference: “Casablanca Conference”
+- t2-rivonia-trial: “Rivonia Trial”
+- t2-benin-1897: “Benin Expedition of 1897”
+- t2-malcolm-x: “Assassination of Malcolm X”
+- t2-telephone: “Invention of the telephone”
+- t2-expo-67: “Expo 67”
+- t2-galveston: “1900 Galveston hurricane”
+- t2-lima-founded: “History of Lima”
+- t2-may-revolution: “May Revolution”
+- t2-eureka: “Eureka Rebellion”
+- t2-ned-kelly: “Ned Kelly”
+- t2-kon-tiki: “Kon-Tiki expedition”
+- t2-tarawa: “Battle of Tarawa”
+- t2-avignon-papacy: “Avignon Papacy”
+- t2-reims-surrender: “German Instrument of Surrender”
+- t2-coventry: “Coventry Blitz”
+- t2-dhaka-1971: “Pakistani Instrument of Surrender”
+- t2-tibet-1959: “1959 Tibetan uprising”
+- t2-tehran-conference: “Tehran Conference”
+- t2-lewis-clark: “Lewis and Clark Expedition”
+- t2-seneca-falls: “Seneca Falls Convention”
+- t2-scopes-trial: “Scopes trial”
+- t2-little-rock: “Little Rock Nine”
+- t2-greensboro: “Greensboro sit-ins”
+- t2-cabral: “Pedro Álvares Cabral”
+- t2-aqaba-1917: “Battle of Aqaba”
+- t2-gwangju: “Gwangju Uprising”
+- t2-bandung: “Bandung Conference”
+- t2-hundred-days: “Hundred Days”
+- t2-st-helena: “Napoleon”
+- t2-maastricht: “Maastricht Treaty”
+- t2-concorde: “Concorde”
+- t2-speke-nile: “John Hanning Speke”
+- t2-dolly: “Dolly (sheep)”
+- t2-x-rays: “Wilhelm Röntgen”
+- t2-otzi: “Ötzi”
+- t2-stockton-darlington: “Stockton and Darlington Railway”
+- t2-wimbledon-1877: “1877 Wimbledon Championship”
+- t2-rite-of-spring: “The Rite of Spring”
+- t2-magellan-strait: “Magellan expedition”
+- t2-franklin: “Franklin's lost expedition”
+- t2-golden-law: “Lei Áurea”
+- t2-kairouan: “Great Mosque of Kairouan”
+- t2-siege-osaka: “Siege of Osaka”
+- t3-columbus-landfall: “Voyages of Christopher Columbus”
+- t3-rosetta-stone: “Rosetta Stone”
+- t3-joan-of-arc: “Trial of Joan of Arc”
+- t3-quebec-founded: “History of Quebec City”
+- t3-ipiranga: “Independence of Brazil”
+- t3-solidarity: “August Agreements”
+- t3-santiago-coup: “1973 Chilean coup d'état”
+- t3-iwo-jima: “Raising the Flag on Iwo Jima”
+- t3-botany-bay: “First voyage of James Cook”
+- t3-waitangi: “Treaty of Waitangi”
+- t3-summer-palace: “Second Opium War”
+- t3-becket: “Thomas Becket”
+- t3-dead-sea-scrolls: “Dead Sea Scrolls”
+- t3-granada: “Granada War”
+- t3-dandi: “Salt March”
+- t3-alexander-babylon: “Death of Alexander the Great”
+- t3-heart-transplant: “Louis Washkansky”
+- t3-carthage: “Third Punic War”
+- t3-naseby: “Battle of Naseby”
+- t3-lutzen-1632: “Battle of Lützen (1632)”
+- t3-missolonghi: “Third siege of Missolonghi”
+- t3-fatima: “Our Lady of Fátima”
+- t3-geneva-convention: “First Geneva Convention”
+- t3-canossa: “Road to Canossa”
+- t3-las-navas: “Battle of Las Navas de Tolosa”
+- t3-aberfan: “Aberfan disaster”
+- t3-wilhelm-gustloff: “MV Wilhelm Gustloff”
+- t3-north-sea-flood: “North Sea flood of 1953”
+- t3-schengen: “Schengen Agreement”
+- t3-anschluss: “Anschluss”
+- t3-kazan-1552: “Siege of Kazan”
+- t3-samsun-1919: “Turkish War of Independence”
+- t3-romulus-augustulus: “Romulus Augustulus”
+- t3-quit-india: “Quit India Movement”
+- t3-lahore-resolution: “Lahore Resolution”
+- t3-goa-1510: “Portuguese conquest of Goa”
+- t3-kabul-retreat: “1842 retreat from Kabul”
+- t3-humen-opium: “Destruction of opium at Humen”
+- t3-xian-incident: “Xi'an Incident”
+- t3-empress-myeongseong: “Empress Myeongseong”
+- t3-hormuz-1622: “Anglo-Persian capture of Hormuz”
+- t3-mungo-park: “Mungo Park (explorer)”
+- t3-golden-stool: “War of the Golden Stool”
+- t3-lumumba: “Patrice Lumumba”
+- t3-pioneer-column: “Pioneer Column”
+- t3-mamluk-massacre: “Muhammad Ali's rise to power”
+- t3-freetown: “Nova Scotian Settlers”
+- t3-oklahoma-land-run: “Land Rush of 1889”
+- t3-louisiana-purchase: “Louisiana Purchase”
+- t3-st-augustine: “History of St. Augustine, Florida”
+- t3-hawaii-overthrow: “Overthrow of the Hawaiian Kingdom”
+- t3-charlottetown: “Charlottetown Conference”
+- t3-batoche: “Battle of Batoche”
+- t3-montreal-1976: “1976 Summer Olympics”
+- t3-sack-panama: “Henry Morgan”
+- t3-haiti-independence: “Haitian Declaration of Independence”
+- t3-romero: “Óscar Romero”
+- t3-guayaquil: “Guayaquil Conference”
+- t3-tasman: “Abel Tasman”
+- t3-canberra: “History of Canberra”
+- t3-ophir-gold: “Edward Hargraves”
+- t3-tahiti-transit: “1769 transit of Venus observed from Tahiti”
+- t3-marne: “First Battle of the Marne”
+- t3-ypres-gas: “Second Battle of Ypres”
+- t3-chittagong-raid: “Chittagong armoury raid”
+- t3-shimonoseki: “Treaty of Shimonoseki”
+- t3-delphi: “Pythia”
+- t4-magna-carta: “Magna Carta”
+- t4-black-death-messina: “Black Death”
+- t4-perry-uraga: “Perry Expedition”
+- t4-soweto: “Soweto uprising”
+- t4-livingstone-stanley: “Henry Morton Stanley”
+- t4-marconi: “Guglielmo Marconi”
+- t4-cook-death: “Death of James Cook”
+- t4-borodino: “Battle of Borodino”
+- t4-falklands-surrender: “Falklands War”
+- t4-meerut: “Indian Rebellion of 1857”
+- t4-treaty-nanking: “Treaty of Nanking”
+- t4-market-garden: “Operation Market Garden”
+- t4-lanse-aux-meadows: “Norse settlement of North America”
+- t4-council-nicaea: “First Council of Nicaea”
+- t4-legnano: “Battle of Legnano”
+- t4-jena: “Battle of Jena–Auerstedt”
+- t4-white-mountain: “Battle of White Mountain”
+- t4-belgrade-1456: “Siege of Belgrade (1456)”
+- t4-glyndwr: “Owain Glyndŵr”
+- t4-bailen: “Battle of Bailén”
+- t4-zaragoza: “Siege of Zaragoza (1809)”
+- t4-council-trent: “Council of Trent”
+- t4-peace-utrecht: “Peace of Utrecht”
+- t4-brest-litovsk: “Treaty of Brest-Litovsk”
+- t4-locarno: “Locarno Treaties”
+- t4-mendel: “Gregor Mendel”
+- t4-augsburg-confession: “Augsburg Confession”
+- t4-council-ephesus: “Council of Ephesus”
+- t4-kyiv-baptism: “Christianization of Kievan Rus'”
+- t4-council-chalcedon: “Council of Chalcedon”
+- t4-wuchang: “Wuchang Uprising”
+- t4-shimabara: “Shimabara Rebellion”
+- t4-jingkang: “Jingkang incident”
+- t4-golconda: “Siege of Golconda”
+- t4-chittorgarh: “Siege of Chittorgarh (1567–1568)”
+- t4-nalanda: “Nalanda mahavihara”
+- t4-tondibi: “Battle of Tondibi”
+- t4-lagos-1851: “Reduction of Lagos”
+- t4-maychew: “Battle of Maychew”
+- t4-hippo: “Siege of Hippo Regius”
+- t4-lundys-lane: “Battle of Lundy's Lane”
+- t4-fort-mchenry: “Battle of Baltimore”
+- t4-celaya: “Battle of Celaya”
+- t4-zacatecas: “Battle of Zacatecas (1914)”
+- t4-bretton-woods: “Bretton Woods Conference”
+- t4-un-charter: “United Nations Conference on International Organization”
+- t4-camp-david: “Camp David Accords”
+- t4-portsmouth-1905: “Treaty of Portsmouth”
+- t4-cartier-hochelaga: “Jacques Cartier”
+- t4-la-salle: “René-Robert Cavelier, Sieur de La Salle”
+- t4-hudson-bay: “Henry Hudson”
+- t4-junin: “Battle of Junín”
+- t4-guararapes: “First Battle of Guararapes”
+- t4-portobelo: “Battle of Porto Bello (1739)”
+- t4-valparaiso-1866: “Bombardment of Valparaíso”
+- t4-coral-sea: “Battle of the Coral Sea”
+- t4-gate-pa: “Tauranga campaign”
+- t4-ruapekapeka: “Battle of Ruapekapeka”
+- t5-plataea: “Battle of Plataea”
+- t5-bounty-mutiny: “Mutiny on the Bounty”
+- t5-long-march-end: “Long March”
+- t5-lucy: “Lucy (hominid)”
+- t5-cahokia: “Monks Mound”
+- t5-selma: “Selma to Montgomery marches”
+- t5-sputnik: “Sputnik 1”
+- t5-olduvai: “Paranthropus boisei”
+- t5-westphalia: “Peace of Westphalia”
+- t5-diet-of-worms: “Diet of Worms”
+- t5-edict-nantes: “Edict of Nantes”
+- t5-toulon: “Siege of Toulon (1793)”
+- t5-marengo: “Battle of Marengo”
+- t5-eylau: “Battle of Eylau”
+- t5-vitoria: “Battle of Vitoria”
+- t5-izmail: “Siege of Izmail”
+- t5-elbe-day: “Elbe Day”
+- t5-spartacus: “Third Servile War”
+- t5-boudica: “Boudican revolt”
+- t5-eurovision-1956: “Eurovision Song Contest 1956”
+- t5-copernicus: “Nicolaus Copernicus”
+- t5-volta: “Voltaic pile”
+- t5-benz: “Benz Patent-Motorwagen”
+- t5-zeppelin: “Zeppelin LZ 1”
+- t5-great-heathen-army: “Great Heathen Army”
+- t5-arbroath: “Declaration of Arbroath”
+- t5-newport-rising: “Newport Rising”
+- t5-macartney: “Macartney Embassy”
+- t5-siege-busan: “Siege of Busanjin”
+- t5-batavia: “Batavia, Dutch East Indies”
+- t5-banda: “Dutch conquest of the Banda Islands”
+- t5-diponegoro: “Java War”
+- t5-rizal: “José Rizal”
+- t5-talikota: “Battle of Talikota”
+- t5-pratapgad: “Battle of Pratapgarh”
+- t5-rani-jhansi: “Lakshmibai, Rani of Jhansi”
+- t5-champaran: “Champaran Satyagraha”
+- t5-kandyan: “Kandyan Convention”
+- t5-riyadh-1902: “Battle of Riyadh”
+- t5-merv: “Mongol invasion of the Khwarazmian Empire”
+- t5-yermak: “Yermak Timofeyevich”
+- t5-chillianwala: “Battle of Chillianwala”
+- t5-kota-bharu: “Battle of Kota Bharu”
+- t5-james-brooke: “James Brooke”
+- t5-dong-da: “Battle of Ngọc Hồi-Đống Đa”
+- t5-sidi-ferruch: “Invasion of Algiers (1830)”
+- t5-antananarivo: “Second Madagascar expedition”
+- t5-uganda-railway: “Uganda Railway”
+- t5-uganda-martyrs: “Uganda Martyrs”
+- t5-taleh: “Somaliland campaign (1920)”
+- t5-addis-ababa: “History of Addis Ababa”
+- t5-thaba-bosiu: “Moshoeshoe I”
+- t5-omar-mukhtar: “Omar al-Mukhtar”
+- t5-ibn-battuta: “Ibn Battuta”
+- t5-donner: “Donner Party”
+- t5-pueblo-revolt: “Pueblo Revolt”
+- t5-red-river: “Red River Rebellion”
+- t5-comstock: “Comstock Lode”
+- t5-queretaro: “Maximilian I of Mexico”
+- t5-mormon: “Mormon pioneers”
+- t5-oka: “Oka Crisis”
+- t5-yara: “Cry of Yara”
+- t5-canudos: “War of Canudos”
+- t5-balboa: “Vasco Núñez de Balboa”
+- t5-rancagua: “Battle of Rancagua”
+- t5-inconfidencia: “Inconfidência Mineira”
+- t5-jose-marti: “José Martí”
+- t5-apia-cyclone: “1889 Apia cyclone”
+- t5-pt-109: “Patrol torpedo boat PT-109”
+- t5-elephant-island: “Imperial Trans-Antarctic Expedition”
+- t5-federation: “Federation of Australia”
+- t5-orakau: “Invasion of the Waikato”
+- t6-tordesillas: “Treaty of Tordesillas”
+- t6-carrhae: “Battle of Carrhae”
+- t6-arica: “Battle of Arica”
+- t6-whitby: “Synod of Whitby”
+- t6-clermont: “Council of Clermont”
+- t6-gagarin-landing: “Vostok 1”
+- t6-burke-wills: “Burke and Wills expedition”
+- t6-isurava: “Battle of Isurava”
+- t6-imphal: “Battle of Imphal”
+- t6-taung: “Taung Child”
+- t6-mafeking: “Siege of Mafeking”
+- t6-guadalupe-hidalgo: “Treaty of Guadalupe Hidalgo”
+- t6-kalinga: “Kalinga War”
+- t6-takashima: “Mongol invasions of Japan”
+- t6-ugra: “Great Stand on the Ugra River”
+- t6-cynoscephalae: “Battle of Cynoscephalae”
+- t6-kunersdorf: “Battle of Kunersdorf”
+- t6-berezina: “Battle of Berezina”
+- t6-vinegar-hill: “Battle of Vinegar Hill”
+- t6-vittorio-veneto: “Battle of Vittorio Veneto”
+- t6-caxton: “William Caxton”
+- t6-tulip-mania: “Tulip mania”
+- t6-book-of-kells: “Book of Kells”
+- t6-mappa-mundi: “Hereford Mappa Mundi”
+- t6-bayeux-tapestry: “Bayeux Tapestry”
+- t6-gundestrup: “Gundestrup cauldron”
+- t6-poyang: “Battle of Lake Poyang”
+- t6-sarhu: “Battle of Sarhū”
+- t6-ningyuan: “Battle of Ningyuan”
+- t6-albazin: “Siege of Albazin”
+- t6-jao-modo: “Battle of Jao Modo”
+- t6-salsu: “Battle of Salsu”
+- t6-ngasaunggyan: “Battle of Ngasaunggyan”
+- t6-nong-sarai: “Battle of Nong Sarai”
+- t6-bubat: “Battle of Bubat”
+- t6-tarain-1192: “Second Battle of Tarain”
+- t6-samugarh: “Battle of Samugarh”
+- t6-longewala: “Battle of Longewala”
+- t6-nahavand: “Battle of Nahavand”
+- t6-montgisard: “Battle of Montgisard”
+- t6-sarikamish: “Battle of Sarikamish”
+- t6-gura: “Battle of Gura”
+- t6-atbara: “Battle of Atbara”
+- t6-mbwila: “Battle of Mbwila”
+- t6-nsamankow: “Battle of Nsamankow”
+- t6-wayna-daga: “Battle of Wayna Daga”
+- t6-mareth: “Battle of the Mareth Line”
+- t6-tricamarum: “Battle of Tricamarum”
+- t6-sufetula: “Battle of Sufetula (647)”
+- t6-cerro-gordo: “Battle of Cerro Gordo”
+- t6-geronimo: “Geronimo”
+- t6-cholula: “Cholula massacre”
+- t6-centla: “La Malinche”
+- t6-mixton: “Mixtón War”
+- t6-huarina: “Battle of Huarina”
+- t6-bombona: “Pasto Campaign”
+- t6-cancha-rayada: “Battle of Cancha Rayada (1818)”
+- t6-yungay: “Battle of Yungay”
+- t6-rangiriri: “Battle of Rangiriri”
+- t6-lapita: “Lapita culture”
+- t7-numantia: “Numantine War”
+- t7-tupac-amaru: “Túpac Amaru II”
+- t7-jenner: “Edward Jenner”
+- t7-belovezha: “Belovezha Accords”
+- t7-khalkhin-gol: “Battles of Khalkhin Gol”
+- t7-nerchinsk: “Treaty of Nerchinsk”
+- t7-tel-el-kebir: “Battle of Tell El Kebir”
+- t7-dogali: “Battle of Dogali”
+- t7-mapungubwe: “Golden Rhinoceros of Mapungubwe”
+- t7-nag-hammadi: “Nag Hammadi library”
+- t7-antikythera: “Antikythera mechanism”
+- t7-nechtansmere: “Battle of Dun Nechtain”
+- t7-toro: “Battle of Toro”
+- t7-campaldino: “Battle of Campaldino”
+- t7-lewis-chessmen: “Lewis chessmen”
+- t7-hwangsanbeol: “Battle of Hwangsanbeol”
+- t7-gwiju: “Battle of Kuju”
+- t7-tabaruzaka: “Battle of Tabaruzaka”
+- t7-ryukyu-1609: “Invasion of Ryukyu”
+- t7-diaoyu: “Siege of Diaoyucheng”
+- t7-my-son: “Mỹ Sơn”
+- t7-kedukan-bukit: “Kedukan Bukit inscription”
+- t7-ramkhamhaeng: “Ram Khamhaeng Inscription”
+- t7-chausa: “Battle of Chausa”
+- t7-kannauj: “Battle of Kannauj”
+- t7-gujrat-1849: “Battle of Gujrat”
+- t7-gulnabad: “Battle of Gulnabad”
+- t7-myriokephalon: “Battle of Myriokephalon”
+- t7-toski: “Battle of Toski”
+- t7-coatit: “Battle of Coatit”
+- t7-segale: “Battle of Segale”
+- t7-gallabat: “Battle of Gallabat”
+- t7-ndondakusuka: “Battle of Ndondakusuka”
+- t7-katamanso: “Katamanso War”
+- t7-huamachuco: “Battle of Huamachuco”
+- t7-tarapaca: “Battle of Tarapacá”
+- t7-las-piedras: “Battle of Las Piedras (1811)”
+- t7-tarqui: “Battle of Tarqui”
+- t7-acosta-nu: “Battle of Acosta Ñu”
+- t7-mal-tiempo: “Battle of Mal Tiempo”
+- t7-ohaeawai: “Battle of Ōhaeawai”
+- t7-boulcott: “Hutt Valley campaign”
+- t7-shaggy-ridge: “Battle of Shaggy Ridge”
+- t7-lake-mungo: “Lake Mungo remains”
