@@ -50,6 +50,8 @@ export interface StoredData {
   claimPrompt: ClaimPromptState;
   /** Whether the globe shows its hand-sketched decorations (mountains, forests, ships…). */
   decorations: boolean;
+  /** "What's new" notices closed on this device, by version id (newest last). */
+  noticesDismissed: string[];
 }
 
 const empty = (): StoredData => ({
@@ -64,7 +66,10 @@ const empty = (): StoredData => ({
   practice: null,
   claimPrompt: { ...NEVER_SNOOZED },
   decorations: true,
+  noticesDismissed: [],
 });
+/** Only the most recent dismissals are kept: old notices never show again anyway. */
+const KEEP_NOTICES = 20;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 /** Submission records older than this many days are dropped. */
 const KEEP_SUBMISSIONS_DAYS = 7;
@@ -162,6 +167,9 @@ export function parseStored(raw: string | null): StoredData {
     if (v.units === 'mi' || v.units === 'km') data.units = v.units;
     data.seenIntro = v.seenIntro === true;
     data.decorations = v.decorations !== false;
+    if (Array.isArray(v.noticesDismissed)) {
+      data.noticesDismissed = v.noticesDismissed.filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 100).slice(-KEEP_NOTICES);
+    }
     return migrate(data);
   } catch {
     return empty();
@@ -401,6 +409,22 @@ export class LocalStore implements Persistence {
 
   setDecorations(on: boolean): void {
     this.data.decorations = on;
+    this.write();
+  }
+
+  hasPastResults(): boolean {
+    return this.playedGames().length > 0;
+  }
+
+  noticeDismissed(version: string): boolean {
+    this.data = this.read();
+    return this.data.noticesDismissed.includes(version);
+  }
+
+  dismissNotice(version: string): void {
+    this.data = this.read();
+    if (this.data.noticesDismissed.includes(version)) return;
+    this.data.noticesDismissed = [...this.data.noticesDismissed, version].slice(-KEEP_NOTICES);
     this.write();
   }
 

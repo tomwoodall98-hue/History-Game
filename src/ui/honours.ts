@@ -113,11 +113,15 @@ export class RollOfHonour {
     );
   }
 
-  /** Call each time the roll is shown: refreshes whatever is stale. `league` opens on that league's boards. */
-  open(opts: { focusName?: boolean; league?: string | null } = {}): void {
+  /**
+   * Call each time the roll is shown: refreshes whatever is stale. `league`
+   * opens on that league's boards; `foundLeague` opens the form to found one
+   * (after the name form, for a player with no name yet).
+   */
+  open(opts: { focusName?: boolean; league?: string | null; foundLeague?: boolean } = {}): void {
     this.focusName = !!opts.focusName;
     void this.loadProfile();
-    void this.desk?.open(opts.league ?? null);
+    void this.desk?.open(opts.league ?? null, !!opts.foundLeague);
     this.select(this.board, false);
     this.renderKeys();
   }

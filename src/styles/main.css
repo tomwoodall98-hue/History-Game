@@ -3077,3 +3077,223 @@ a.ledger-row:focus-visible {
     margin-left: auto;
   }
 }
+
+/* --------------------------------------------------------- what's new --- */
+/*
+ * "What's new": a notice cut from a gazette. A modal <dialog> in the top
+ * layer, a narrow printed column with a ruled border and a fleuron. It
+ * scrolls within itself on short screens; "Got it" stays in view.
+ */
+
+.whats-new {
+  --wn-paper: #f3e8cb;
+  width: min(460px, calc(100% - 24px));
+  max-width: none;
+  max-height: min(760px, calc(100% - 24px));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.whats-new[open] {
+  display: flex;
+  flex-direction: column;
+  animation: gz-open 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.whats-new::backdrop {
+  background: rgba(30, 18, 6, 0.45);
+  animation: fade-in 0.28s ease;
+}
+
+.wn-sheet {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--wn-paper);
+  background-image:
+    radial-gradient(ellipse 130% 95% at 50% 40%, transparent 55%, rgba(146, 98, 38, 0.22) 100%),
+    var(--paper-grain);
+  border: 1px solid #9c8156;
+  /* A clipping: a hair off square, with a soft shadow. */
+  transform: rotate(-0.4deg);
+  box-shadow:
+    0 1px 2px rgba(30, 18, 6, 0.25),
+    0 14px 40px rgba(30, 18, 6, 0.42);
+}
+
+/* The printer's ruled border: a thick and a thin line. */
+.wn-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 2px solid rgba(51, 34, 15, 0.72);
+  box-shadow: inset 0 0 0 2px var(--wn-paper), inset 0 0 0 3px rgba(51, 34, 15, 0.45);
+  pointer-events: none;
+}
+
+.wn-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 30px 8px;
+}
+
+.wn-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.wn-x:hover {
+  color: var(--ink);
+  background: rgba(51, 34, 15, 0.07);
+}
+
+.wn-x:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.wn-running {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 34px 12px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(51, 34, 15, 0.55);
+  font-family: var(--font-caps);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.wn-title {
+  margin: 0;
+  font-family: var(--font-caps);
+  font-weight: normal;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-wrap: balance;
+  outline: none;
+}
+
+.wn-ornament {
+  margin: 6px auto 4px;
+  width: 120px;
+  color: var(--ink-soft);
+}
+
+.wn-ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wn-intro {
+  margin: 0 0 10px;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.wn-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wn-item {
+  padding: 12px 0 10px;
+  border-top: 3px double rgba(51, 34, 15, 0.45);
+}
+
+.wn-item-title {
+  margin: 0 0 4px;
+  font-family: var(--font-caps);
+  font-weight: normal;
+  font-size: 19px;
+  letter-spacing: 0.03em;
+}
+
+.wn-numeral {
+  color: var(--red);
+}
+
+.wn-item-text,
+.wn-howto {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.42;
+  text-align: left;
+  hyphens: auto;
+}
+
+.wn-howto {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.wn-howto-label {
+  font-style: italic;
+  color: var(--red);
+}
+
+.wn-item-action {
+  margin: 8px 0 0;
+}
+
+.wn-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: 0 12px 12px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid rgba(51, 34, 15, 0.35);
+}
+
+/* Phones: nearly the full width, still a clipping on the table. */
+@media (max-width: 600px) {
+  .whats-new {
+    width: calc(100% - 16px);
+    max-height: calc(100% - 16px - var(--safe-top) - var(--safe-bottom));
+  }
+  .wn-sheet {
+    transform: none;
+  }
+  .wn-scroll {
+    padding: 20px 20px 6px;
+  }
+  .wn-title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whats-new[open],
+  .whats-new::backdrop {
+    animation: none;
+  }
+}

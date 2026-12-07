@@ -176,7 +176,7 @@ function newApp(puzzle: Puzzle, storage: MemoryStorage, today: string, service: 
   const map = new FakeMap();
   const store = new mod.LocalStore(() => today, storage as unknown as Storage);
   const reading = new mod.ReadingList(() => Promise.resolve(fakeReading));
-  const app = new mod.App(root, map as unknown as GlobeView, puzzle, store, clock(today), () => Promise.resolve(null), service, null, reading);
+  const app = new mod.App(root, map as unknown as GlobeView, puzzle, store, clock(today), () => Promise.resolve(null), service, null, reading, null, { notice: null });
   return { app, root, map, store };
 }
 

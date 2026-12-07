@@ -315,6 +315,7 @@ function newApp(opts: { storage?: MemoryStorage; server?: FakeServer; joinCode?:
   const app = new mod.App(root, new FakeMap() as unknown as GlobeView, puzzle, store, clock, () => Promise.resolve(null), server.stats(), null, null, null, {
     leagues: server.service(),
     joinCode: opts.joinCode ?? null,
+    notice: null,
   });
   return { app, root, server, me, store };
 }
@@ -614,7 +615,7 @@ test('no leagues, no lines; and nothing league-shaped without the service', asyn
   const bare = document.getElementById('app')!;
   const store = new mod.LocalStore(() => TODAY, new MemoryStorage() as unknown as Storage);
   const puzzle: Puzzle = { ...mod.dailyPuzzle(bank, schedule, TODAY), archive: false, mode: 'play' };
-  const plain = new mod.App(bare, new FakeMap() as unknown as GlobeView, puzzle, store, clock, () => Promise.resolve(null), server.stats(), null, null, null, { joinCode: 'ABC123' });
+  const plain = new mod.App(bare, new FakeMap() as unknown as GlobeView, puzzle, store, clock, () => Promise.resolve(null), server.stats(), null, null, null, { joinCode: 'ABC123', notice: null });
   plain.start();
   await settle();
   assert.equal(bare.dataset.phase, 'start', 'a join link without leagues is ignored');
