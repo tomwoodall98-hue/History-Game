@@ -22,6 +22,9 @@ import type { SummaryCache } from '../game/wikipedia';
 import type { ReadingList } from '../game/reading';
 import { Gazetteer, type EntryOptions } from './gazetteer';
 import { RollOfHonour } from './honours';
+import { JoinInvitation } from './leagues';
+import type { LeagueService } from '../game/leagueApi';
+import { standingLines, type Standing } from '../game/leagues';
 import { AlmanacPage, type AlmanacBank } from './almanac';
 import type { GuessDot } from '../game/almanac';
 import { shortDay } from '../game/leaderboard';
@@ -31,7 +34,15 @@ import { claimPromptDue, MAX_SNOOZES, SNOOZE_DAYS } from '../game/claimPrompt';
 import { routeQuery } from '../game/route';
 import { h, roman, countUp, copyText } from './dom';
 
-type Phase = 'start' | 'guess' | 'reveal' | 'results' | 'review' | 'ledger' | 'honours' | 'almanac' | 'almanac-map';
+type Phase = 'start' | 'guess' | 'reveal' | 'results' | 'review' | 'ledger' | 'honours' | 'almanac' | 'almanac-map' | 'join';
+
+/** Optional extras for the App. */
+export interface AppExtras {
+  /** Private leagues; null or left out when they aren't available. */
+  leagues?: LeagueService | null;
+  /** The code a join link (?join=CODE) opened the page with. */
+  joinCode?: string | null;
+}
 
 const PIPS = 7;
 /** Longest wait for the country outlines before scoring on distance alone. */
@@ -120,6 +131,18 @@ export class App {
   /** Today's board, for where the player would rank. */
   private todayBoard: Leaderboard | null = null;
   private boardRequested = false;
+  /** Private leagues; null when they aren't available. */
+  private readonly leagues: LeagueService | null;
+  /** A join link to answer before anything else; cleared once shown. */
+  private joinCode: string | null;
+  /** Where the results screen lists the player's league standings, while it is open. */
+  private standingsSlot: HTMLElement | null = null;
+  /** The player's place today in each league, as last fetched. */
+  private standings: Standing[] | null = null;
+  private standingsFetchedAt = 0;
+  private standingsToken = 0;
+  /** Today's result going to the server (once a visit), for whatever needs it in first. */
+  private submission: Promise<void> | null = null;
 
   constructor(
     private readonly root: HTMLElement,
@@ -137,7 +160,11 @@ export class App {
     reading: ReadingList | null = null,
     /** The whole question bank and schedule, for "Your Almanac"; null to leave it out. */
     private readonly bank: AlmanacBank | null = null,
+    extras: AppExtras = {},
   ) {
+    // Leagues sit on the roll, so they need the stats service too.
+    this.leagues = statsService ? (extras.leagues ?? null) : null;
+    this.joinCode = this.leagues ? (extras.joinCode ?? null) : null;
     this.summaries = summaries;
     this.reading = reading;
     this.units = store.getUnits();
@@ -198,8 +225,14 @@ export class App {
     if (statsService) void this.loadProfile();
   }
 
-  /** Decide where to begin: intro, mid-game, today's results, or the first question to review. */
+  /** Decide where to begin: a join link's invitation first, then intro, mid-game, today's results, or the first question to review. */
   start(): void {
+    if (this.joinCode) {
+      const code = this.joinCode;
+      this.joinCode = null;
+      this.showJoin(code);
+      return;
+    }
     if (this.mode === 'review') this.showStep(0);
     else if (this.game.finished) this.showResults(false);
     else if (this.game.rounds.length > 0 || this.game.pendingGuess) this.beginRound();
@@ -639,6 +672,7 @@ export class App {
     this.statsSlot = this.statsService && playing ? h('section', { class: 'day-stats', 'aria-label': 'How everyone else did', 'aria-live': 'polite' }) : null;
     this.claimSlot = this.statsService && todayDaily ? h('section', { class: 'claim-prompt', 'aria-labelledby': 'claim-title', hidden: true }) : null;
     this.claimRank = this.claimSlot ? h('p', { class: 'claim-rank', hidden: true }) : null;
+    this.standingsSlot = this.leagues && todayDaily ? h('ul', { class: 'league-standings', 'aria-label': 'Your leagues today', hidden: true }) : null;
 
     const stats = this.store.stats();
     const countdown = h('span', { class: 'countdown-value' }, '');
@@ -659,6 +693,7 @@ export class App {
           ? h('p', { class: 'practice-compare' }, `Original: ${formatNumber(original)} · Practice: ${formatNumber(this.total)}`)
           : null,
         h('p', { class: 'emoji-row', 'aria-hidden': 'true' }, scores.map(emojiFor).join('')),
+        this.standingsSlot,
         this.claimSlot,
         table,
         this.statsSlot,
@@ -698,6 +733,8 @@ export class App {
     // Fresh stats each time the results are opened (they fill up through the day).
     if (Date.now() - this.statsFetchedAt > 30_000) void this.refreshStats();
     else this.renderStats();
+    if (Date.now() - this.standingsFetchedAt > 30_000) void this.refreshStandings();
+    else this.renderStandings();
     this.announce(
       practice
         ? `Practice finished, not scored. ${formatNumber(this.total)} out of ${formatNumber(MAX_SCORE)}${original != null ? `; your original score was ${formatNumber(original)}` : ''}.`
@@ -755,6 +792,7 @@ export class App {
       case 'honours':
       case 'almanac':
       case 'almanac-map':
+      case 'join':
         return this.closeLedger ?? (() => this.start());
       default:
         return () => this.showResults(false);
@@ -882,7 +920,7 @@ export class App {
     const token = ++this.statsToken;
     if (!this.dayStats) this.statsState = 'loading';
     this.renderStats();
-    await this.submitIfDue();
+    await this.submitOnce();
     const stats = await this.statsService.stats(this.puzzle.dateKey, this.total);
     if (token !== this.statsToken) return;
     // Keep what we had if a refresh fails; say "unavailable" only with nothing to show.
@@ -893,6 +931,101 @@ export class App {
     this.statsFetchedAt = Date.now();
     this.renderStats();
     this.updateClaimRank();
+  }
+
+  /** Submits today's result if it is due, once a visit; every caller waits for the same attempt. */
+  private submitOnce(): Promise<void> {
+    return (this.submission ??= this.submitIfDue());
+  }
+
+  // ------------------------------------------------------------ leagues ---
+
+  /**
+   * "Office League: 2nd of 9 today", one line per league, under today's
+   * score. Fetched once today's result is in, so it counts. Never throws.
+   */
+  private async refreshStandings(): Promise<void> {
+    const service = this.leagues;
+    if (!service || !this.standingsSlot || this.game.dateKey !== this.clock.todayKey()) return;
+    const token = ++this.standingsToken;
+    await this.submitOnce();
+    const id = this.store.playerId();
+    if (!id) return;
+    const standings = await service.standings(id);
+    if (token !== this.standingsToken) return;
+    if (standings) {
+      this.standings = standings;
+      this.standingsFetchedAt = Date.now();
+    }
+    this.renderStandings();
+  }
+
+  private renderStandings(): void {
+    const slot = this.standingsSlot;
+    if (!slot?.isConnected) return;
+    const lines = this.standings ? standingLines(this.standings) : [];
+    slot.hidden = lines.length === 0;
+    slot.replaceChildren(
+      ...lines.map((line) =>
+        h(
+          'li',
+          null,
+          h(
+            'button',
+            { type: 'button', class: 'league-standing', onclick: () => this.showHonours(() => this.showResults(false), false, line.id) },
+            line.text,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /** The player's leagues changed: the end screen's lines need fetching again. */
+  private leaguesChanged(): void {
+    this.standingsFetchedAt = 0;
+    this.standings = null;
+  }
+
+  /** What a join link opens: the invitation, then on to the puzzle. */
+  private showJoin(code: string): void {
+    const leagues = this.leagues;
+    if (!leagues || !this.statsService) return this.start();
+    this.setPhase('join');
+    window.clearInterval(this.countdownTimer);
+    this.slip.hidden = true;
+    this.map.setPickEnabled(false);
+    const carryOn = () => this.start();
+    const invitation = new JoinInvitation({
+      code,
+      leagues,
+      stats: this.statsService,
+      playerId: () => this.store.playerId(),
+      onNamed: (name) => {
+        this.honours?.named(name);
+        this.setUsername(name);
+      },
+      onJoined: () => {
+        this.leaguesChanged();
+        this.announce('You’ve joined the league.');
+      },
+      onView: (league) => this.showHonours(carryOn, false, league.id),
+      onClose: carryOn,
+    });
+    this.primary = null;
+    this.closeLedger = carryOn;
+    this.panel.className = 'panel panel-honours panel-join';
+    this.panel.setAttribute('aria-label', 'An invitation to join a league');
+    this.panel.replaceChildren(
+      h('p', { class: 'results-kicker' }, 'An invitation'),
+      h('h2', { class: 'results-title' }, 'A Private League'),
+      h('div', { class: 'rule', 'aria-hidden': 'true' }),
+      invitation.element,
+    );
+    this.panelVeil.hidden = false;
+    this.panelVeil.scrollTop = 0;
+    this.updateInsets();
+    this.map.resetView(0);
+    void invitation.open();
   }
 
   /**
@@ -1152,13 +1285,19 @@ export class App {
   // ------------------------------------------------------ roll of honour ---
 
   /** The leaderboards and the player's name, on a ledger page. */
-  private showHonours(back: () => void, focusName = false): void {
+  private showHonours(back: () => void, focusName = false, league: string | null = null): void {
     if (!this.statsService) return;
     this.setPhase('honours');
     window.clearInterval(this.countdownTimer);
     this.slip.hidden = true;
     this.map.setPickEnabled(false);
-    const honours = (this.honours ??= new RollOfHonour(this.statsService, this.store, (name) => this.setUsername(name)));
+    const honours = (this.honours ??= new RollOfHonour(
+      this.statsService,
+      this.store,
+      (name) => this.setUsername(name),
+      this.leagues,
+      () => this.leaguesChanged(),
+    ));
     const close = h('button', { class: 'ink-button primary', type: 'button', onclick: () => back() }, 'Close');
     this.primary = close;
     this.closeLedger = back;
@@ -1171,7 +1310,7 @@ export class App {
       honours.element,
       close,
     );
-    honours.open({ focusName });
+    honours.open({ focusName, league });
     this.panelVeil.hidden = false;
     this.panelVeil.scrollTop = 0;
     // From "Claim a username", the name field takes focus once the profile is in.
@@ -1418,7 +1557,7 @@ export class App {
       this.primary?.click();
     } else if (e.key === 'Escape' && this.phase === 'review') {
       this.closeReview();
-    } else if (e.key === 'Escape' && (this.phase === 'ledger' || this.phase === 'honours' || this.phase === 'almanac')) {
+    } else if (e.key === 'Escape' && (this.phase === 'ledger' || this.phase === 'honours' || this.phase === 'almanac' || this.phase === 'join')) {
       this.closeLedger?.();
     } else if (e.key === 'Escape' && this.phase === 'almanac-map') {
       this.backToAlmanac();

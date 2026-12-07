@@ -9,7 +9,9 @@
  *
  * The SQL is in supabase/daily-stats.sql (results and stats),
  * supabase/profiles-leaderboards.sql (usernames and leaderboards) and
- * supabase/almanac.sql (a player's own results, for the Almanac).
+ * supabase/almanac.sql (a player's own results, for the Almanac). Private
+ * leagues (supabase/leagues.sql) have a client of their own, leagueApi.ts,
+ * sharing the same caller.
  */
 import { parseStats, type DayStats } from './stats';
 import { parseLeaderboard, type Board, type Leaderboard } from './leaderboard';
@@ -133,9 +135,12 @@ export function isPrivilegedKey(key: string): boolean {
   }
 }
 
-export function createStatsService(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS): StatsService {
-  /** One POST with a timeout covering the whole exchange, body included; `fallback` on any failure. */
-  const call = async <T>(path: string, body: unknown, read: (res: Response) => Promise<T>, fallback: T, headers: Record<string, string> = {}): Promise<T> => {
+/** One POST to the REST API: `read` turns the response into a value, and any failure gives `fallback`. */
+export type Caller = <T>(path: string, body: unknown, read: (res: Response) => Promise<T>, fallback: T, headers?: Record<string, string>) => Promise<T>;
+
+/** POSTs with a timeout covering the whole exchange, body included. Never throws. */
+export function createCaller(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS): Caller {
+  return async (path, body, read, fallback, headers = {}) => {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
@@ -152,6 +157,10 @@ export function createStatsService(config: StatsConfig, fetchImpl: typeof fetch 
       clearTimeout(timer);
     }
   };
+}
+
+export function createStatsService(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS): StatsService {
+  const call = createCaller(config, fetchImpl, timeoutMs);
 
   return {
     submit: ({ playerId, date, total, rounds }) =>

@@ -463,6 +463,87 @@ select public.username_problem('SomeName');
 To change the blocklists, edit `username_problem()` in the script and in
 `src/game/username.ts`, then re-run the script.
 
+## Private leagues
+
+With stats switched on, any player with a username can keep a roll among
+friends. Leagues live on the Roll of Honour:
+
+- **Showing.** Once the player is in a league, a selector above the index
+  tabs offers "Everyone" and each of their leagues. A league shows the same
+  four boards (Today, Total, Best, Average), ranked the same way, among its
+  members only, with every ranked member listed and the player's own row
+  marked. Best average needs only **5** daily games in a league (10 on the
+  main roll).
+- **The league card**, under the board: the founder, the member count, the
+  6-character join code and **Copy invite link** (`…/?join=CODE`), the
+  members, and **Leave league** (or, for the founder, **Manage the league**:
+  rename, a new join code, remove a member, delete the league; each asks
+  first).
+- **Found a league** and **Join with a code**, under the player's name. A
+  name is 3–30 letters, numbers, spaces and simple punctuation (`' ’ & . , !
+  ? ( ) -`), with at least one letter, checked against the username
+  blocklist word by word (so "Swan Kings" is fine and "F U C K" isn't).
+- **Limits:** 5 leagues a player (those they founded included), 50 members a
+  league. Codes are Crockford base32 (no I, L, O or U), typed forgivingly:
+  case, spaces and dashes don't matter, and O reads as 0, I and L as 1.
+
+**Join links.** `?join=CODE` opens an invitation before anything else: the
+league's name and size, then **Join the league**. A player without a username
+signs the roll right there and is joined as soon as the name is claimed. The
+code leaves the address bar at once, so a reload or a shared result doesn't
+carry it.
+
+**The end screen.** After today's daily, a player in leagues sees a line per
+league under their score, "Office League: 2nd of 9 today" (of the members who
+have played today; "joint 2nd" on a tie). Each opens that league's board.
+
+**Privacy.** The join code is the only way in: nothing lists or searches
+leagues. No function returns a player ID, and a member sees only the leagues
+they are in, with other members' usernames, never which other leagues those
+members belong to. A league is referred to by a random UUID that grants
+nothing by itself: every call checks the caller's player ID is a member (or,
+for the owner's tools, the owner). Any member can see the code and invite
+others; the founder can change it to shut out an old link.
+
+**Setting it up.** After `daily-stats.sql` and `profiles-leaderboards.sql`,
+run [`supabase/leagues.sql`](supabase/leagues.sql) once in the Supabase SQL
+Editor; it is safe to re-run. It adds `leagues` and `league_members` (Row
+Level Security on, no grants) and `SECURITY DEFINER` functions with an empty
+`search_path`: `my_leagues`, `create_league`, `league_by_code`, `join_league`,
+`leave_league`, `league_members_list`, `rename_league`,
+`regenerate_league_code`, `remove_league_member`, `delete_league`,
+`league_leaderboard` and `my_league_standings`. The limits are set at the
+top (`league_max_per_player()`, `league_max_members()`,
+`league_min_average_games()`) and mirrored in
+[`src/game/leagues.ts`](src/game/leagues.ts); a test checks they match.
+`tests/leaguesSql.test.ts` runs the script in PGlite: joining, leaving, the
+limits, the owner's tools, the boards, the standings, the name rules against
+the game's copy, and that no player ID ever comes back.
+
+Deleting a username (see the Roll of Honour admin notes) also takes it out of
+every league and deletes the leagues it founded.
+
+**Admin.** In the SQL Editor (two leagues may share a name, so pick one by its
+code):
+
+```sql
+-- Find a league:
+select l.id, l.name, l.join_code, p.username as owner,
+       (select count(*) from public.league_members m where m.league_id = l.id) as members
+from public.leagues l join public.profiles p on p.player_id = l.owner_id
+where lower(l.name) = lower('Office League') or l.join_code = upper('ABC123');
+
+-- Rename a league (3–30 characters; select public.league_name_problem('New Name') is null if fine):
+update public.leagues set name = 'New Name', updated_at = now()
+where join_code = upper('ABC123');
+
+-- Delete a league (memberships go with it; everyone's results stay):
+delete from public.leagues where join_code = upper('ABC123');
+```
+
+The script's last comment block also has snippets to hand a league to another
+member and to take someone out of a league.
+
 ## Your Almanac
 
 "Your Almanac" is the player's own record: from the links on the start and

@@ -22,6 +22,8 @@ import { dailyPuzzle, scheduledIds, type Schedule } from './game/schedule';
 import { LocalStore } from './game/storage';
 import { CountryIndex, type CountryLookup } from './game/countries';
 import { createStatsService, statsConfig } from './game/statsApi';
+import { createLeagueService } from './game/leagueApi';
+import { joinCodeFromSearch } from './game/leagues';
 import { SummaryCache } from './game/wikipedia';
 import { ReadingList } from './game/reading';
 
@@ -104,7 +106,11 @@ decorButton.addEventListener('click', () => {
 });
 const query = canonicalQuery(route, todayKey);
 const asked = new URLSearchParams(location.search);
-if ((asked.has('day') || asked.has('mode')) && location.search !== query) history.replaceState(null, '', location.pathname + query + location.hash);
+// A join link (?join=CODE) opens an invitation before anything else. The
+// code comes out of the address with the rest of the tidying, so a reload,
+// a bookmark or a shared result doesn't carry it on.
+const joinCode = joinCodeFromSearch(location.search);
+if ((asked.has('day') || asked.has('mode') || asked.has('join')) && location.search !== query) history.replaceState(null, '', location.pathname + query + location.hash);
 
 /** The questions a day was actually played with, if they are known. */
 function playedQuestionIds(): string[] | null {
@@ -149,6 +155,9 @@ const loadCountries = (): Promise<CountryLookup | null> =>
 // publishable key. Without them the game simply has no stats panel.
 const statsCfg = statsConfig(import.meta.env);
 const statsService = statsCfg ? createStatsService(statsCfg) : null;
+// Private leagues (supabase/leagues.sql) ride on the same project.
+const leagueService = statsCfg ? createLeagueService(statsCfg) : null;
+
 
 // "Read more": Wikipedia summaries, fetched only for questions already
 // answered (the App's ReadMore guard sees to that) and kept for the visit.
@@ -170,7 +179,7 @@ Promise.all([basePromise, questionsPromise])
     document.getElementById('loading')?.classList.add('done');
     // "Your Almanac" reads past games against the whole bank and the schedule.
     const bank = { questions, scheduledIds: (day: string) => scheduledIds(scheduleData as Schedule, day) };
-    const app = new App(root, map, puzzle, store, clock, loadCountries, statsService, summaries, reading, bank);
+    const app = new App(root, map, puzzle, store, clock, loadCountries, statsService, summaries, reading, bank, { leagues: leagueService, joinCode });
     app.start();
     void loadCountries();
     // Handy for debugging in the console.
