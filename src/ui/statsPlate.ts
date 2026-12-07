@@ -7,15 +7,20 @@
 import { BAND, BANDS, bandOf, histogramBars, scoreX, type DayStats, type Rect } from '../game/stats';
 import { MAX_SCORE, formatNumber } from '../game/scoring';
 
-const W = 330;
+export const W = 330;
 const H = 204;
 /** The plotting area inside the plate. */
 const PLOT: Rect = { x: 22, y: 34, w: W - 44, h: 118 };
-const INK = '#33220f';
-const FAINT = '#8a7253';
-const RED = '#8a2a1b';
+export const INK = '#33220f';
+export const FAINT = '#8a7253';
+export const RED = '#8a2a1b';
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+/** The plate itself: a double ruled border round a `w` × `h` engraving. */
+export const plateBorder = (w: number, h: number) =>
+  `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="${INK}" stroke-width="1.4"/>` +
+  `<rect x="4.5" y="4.5" width="${w - 9}" height="${h - 9}" fill="none" stroke="${INK}" stroke-width="0.5"/>`;
 
 /** A short description for screen readers. */
 export function plateLabel(stats: DayStats, score: number | null): string {
@@ -31,7 +36,31 @@ export function plateLabel(stats: DayStats, score: number | null): string {
 }
 
 export function statsPlateSVG(stats: DayStats, score: number | null, id = 'plate'): string {
-  const bars = histogramBars(stats.histogram, PLOT, 3);
+  return histogramPlateSVG({
+    histogram: stats.histogram,
+    mark: score == null ? null : { score, text: `Yours: ${formatNumber(score)}` },
+    label: plateLabel(stats, score),
+    caption: `Points scored, in bands of ${BAND}`,
+    id,
+  });
+}
+
+export interface HistogramPlate {
+  /** Counts per band of BAND points. */
+  histogram: number[];
+  /** A score to mark with the red needle (its band cross-hatched), and its label. */
+  mark: { score: number; text: string } | null;
+  /** For screen readers. */
+  label: string;
+  caption: string;
+  /** Prefix for the pattern ids, unique on the page. */
+  id: string;
+}
+
+/** A histogram of totals as an engraved plate (the day's scores, or the player's own). */
+export function histogramPlateSVG({ histogram, mark, label, caption, id }: HistogramPlate): string {
+  const score = mark?.score ?? null;
+  const bars = histogramBars(histogram, PLOT, 3);
   const mine = score == null ? -1 : bandOf(score);
   const base = PLOT.y + PLOT.h;
   const out: string[] = [];
@@ -44,9 +73,7 @@ export function statsPlateSVG(stats: DayStats, score: number | null, id = 'plate
     `<pattern id="${id}-cross" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">`,
     `<line x1="0" y1="0" x2="0" y2="3.2" stroke="${RED}" stroke-width="1.1"/><line x1="0" y1="0" x2="3.2" y2="0" stroke="${RED}" stroke-width="0.8"/></pattern>`,
     `</defs>`,
-    // The plate: a double ruled border.
-    `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${INK}" stroke-width="1.4"/>`,
-    `<rect x="4.5" y="4.5" width="${W - 9}" height="${H - 9}" fill="none" stroke="${INK}" stroke-width="0.5"/>`,
+    plateBorder(W, H),
   );
 
   // Ruled ground: faint dotted lines at quarters of the tallest band.
@@ -72,21 +99,21 @@ export function statsPlateSVG(stats: DayStats, score: number | null, id = 'plate
     out.push(`<line x1="${x}" y1="${base}" x2="${x}" y2="${base + (major ? 6 : 3)}" stroke="${INK}" stroke-width="${major ? 1.1 : 0.7}"/>`);
     if (major) out.push(`<text x="${x}" y="${base + 19}" text-anchor="middle" class="plate-figure">${formatNumber(v)}</text>`);
   }
-  out.push(`<text x="${W / 2}" y="${H - 12}" text-anchor="middle" class="plate-caption">Points scored, in bands of ${BAND}</text>`);
+  out.push(`<text x="${W / 2}" y="${H - 12}" text-anchor="middle" class="plate-caption">${esc(caption)}</text>`);
 
   // The player's mark: a red needle down to the base line, labelled above.
-  if (score != null) {
-    const x = scoreX(score, PLOT);
+  if (mark) {
+    const x = scoreX(mark.score, PLOT);
     const lx = Math.max(PLOT.x + 34, Math.min(PLOT.x + PLOT.w - 34, x));
     out.push(
       `<line x1="${x.toFixed(1)}" y1="${PLOT.y - 4}" x2="${x.toFixed(1)}" y2="${base}" stroke="${RED}" stroke-width="1.3" stroke-dasharray="3 2"/>`,
       `<path d="M${(x - 4).toFixed(1)},${PLOT.y - 9} L${(x + 4).toFixed(1)},${PLOT.y - 9} L${x.toFixed(1)},${PLOT.y - 2} Z" fill="${RED}"/>`,
-      `<text x="${lx.toFixed(1)}" y="${PLOT.y - 13}" text-anchor="middle" class="plate-you">Yours: ${formatNumber(score)}</text>`,
+      `<text x="${lx.toFixed(1)}" y="${PLOT.y - 13}" text-anchor="middle" class="plate-you">${esc(mark.text)}</text>`,
     );
   }
 
   return (
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(plateLabel(stats, score))}" xmlns="http://www.w3.org/2000/svg">` +
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">` +
     out.join('') +
     `</svg>`
   );

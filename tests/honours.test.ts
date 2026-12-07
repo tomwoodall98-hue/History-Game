@@ -47,6 +47,7 @@ function fakeService() {
   const service: StatsService = {
     submit: async () => true,
     stats: async () => null,
+    myResults: async () => [],
     profile: async (id): Promise<Profile> => {
       calls.push(`profile ${id}`);
       return { username: names.get(id) ?? null, games: names.has(id) ? 12 : 0 };

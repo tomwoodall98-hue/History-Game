@@ -1,4 +1,5 @@
 import type { Units } from './scoring';
+import type { Region } from './regions';
 
 export type LngLat = [number, number];
 
@@ -29,6 +30,12 @@ export interface Question {
    * country outlines miss (an island too small for them). Usually left out.
    */
   country?: string;
+  /**
+   * The continent it happened in, or "sea" for an event at sea. Worked out at
+   * build time from the country outlines (`npm run build:regions`); the
+   * Almanac breaks scores down by it.
+   */
+  region?: Region;
   /** One or two sentences shown after the guess. */
   note: string;
   /**
@@ -139,6 +146,11 @@ export interface Persistence {
   saveArchiveGame(game: SavedGame): void;
   /** The original finished result for a day (daily or archive); null if the day wasn't finished. */
   playedGame(dateKey: string): PlayedGame | null;
+  /**
+   * Every day's original, finished result, oldest first: daily games, and
+   * archive games for days not finished on the day. Never practice replays.
+   */
+  playedGames(): PlayedGame[];
   /** A practice replay of a day, if one was started. */
   loadPracticeGame(dateKey: string): SavedGame | null;
   /** Saves a practice replay in a slot of its own: never the day's result, streaks or stats. */

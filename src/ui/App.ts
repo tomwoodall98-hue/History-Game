@@ -22,13 +22,16 @@ import type { SummaryCache } from '../game/wikipedia';
 import type { ReadingList } from '../game/reading';
 import { Gazetteer, type EntryOptions } from './gazetteer';
 import { RollOfHonour } from './honours';
+import { AlmanacPage, type AlmanacBank } from './almanac';
+import type { GuessDot } from '../game/almanac';
+import { shortDay } from '../game/leaderboard';
 import { claimForm } from './claimForm';
 import { projectedRank, projectionText, type Leaderboard } from '../game/leaderboard';
 import { claimPromptDue, MAX_SNOOZES, SNOOZE_DAYS } from '../game/claimPrompt';
 import { routeQuery } from '../game/route';
 import { h, roman, countUp, copyText } from './dom';
 
-type Phase = 'start' | 'guess' | 'reveal' | 'results' | 'review' | 'ledger' | 'honours';
+type Phase = 'start' | 'guess' | 'reveal' | 'results' | 'review' | 'ledger' | 'honours' | 'almanac' | 'almanac-map';
 
 const PIPS = 7;
 /** Longest wait for the country outlines before scoring on distance alone. */
@@ -90,6 +93,14 @@ export class App {
   private readonly gazetteer: Gazetteer;
   /** The leaderboards, made the first time they are opened. */
   private honours: RollOfHonour | null = null;
+  /** "Your Almanac", made the first time it is opened. */
+  private almanac: AlmanacPage | null = null;
+  /** The marks on the map of past guesses, newest first. */
+  private almanacDots: GuessDot[] = [];
+  /** Where the Almanac page was scrolled to, for coming back from its map. */
+  private almanacScroll = 0;
+  private readonly summaries: SummaryCache | null;
+  private readonly reading: ReadingList | null;
   /** Played (the default), practice (never scored) or review (read-only). */
   private readonly mode: PuzzleMode;
   /** The day's original result, in practice and review. */
@@ -124,7 +135,11 @@ export class App {
     summaries: SummaryCache | null = null,
     /** "Further reading" books for Read more; null to leave them out. */
     reading: ReadingList | null = null,
+    /** The whole question bank and schedule, for "Your Almanac"; null to leave it out. */
+    private readonly bank: AlmanacBank | null = null,
   ) {
+    this.summaries = summaries;
+    this.reading = reading;
     this.units = store.getUnits();
     const ids = puzzle.questions.map((q) => q.id);
     const fresh = (): SavedGame => ({ dateKey: puzzle.dateKey, puzzle: puzzle.number, questionIds: ids, rounds: [], pendingGuess: null, finished: false });
@@ -155,8 +170,15 @@ export class App {
       this.header.append(archiveStamp(label));
       root.dataset.mode = label.toLowerCase();
     }
-    this.claimLink = h('button', { class: 'claim-link', type: 'button', hidden: true, onclick: () => this.openClaim() }, 'Claim a username');
-    this.header.append(this.claimLink);
+    this.claimLink = h('button', { class: 'claim-link masthead-link', type: 'button', hidden: true, onclick: () => this.openClaim() }, 'Claim a username');
+    this.header.append(
+      h(
+        'div',
+        { class: 'masthead-links' },
+        bank ? h('button', { class: 'almanac-link masthead-link', type: 'button', onclick: () => this.showAlmanac(this.resumeScreen()) }, 'Your Almanac') : null,
+        this.claimLink,
+      ),
+    );
     this.compass = h('div', { class: 'compass', 'aria-hidden': 'true', html: compassRoseSVG() });
     this.slip = h('section', { class: 'slip', 'aria-label': 'Question', hidden: true });
     this.panel = h('section', { class: 'panel', role: 'dialog', 'aria-modal': 'false' });
@@ -219,6 +241,11 @@ export class App {
   }
 
   private setPhase(phase: Phase): void {
+    // Leaving the map of past guesses takes its marks away with it.
+    if (this.phase === 'almanac-map' && phase !== 'almanac-map') {
+      this.map.clearDots();
+      this.map.clearMarkers();
+    }
     this.phase = phase;
     this.root.dataset.phase = phase;
   }
@@ -314,6 +341,7 @@ export class App {
     return h(
       'p',
       { class: 'archive-links' },
+      this.bank ? h('button', { class: 'ink-button subtle', type: 'button', onclick: () => this.showAlmanac(back) }, 'Your Almanac') : null,
       h('button', { class: 'ink-button subtle', type: 'button', onclick: () => this.showLedger(back) }, 'Past puzzles'),
       this.statsService
         ? h('button', { class: 'ink-button subtle', type: 'button', onclick: () => this.showHonours(back) }, 'Roll of Honour')
@@ -725,6 +753,8 @@ export class App {
       }
       case 'ledger':
       case 'honours':
+      case 'almanac':
+      case 'almanac-map':
         return this.closeLedger ?? (() => this.start());
       default:
         return () => this.showResults(false);
@@ -1148,6 +1178,159 @@ export class App {
     if (!focusName) requestAnimationFrame(() => honours.focusTarget.focus({ preventScroll: true }));
   }
 
+  // -------------------------------------------------------- your almanac ---
+
+  /** The player's own record, on a ledger page. */
+  private showAlmanac(back: () => void, restoreScroll = false): void {
+    if (!this.bank) return;
+    this.setPhase('almanac');
+    window.clearInterval(this.countdownTimer);
+    this.slip.hidden = true;
+    this.map.setPickEnabled(false);
+    const almanac = (this.almanac ??= new AlmanacPage(this.store, this.statsService, this.bank, () => this.clock.todayKey(), (dots) => this.showAlmanacMap(dots)));
+    const close = h('button', { class: 'ink-button primary', type: 'button', onclick: () => back() }, 'Close');
+    this.primary = close;
+    this.closeLedger = back;
+    this.panel.className = 'panel panel-almanac';
+    this.panel.setAttribute('aria-label', 'Your Almanac');
+    this.panel.replaceChildren(
+      h('p', { class: 'results-kicker' }, 'A record of your own games'),
+      h('h2', { class: 'results-title' }, 'Your Almanac'),
+      h('div', { class: 'rule', 'aria-hidden': 'true' }),
+      almanac.element,
+      close,
+    );
+    almanac.open();
+    this.panelVeil.hidden = false;
+    this.panelVeil.scrollTop = restoreScroll ? this.almanacScroll : 0;
+    if (!restoreScroll) requestAnimationFrame(() => almanac.focusTarget.focus({ preventScroll: true }));
+  }
+
+  private backToAlmanac(): void {
+    const back = this.closeLedger ?? (() => this.start());
+    this.slip.hidden = true;
+    this.showAlmanac(back, true);
+    requestAnimationFrame(() => this.panel.querySelector<HTMLElement>('.almanac-map-button')?.focus({ preventScroll: true }));
+  }
+
+  /** The globe with every past mark as a small dot in its score's colour; newest first when stepping through. */
+  private showAlmanacMap(dots: GuessDot[]): void {
+    if (!dots.length) return;
+    this.almanacScroll = this.panelVeil.scrollTop;
+    this.almanacDots = [...dots].sort((a, b) => (a.dateKey === b.dateKey ? a.index - b.index : a.dateKey < b.dateKey ? 1 : -1));
+    this.setPhase('almanac-map');
+    this.panelVeil.hidden = true;
+    this.map.setPickEnabled(false);
+    this.map.clearReview();
+    this.map.clearMarkers();
+    this.map.showDots(
+      this.almanacDots.map((d) => ({ p: d.guess, grade: gradeFor(d.score) })),
+      (i) => this.showAlmanacMark(i),
+    );
+    this.showAlmanacMark(null);
+    void this.map.fitPoints(
+      this.almanacDots.map((d) => d.guess),
+      800,
+      4,
+    );
+  }
+
+  /** One past mark on the map of guesses (null: none, just the key). */
+  private showAlmanacMark(i: number | null): void {
+    const dots = this.almanacDots;
+    if (i != null && !dots[i]) return;
+    const n = dots.length;
+    const back = h('button', { class: 'step-close', type: 'button', 'aria-label': 'Back to your almanac', onclick: () => this.backToAlmanac() }, 'Close');
+    const prev = h(
+      'button',
+      { class: 'ink-button subtle step-prev', type: 'button', disabled: i == null || i === 0, 'aria-label': 'Newer mark', title: 'Newer mark', onclick: () => this.showAlmanacMark((i ?? 0) - 1) },
+      '‹',
+    );
+    const next = h(
+      'button',
+      { class: 'ink-button primary', type: 'button', disabled: i === n - 1, onclick: () => this.showAlmanacMark(i == null ? 0 : i + 1) },
+      i == null ? 'Latest mark' : 'Older',
+    );
+    this.primary = next;
+    const legend = h(
+      'span',
+      { class: 'dot-key', 'aria-hidden': 'true' },
+      ...[
+        ['great', '900+'],
+        ['good', '600+'],
+        ['fair', '300+'],
+        ['poor', 'under 300'],
+      ].map(([g, label]) => h('span', { class: `dot-swatch grade-${g}` }, label)),
+    );
+
+    let body: HTMLElement;
+    let readMore: HTMLElement | null = null;
+    let spoken: string;
+    const d = i == null ? null : dots[i];
+    const q = d ? this.bank?.questions.find((x) => x.id === d.questionId) : undefined;
+    if (d && q) {
+      const grade = gradeFor(d.score);
+      const distance = h('span', { class: 'distance-value' }, formatDistance(d.distanceKm, this.units));
+      body = h(
+        'div',
+        { class: 'slip-body' },
+        h('p', { class: 'mark-kicker' }, `Puzzle No. ${puzzleNumber(d.dateKey)} · ${shortDay(d.dateKey)} · Round ${roman(d.index + 1)}`),
+        h('h2', { class: 'event small', id: 'event-title' }, q.event, h('span', { class: 'event-date-inline' }, ` — ${q.dateDisplay}`)),
+        h(
+          'div',
+          { class: 'result-line' },
+          h('span', { class: `grade-chip grade-${grade}`, 'aria-hidden': 'true' }, emojiFor(d.score)),
+          h('span', { class: 'points' }, formatNumber(d.score), ' points'),
+          h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'),
+          h('span', { class: 'distance' }, distance, ' away'),
+          this.unitToggle(() => (distance.textContent = formatDistance(d.distanceKm, this.units))),
+        ),
+      );
+      readMore = h(
+        'button',
+        { class: 'ink-button subtle read-more', type: 'button', 'aria-haspopup': 'dialog', onclick: () => this.openAlmanacEntry(q, d.index) },
+        'Read more',
+      );
+      spoken = `Mark ${i! + 1} of ${n}: ${q.event}, ${q.dateDisplay}. ${formatNumber(d.score)} points, ${formatDistance(d.distanceKm, this.units)} away.`;
+      this.map.selectDot(i);
+      void this.map.showAnswer([q.lng, q.lat], d.guess, false);
+      void this.map.fitPoints([d.guess, [q.lng, q.lat]], 800, 12);
+    } else {
+      body = h(
+        'div',
+        { class: 'slip-body' },
+        h('p', { class: 'slip-hint' }, `${formatNumber(n)} ${n === 1 ? 'mark' : 'marks'} from your games. Tap a dot to see the event, or step through them.`),
+      );
+      spoken = `Your guesses: ${n} ${n === 1 ? 'mark' : 'marks'} on the globe. Tap a dot, or use Latest mark to step through them.`;
+      this.map.selectDot(null);
+      this.map.clearMarkers();
+    }
+
+    this.slip.className = 'slip slip-review slip-marks';
+    this.slip.replaceChildren(
+      h('div', { class: 'slip-header' }, h('span', { class: 'round-label' }, i == null ? 'Your guesses' : `Your guesses · ${i + 1} of ${n}`), legend, back),
+      body,
+      h('div', { class: 'slip-actions' }, readMore ?? h('span'), h('span', { class: 'step-nav' }, prev, next)),
+    );
+    if (d && q) this.slip.setAttribute('aria-labelledby', 'event-title');
+    else this.slip.removeAttribute('aria-labelledby');
+    this.slip.hidden = false;
+    this.updateInsets();
+    this.announce(spoken);
+    requestAnimationFrame(() => (next.disabled ? prev : next).focus({ preventScroll: true }));
+  }
+
+  /** Read more for a past mark: its question has been played, so nothing is given away. */
+  private openAlmanacEntry(q: Question, index: number): void {
+    this.gazetteer.open({
+      question: q,
+      index,
+      articleUrl: q.source,
+      summary: this.summaries ? this.summaries.get(q.source) : Promise.resolve(null),
+      books: this.reading ? this.reading.books(q) : Promise.resolve([]),
+    });
+  }
+
   private ledgerRow(dateKey: string, day: PastDay | undefined): HTMLElement {
     const total = day ? day.scores.reduce((a, b) => a + b, 0) : 0;
     const label = `No. ${puzzleNumber(dateKey)}`;
@@ -1235,8 +1418,10 @@ export class App {
       this.primary?.click();
     } else if (e.key === 'Escape' && this.phase === 'review') {
       this.closeReview();
-    } else if (e.key === 'Escape' && (this.phase === 'ledger' || this.phase === 'honours')) {
+    } else if (e.key === 'Escape' && (this.phase === 'ledger' || this.phase === 'honours' || this.phase === 'almanac')) {
       this.closeLedger?.();
+    } else if (e.key === 'Escape' && this.phase === 'almanac-map') {
+      this.backToAlmanac();
     }
   }
 }

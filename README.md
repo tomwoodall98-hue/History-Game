@@ -60,6 +60,7 @@ npm run dev          # http://localhost:5173
 | `npm run simulate:scoring` | Expected scores for good, average and poor players (see below) |
 | `npm run build:geodata`    | Rebuild the globe's map data from Natural Earth (rarely needed) |
 | `npm run build:countries`  | Rebuild the scoring-only country outlines (rarely needed)      |
+| `npm run build:regions`    | Work out each question's region for Your Almanac (after adding questions) |
 | `npm run build:mountains`  | Re-place the mountain ranges' peaks (then run build:decorations) |
 | `npm run build:decorations` | Re-place the map decorations (after changing their data)      |
 | `npm run schedule:extend`  | Append days to the frozen puzzle schedule                      |
@@ -462,6 +463,57 @@ select public.username_problem('SomeName');
 To change the blocklists, edit `username_problem()` in the script and in
 `src/game/username.ts`, then re-run the script.
 
+## Your Almanac
+
+"Your Almanac" is the player's own record: from the links on the start and
+results screens, or the masthead link while a puzzle is in play. It counts
+the player's original results only: daily games, plus (with **Include
+archive**) the first attempt at a past day from the archive. Practice replays
+never count. It shows:
+- **Headline figures:** games played, average, best (with its date), current
+  and longest streak (daily games only, whatever the toggle), and the average
+  percentile against other players on days the server can compare.
+- **The spread of your scores:** an engraved histogram of totals in bands of
+  500, the average marked in red.
+- **Your form:** each game, and the rolling average of the last seven.
+- **Breakdowns** by difficulty (Rounds I–VII), era (Ancient before 500,
+  Medieval 500–1499, Early modern 1500–1799, 19th and 20th century) and region
+  (continent, or At sea): average points a round and rounds played.
+- **Strongest and weakest** region and era, among those with at least 5 rounds.
+- **Your guesses:** the globe with every recorded mark as a small dot in its
+  score's colour. Tap a dot (or step through them) to see the event, the
+  answer and Read more. Games saved before guesses were kept, and games known
+  only to the server, have scores but no positions: they count everywhere
+  except on this map.
+
+Only games the player has finished are read, so nothing gives away a
+question still to be played. The logic is in
+[`src/game/almanac.ts`](src/game/almanac.ts); the page in
+[`src/ui/almanac.ts`](src/ui/almanac.ts).
+
+**Across devices.** With stats on, the page also asks
+`my_results(player_id)` for every daily result the server holds for the
+player's ID, with that day's player count and percentile, so a player who
+restored their recovery code on a new device sees the same record. Results
+are keyed by date, so a day is never counted twice: a day on both keeps this
+device's guesses (if its scores agree; otherwise the server's result wins), and
+a day the server has as a daily game outranks this device's archive game of
+it. Without the server, the page shows this device's games and says so.
+
+**Setting it up.** After `daily-stats.sql`, run
+[`supabase/almanac.sql`](supabase/almanac.sql) once in the Supabase SQL
+Editor; it is safe to re-run. `my_results()` is `SECURITY DEFINER` with an
+empty `search_path`, returns only that player ID's rows and never an ID, and
+leaves the table unreadable. `tests/almanacSql.test.ts` runs it in PGlite.
+
+**Regions** are worked out at build time by `npm run build:regions` and stored
+on each question: the country from the scoring outlines (or the question's
+`country`), and that country's continent from Natural Earth, kept in
+[`data/continents.json`](data/continents.json). Russia is split at the Urals,
+Turkey at the Bosphorus and Dardanelles, and Indonesia at New Guinea. Run
+`npm run build:regions -- --refresh` to rebuild the continent table from
+Natural Earth (network).
+
 ## Adding questions
 
 Questions live in [`src/data/questions.json`](src/data/questions.json):
@@ -494,6 +546,7 @@ Questions live in [`src/data/questions.json`](src/data/questions.json):
 | `bullseyeKm`  | Full marks inside this radius, or `null` for the tier default. For a spread-out or disputed site, about half its extent. |
 | `atSea`       | `true` for events at sea (naval battles, wrecks): no country floor and a longer default k. Leave out otherwise. |
 | `country`     | Rarely needed: the ADM0_A3 code (e.g. `"JPN"`) of the answer's country when it is on an island too small for the outlines. `npm run validate` says when. |
+| `region`      | Written by `npm run build:regions`, never by hand: the continent, or `"sea"` for `atSea` events. [Your Almanac](#your-almanac) breaks scores down by it. |
 | `note`        | One or two sentences. If the location is disputed, use the scholarly consensus and say so here.     |
 | `source`      | The Wikipedia article about the event itself, never the place it happened (see below). **Read more** shows its summary. |
 
@@ -551,8 +604,9 @@ flags the likely problems (see below).
    for ancient events, Pleiades sites. A battle that sits 2 km from its
    namesake village is right; one 3,000 km away has a swapped sign. (The first
    run downloads ~35 MB of gazetteers into `.cache/`; they are never bundled.)
-3. Run `npm run validate` and fix everything it reports.
-4. Run `npm run check:sources -- <id>` to check the source against Wikipedia:
+3. Run `npm run build:regions` to fill in each new question's `region`.
+4. Run `npm run validate` and fix everything it reports.
+5. Run `npm run check:sources -- <id>` to check the source against Wikipedia:
    it must be an article, not a disambiguation page, and not a redirect to a
    section of something else (the summary would be of the whole article).
    Plain redirects are reported; `--fix` points them at their target. It
@@ -582,6 +636,8 @@ flags the likely problems (see below).
   mustn't be well inland.
 - **Country:** a land event that falls in no country of the scoring outlines
   is flagged (it would get no country floor); name its country with `country`.
+- **Region:** every question has a `region`, and it is the one
+  `npm run build:regions` works out (run that if it says otherwise).
 - **Even spread:** at least 40 questions per tier, with tiers within 25% of each
   other.
 

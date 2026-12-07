@@ -216,6 +216,21 @@ export function computeStats(history: Record<string, HistoryEntry>, todayKey: st
   };
 }
 
+/** The original finished result for a day (daily first, else archive); null if the day wasn't finished. */
+function playedFrom({ history, archive, current }: StoredData, dateKey: string): PlayedGame | null {
+  const e = history[dateKey];
+  if (e) {
+    // Version 1 entries have no rounds; the full game may still be `current`.
+    const full = e.r ?? (current?.dateKey === dateKey && current.finished && sameScores(current.rounds, e.s) ? current.rounds : null);
+    return { dateKey, puzzle: e.p, via: 'daily', scores: [...e.s], rounds: full ? structuredClone(full) : null };
+  }
+  const g = archive[dateKey];
+  if (g?.finished && g.rounds.length) {
+    return { dateKey, puzzle: g.puzzle, via: 'archive', scores: g.rounds.map((r) => r.score), rounds: structuredClone(g.rounds) };
+  }
+  return null;
+}
+
 export class LocalStore implements Persistence {
   private data: StoredData;
 
@@ -283,18 +298,17 @@ export class LocalStore implements Persistence {
 
   playedGame(dateKey: string): PlayedGame | null {
     this.data = this.read();
-    const { history, archive, current } = this.data;
-    const e = history[dateKey];
-    if (e) {
-      // Version 1 entries have no rounds; the full game may still be `current`.
-      const full = e.r ?? (current?.dateKey === dateKey && current.finished && sameScores(current.rounds, e.s) ? current.rounds : null);
-      return { dateKey, puzzle: e.p, via: 'daily', scores: [...e.s], rounds: full ? structuredClone(full) : null };
-    }
-    const g = archive[dateKey];
-    if (g?.finished && g.rounds.length) {
-      return { dateKey, puzzle: g.puzzle, via: 'archive', scores: g.rounds.map((r) => r.score), rounds: structuredClone(g.rounds) };
-    }
-    return null;
+    return playedFrom(this.data, dateKey);
+  }
+
+  playedGames(): PlayedGame[] {
+    this.data = this.read();
+    const { history, archive } = this.data;
+    const days = new Set([...Object.keys(history), ...Object.keys(archive)]);
+    return [...days]
+      .sort()
+      .map((d) => playedFrom(this.data, d))
+      .filter((g): g is PlayedGame => g != null);
   }
 
   loadPracticeGame(dateKey: string): SavedGame | null {

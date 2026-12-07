@@ -7,12 +7,14 @@
  * whose own code is ~95 KB. Every call has a short timeout and never throws:
  * the game must play exactly the same when Supabase is down or slow.
  *
- * The SQL is in supabase/daily-stats.sql (results and stats) and
- * supabase/profiles-leaderboards.sql (usernames and leaderboards).
+ * The SQL is in supabase/daily-stats.sql (results and stats),
+ * supabase/profiles-leaderboards.sql (usernames and leaderboards) and
+ * supabase/almanac.sql (a player's own results, for the Almanac).
  */
 import { parseStats, type DayStats } from './stats';
 import { parseLeaderboard, type Board, type Leaderboard } from './leaderboard';
 import { isClaimProblem, type ClaimProblem } from './username';
+import { MAX_ROUND_SCORE, MAX_SCORE, ROUNDS } from './scoring';
 
 export interface StatsConfig {
   /** https://<project>.supabase.co */
@@ -36,6 +38,19 @@ export interface Profile {
   games: number;
 }
 
+/** One of the player's own daily results, as my_results() returns it. */
+export interface ServerResult {
+  /** The puzzle's date key. */
+  date: string;
+  total: number;
+  /** Round scores, Q1 … Q7. */
+  rounds: number[];
+  /** Players that day, the player included. */
+  players: number;
+  /** Share of that day's players (0–100) who scored less. */
+  percentile: number;
+}
+
 export type ClaimResult = { ok: true; username: string } | { ok: false; reason: ClaimProblem | 'unavailable' };
 
 export interface StatsService {
@@ -49,6 +64,30 @@ export interface StatsService {
   claim(playerId: string, username: string): Promise<ClaimResult>;
   /** One leaderboard, with the player's own row; null on any failure. */
   leaderboard(board: Board, playerId: string | null): Promise<Leaderboard | null>;
+  /** Every daily result recorded for a player id, oldest first; null on any failure. */
+  myResults(playerId: string): Promise<ServerResult[] | null>;
+}
+
+const isScore = (v: unknown, max: number): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= max;
+
+/** Checks my_results()'s reply. A malformed row spoils the lot: better none than wrong ones. */
+export function parseResults(raw: unknown): ServerResult[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out: ServerResult[] = [];
+  const seen = new Set<string>();
+  for (const v of raw) {
+    const r = v as Record<string, unknown> | null;
+    if (!r || typeof r !== 'object') return null;
+    if (typeof r.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || seen.has(r.date)) return null;
+    if (!isScore(r.total, MAX_SCORE)) return null;
+    if (!Array.isArray(r.rounds) || r.rounds.length !== ROUNDS || !r.rounds.every((x) => isScore(x, MAX_ROUND_SCORE))) return null;
+    if (r.rounds.reduce((a: number, b: number) => a + b, 0) !== r.total) return null;
+    if (typeof r.players !== 'number' || !Number.isInteger(r.players) || r.players < 1) return null;
+    if (typeof r.percentile !== 'number' || !Number.isFinite(r.percentile) || r.percentile < 0 || r.percentile > 100) return null;
+    seen.add(r.date);
+    out.push({ date: r.date, total: r.total, rounds: [...r.rounds], players: r.players, percentile: r.percentile });
+  }
+  return out;
 }
 
 export function parseProfile(raw: unknown): Profile | null {
@@ -146,5 +185,7 @@ export function createStatsService(config: StatsConfig, fetchImpl: typeof fetch 
         },
         null,
       ),
+    myResults: (playerId) =>
+      call('rpc/my_results', { p_player_id: playerId }, async (res) => (res.ok ? parseResults(await res.json()) : null), null),
   };
 }

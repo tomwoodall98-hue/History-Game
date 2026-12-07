@@ -129,6 +129,7 @@ function fakeService(opts: { rows?: number[]; players?: number } = {}) {
       percentile: score == null ? null : 50,
     }),
     profile: async (): Promise<Profile> => ({ username: name, games: 1 }),
+    myResults: async () => [],
     claim: async (_id, username): Promise<ClaimResult> => {
       claimed.push(username);
       name = username;
