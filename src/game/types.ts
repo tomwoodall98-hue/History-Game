@@ -175,6 +175,12 @@ export interface Persistence {
   setUnits(units: Units): void;
   hasSeenIntro(): boolean;
   setSeenIntro(): void;
+  /** Whether any past result (daily or archive, finished) is kept on this device: a returning player. */
+  hasPastResults(): boolean;
+  /** Whether the "What's new" notice of this version was closed on this device. */
+  noticeDismissed(version: string): boolean;
+  /** The "What's new" notice of this version was closed: it won't open by itself again here. */
+  dismissNotice(version: string): void;
 }
 
 export interface Clock {

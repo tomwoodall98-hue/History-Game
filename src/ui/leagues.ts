@@ -192,9 +192,14 @@ export class LeagueDesk {
     return this.state.mine.leagues.find((l) => l.id === id) ?? null;
   }
 
-  /** Fetches the player's leagues; `league` (if one of theirs) is shown once they are in. */
-  async open(league: string | null = null): Promise<void> {
+  /**
+   * Fetches the player's leagues; `league` (if one of theirs) is shown once
+   * they are in. With `found`, the "Found a league" form opens (and takes
+   * focus) as soon as the player has a name and room for another league.
+   */
+  async open(league: string | null = null, found = false): Promise<void> {
     if (league) this.chosen = league;
+    if (found) this.wantFound = true;
     const id = this.o.playerId();
     const token = ++this.token;
     if (!id) {
@@ -203,9 +208,11 @@ export class LeagueDesk {
       return;
     }
     if (this.state.kind !== 'ready') this.state = { kind: 'loading' };
+    this.fetching = true;
     this.render();
     const mine = await this.o.service.mine(id);
     if (token !== this.token) return;
+    this.fetching = false;
     if (mine) this.state = { kind: 'ready', mine };
     else if (this.state.kind !== 'ready') this.state = { kind: 'unavailable' };
     // A league the player is no longer in can't stay chosen.
@@ -524,6 +531,10 @@ export class LeagueDesk {
   // ------------------------------------------------------------ section ---
 
   private note: string | null = null;
+  /** "Start a league" from What's new: open the found form once it can be used. */
+  private wantFound = false;
+  /** The player's leagues are being fetched afresh, so the section will be drawn again. */
+  private fetching = false;
 
   private sectionNote(text: string): void {
     this.note = text;
@@ -554,6 +565,13 @@ export class LeagueDesk {
         ? 'You aren’t in any leagues yet.'
         : `You’re in ${leagues.length} of the ${max} leagues anyone may belong to. Choose one under “Showing” to see its boards.`;
     const full = leagues.length >= max;
+    const found = h('details', { class: 'honours-details league-found' }, h('summary', null, 'Found a league'), this.foundForm());
+    if (this.wantFound && !full) found.open = true;
+    // Focus waits for the last drawing, so the field it lands in stays on the page.
+    if (this.wantFound && !this.fetching) {
+      this.wantFound = false;
+      if (!full) requestAnimationFrame(() => found.querySelector<HTMLInputElement>('#league-found')?.focus());
+    }
     this.section.replaceChildren(
       ...nodes(
         heading,
@@ -565,7 +583,7 @@ export class LeagueDesk {
           : h(
               'div',
               { class: 'leagues-forms' },
-              h('details', { class: 'honours-details' }, h('summary', null, 'Found a league'), this.foundForm()),
+              found,
               h('details', { class: 'honours-details' }, h('summary', null, 'Join with a code'), this.joinForm()),
             ),
       ),

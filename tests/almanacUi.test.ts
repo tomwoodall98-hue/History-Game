@@ -167,7 +167,7 @@ function newApp(puzzle: Puzzle, storage: MemoryStorage, service: StatsService | 
   const map = new FakeMap();
   const store = new mod.LocalStore(() => TODAY, storage as unknown as Storage);
   const almanacBank = { questions: bank, scheduledIds: (day: string) => mod.scheduledIds(schedule, day) };
-  const app = new mod.App(root, map as unknown as GlobeView, puzzle, store, clock(TODAY), () => Promise.resolve(null), service, null, null, almanacBank);
+  const app = new mod.App(root, map as unknown as GlobeView, puzzle, store, clock(TODAY), () => Promise.resolve(null), service, null, null, almanacBank, { notice: null });
   return { app, root, map, store };
 }
 

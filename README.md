@@ -595,6 +595,50 @@ Turkey at the Bosphorus and Dardanelles, and Indonesia at New Guinea. Run
 `npm run build:regions -- --refresh` to rebuild the continent table from
 Natural Earth (network).
 
+## What's new
+
+Returning players (anyone with at least one past result kept on the device)
+see a **What's new** notice over the first screen, printed like a clipping
+from a gazette. First-time players never see it by itself. It opens by itself
+up to and including its `showUntil` date (Europe/London) and only until it is
+closed, once per version on each device: **Got it**, the × button, Escape and
+a tap outside all close it, and so does each item's button, which goes
+straight to that feature. The **What's new** link (beside the start and
+results screen links, and above the map during a game) reopens it any time.
+
+The content lives in one file,
+[`src/data/whatsNew.json`](src/data/whatsNew.json):
+
+```jsonc
+{
+  "version": "2026-12-leagues",   // a new id shows it again to everyone
+  "showUntil": "2026-12-14",      // last day it opens by itself
+  "heading": "Notice to Explorers",
+  "intro": "…",
+  "items": [
+    {
+      "id": "leagues",            // unique within the notice
+      "title": "Friend leagues",
+      "description": "…",
+      "howTo": "…",               // the steps, with the real button labels
+      "action": { "label": "Start a league", "target": "start-league" }, // optional
+      "showIf": "no-username"     // optional
+    }
+  ]
+}
+```
+
+**To announce something new**, edit that file only: give it a new `version`,
+a new `showUntil` and new items, then run `npm test` (it checks the file).
+Actions open one of `start-league` (the Roll of Honour with "Found a league"
+open, after claiming a name if need be), `almanac`, `claim-username` or
+`archive` (Past puzzles). `showIf: "no-username"` shows an item only to
+players known to have no username. An item whose feature this build doesn't
+have (no server: no names or leagues) is left out. A new action or condition
+needs a line in [`src/game/whatsNew.ts`](src/game/whatsNew.ts) and
+`App.openFeature`. Dismissals are kept in localStorage (`noticesDismissed`,
+the last 20 versions).
+
 ## Adding questions
 
 Questions live in [`src/data/questions.json`](src/data/questions.json):

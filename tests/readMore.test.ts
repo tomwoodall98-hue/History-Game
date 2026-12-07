@@ -190,7 +190,7 @@ function newGame(dateKey: string, archive: boolean): Game {
   const today = archive ? '2030-01-01' : dateKey;
   const store = new mod.LocalStore(() => today, null);
   const summaries = new mod.SummaryCache((url, init) => fetch(url, init));
-  const app = new mod.App(root, map as unknown as GlobeView, puzzle, store, clock(today), () => Promise.resolve(null), null, summaries, newReading());
+  const app = new mod.App(root, map as unknown as GlobeView, puzzle, store, clock(today), () => Promise.resolve(null), null, summaries, newReading(), null, { notice: null });
   return { app, map, root, puzzle };
 }
 
@@ -391,6 +391,8 @@ test('a day with Hiroshima before Nagasaki holds back the shared article', async
     null,
     new mod.SummaryCache((url, init) => fetch(url, init)),
     newReading(),
+    null,
+    { notice: null },
   );
   await playThrough({ app, map, root, puzzle: game.puzzle }, 'shared article');
 });

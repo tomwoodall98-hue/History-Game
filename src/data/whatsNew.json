@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-leagues",
+  "showUntil": "2026-12-14",
+  "heading": "Notice to Explorers",
+  "intro": "A few new instruments have been added to the expedition kit.",
+  "items": [
+    {
+      "id": "leagues",
+      "title": "Friend leagues",
+      "description": "Start a private league and compete with friends. Share your join code and see where you rank each day.",
+      "howTo": "Open “Roll of Honour” from the start or results screen. Under “Private Leagues”, open “Found a league”, give it a name and press “Found”, then use “Copy invite link” or share the join code on the league’s card. Choose your league under “Showing” to see its boards. You’ll need a username first.",
+      "action": { "label": "Start a league", "target": "start-league" }
+    },
+    {
+      "id": "almanac",
+      "title": "Your Almanac",
+      "description": "Your personal record: average scores, streaks, your strongest and weakest regions and eras, and a map of every guess you’ve made.",
+      "howTo": "Tap “Your Almanac” on the start or results screen, or above the map during a game. “Your guesses on the globe” shows every mark you’ve made.",
+      "action": { "label": "Open my Almanac", "target": "almanac" }
+    },
+    {
+      "id": "usernames",
+      "title": "Usernames and leaderboards",
+      "description": "Claim a username to appear on the daily and all-time leaderboards. No email needed.",
+      "howTo": "Tap “Claim a username” on the start screen or above the map, type a name under “Sign the roll” and press “Sign”. Your past daily games count straight away.",
+      "action": { "label": "Claim a username", "target": "claim-username" },
+      "showIf": "no-username"
+    },
+    {
+      "id": "archive",
+      "title": "Review and replay",
+      "description": "Revisit any past puzzle in the Archive: see your guesses, read more about each event, or replay it for practice (doesn’t affect your scores).",
+      "howTo": "Tap “Past puzzles” on the start or results screen. Beside any day you finished, “Review” steps through your guesses with “Read more” on each event, and “Replay” plays the day again as practice.",
+      "action": { "label": "Open the Archive", "target": "archive" }
+    }
+  ]
+}

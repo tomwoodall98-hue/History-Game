@@ -33,6 +33,19 @@ import { projectedRank, projectionText, type Leaderboard } from '../game/leaderb
 import { claimPromptDue, MAX_SNOOZES, SNOOZE_DAYS } from '../game/claimPrompt';
 import { routeQuery } from '../game/route';
 import { h, roman, countUp, copyText } from './dom';
+import { WhatsNew } from './whatsNew';
+import { noticeDue, parseNotice, type Notice, type NoticeAction } from '../game/whatsNew';
+import whatsNewData from '../data/whatsNew.json';
+
+/** The notice in src/data/whatsNew.json; null (and a warning) if the file doesn't check out. */
+function defaultNotice(): Notice | null {
+  try {
+    return parseNotice(whatsNewData);
+  } catch (err) {
+    console.warn(err);
+    return null;
+  }
+}
 
 type Phase = 'start' | 'guess' | 'reveal' | 'results' | 'review' | 'ledger' | 'honours' | 'almanac' | 'almanac-map' | 'join';
 
@@ -40,6 +53,8 @@ type Phase = 'start' | 'guess' | 'reveal' | 'results' | 'review' | 'ledger' | 'h
 export interface AppExtras {
   /** Private leagues; null or left out when they aren't available. */
   leagues?: LeagueService | null;
+  /** The "What's new" notice; left out for src/data/whatsNew.json, null for none. */
+  notice?: Notice | null;
   /** The code a join link (?join=CODE) opened the page with. */
   joinCode?: string | null;
 }
@@ -143,6 +158,8 @@ export class App {
   private standingsToken = 0;
   /** Today's result going to the server (once a visit), for whatever needs it in first. */
   private submission: Promise<void> | null = null;
+  /** "What's new", if there is a notice. */
+  private readonly whatsNew: WhatsNew | null;
 
   constructor(
     private readonly root: HTMLElement,
@@ -206,12 +223,28 @@ export class App {
         this.claimLink,
       ),
     );
+    const notice = extras.notice === undefined ? defaultNotice() : extras.notice;
+    this.whatsNew = notice
+      ? new WhatsNew(root, {
+          notice,
+          context: () => ({ username: this.username, available: (t) => this.canOpen(t) }),
+          onClose: (version) => this.store.dismissNotice(version),
+          onAction: (target) => this.openFeature(target),
+        })
+      : null;
+    if (this.whatsNew) {
+      this.header.querySelector('.masthead-links')!.append(
+        h('button', { class: 'whats-new-link masthead-link', type: 'button', 'aria-haspopup': 'dialog', onclick: () => this.whatsNew?.open() }, 'What’s new'),
+      );
+    }
     this.compass = h('div', { class: 'compass', 'aria-hidden': 'true', html: compassRoseSVG() });
     this.slip = h('section', { class: 'slip', 'aria-label': 'Question', hidden: true });
     this.panel = h('section', { class: 'panel', role: 'dialog', 'aria-modal': 'false' });
     this.panelVeil = h('div', { class: 'panel-veil', hidden: true }, this.panel);
     this.live = h('div', { class: 'sr-only', 'aria-live': 'polite', 'aria-atomic': 'true' });
     root.append(this.compass, this.header, this.slip, this.panelVeil, this.live);
+    // After the page itself, like the gazetteer: it sits above everything.
+    if (this.whatsNew) root.append(this.whatsNew.element);
     this.readMore = new ReadMore(puzzle.questions, () => this.game.rounds, summaries, reading);
     this.gazetteer = new Gazetteer(root);
 
@@ -237,6 +270,56 @@ export class App {
     else if (this.game.finished) this.showResults(false);
     else if (this.game.rounds.length > 0 || this.game.pendingGuess) this.beginRound();
     else this.showStart();
+    this.showNoticeIfDue();
+  }
+
+  // --------------------------------------------------------- what's new ---
+
+  /** Opens "What's new" over the first screen for a returning player, once per version and device, until it expires. */
+  private showNoticeIfDue(): void {
+    const w = this.whatsNew;
+    if (!w || w.isOpen) return;
+    const notice = w.notice;
+    const due = noticeDue(notice, {
+      todayKey: this.clock.todayKey(),
+      returning: this.store.hasPastResults(),
+      dismissed: this.store.noticeDismissed(notice.version),
+    });
+    if (due) w.open();
+  }
+
+  /** Whether this build has the screen an item's button opens. */
+  private canOpen(target: NoticeAction): boolean {
+    switch (target) {
+      case 'start-league':
+        return this.leagues != null;
+      case 'claim-username':
+        return this.statsService != null;
+      case 'almanac':
+        return this.bank != null;
+      case 'archive':
+        return true;
+    }
+  }
+
+  /** An item's button: the notice is closed; open its feature, returning to what was on screen. */
+  private openFeature(target: NoticeAction): void {
+    const back = this.resumeScreen();
+    switch (target) {
+      case 'start-league':
+        // A player with no name claims one first; the form to found a league opens once they have.
+        this.showHonours(back, this.username === null, null, true);
+        break;
+      case 'claim-username':
+        this.showHonours(back, true);
+        break;
+      case 'almanac':
+        this.showAlmanac(back);
+        break;
+      case 'archive':
+        this.showLedger(back);
+        break;
+    }
   }
 
   // ------------------------------------------------------------- layout ---
@@ -387,6 +470,9 @@ export class App {
           )
         : null,
       awayFromToday ? h('a', { class: 'ink-button subtle', href: dayHref() }, 'Today’s puzzle') : null,
+      this.whatsNew
+        ? h('button', { class: 'ink-button subtle whats-new-open', type: 'button', 'aria-haspopup': 'dialog', onclick: () => this.whatsNew?.open() }, 'What’s new')
+        : null,
       todayPlayed ? h('a', { class: 'ink-button subtle', href: dayHref(today, 'review') }, 'Review today’s puzzle') : null,
     );
   }
@@ -766,6 +852,7 @@ export class App {
     this.claimLink.hidden = name !== null;
     for (const el of this.root.querySelectorAll<HTMLElement>('.claim-open')) el.hidden = name !== null;
     this.renderClaimPrompt();
+    if (this.whatsNew?.isOpen) this.whatsNew.refresh();
   }
 
   /** "Claim a username" from the masthead: the roll, then back to whatever was on screen. */
@@ -1285,7 +1372,7 @@ export class App {
   // ------------------------------------------------------ roll of honour ---
 
   /** The leaderboards and the player's name, on a ledger page. */
-  private showHonours(back: () => void, focusName = false, league: string | null = null): void {
+  private showHonours(back: () => void, focusName = false, league: string | null = null, foundLeague = false): void {
     if (!this.statsService) return;
     this.setPhase('honours');
     window.clearInterval(this.countdownTimer);
@@ -1310,11 +1397,12 @@ export class App {
       honours.element,
       close,
     );
-    honours.open({ focusName, league });
+    honours.open({ focusName, league, foundLeague });
     this.panelVeil.hidden = false;
     this.panelVeil.scrollTop = 0;
-    // From "Claim a username", the name field takes focus once the profile is in.
-    if (!focusName) requestAnimationFrame(() => honours.focusTarget.focus({ preventScroll: true }));
+    // From "Claim a username", the name field takes focus once the profile is in;
+    // from "Start a league", the league's name field does.
+    if (!focusName && !foundLeague) requestAnimationFrame(() => honours.focusTarget.focus({ preventScroll: true }));
   }
 
   // -------------------------------------------------------- your almanac ---
@@ -1545,8 +1633,8 @@ export class App {
 
   private onKey(e: KeyboardEvent): void {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-    // The open entry handles its own keys (Escape closes it).
-    if (this.gazetteer.isOpen) return;
+    // The open entry and the notice handle their own keys (Escape closes them).
+    if (this.gazetteer.isOpen || this.whatsNew?.isOpen) return;
     const target = e.target as HTMLElement | null;
     const tag = target?.tagName;
     const onControl = tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
