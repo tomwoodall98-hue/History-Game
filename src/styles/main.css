@@ -411,7 +411,8 @@ button {
 [data-phase='ledger'] .masthead,
 [data-phase='honours'] .masthead,
 [data-phase='almanac'] .masthead,
-[data-phase='almanac-map'] .masthead {
+[data-phase='almanac-map'] .masthead,
+[data-phase='join'] .masthead {
   visibility: hidden;
 }
 
@@ -1732,6 +1733,245 @@ a.ledger-row:focus-visible {
   }
   .recovery-code {
     font-size: 15px;
+  }
+}
+
+/* ---------------------------------------------------- private leagues --- */
+
+/* Anything here hidden by the script stays hidden whatever its display. */
+.honours-scope[hidden],
+.league-card[hidden],
+.league-standings[hidden] {
+  display: none !important;
+}
+
+/* "Showing: Everyone ▾", above the index tabs. */
+.honours-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto 8px;
+}
+
+.honours-scope .honours-label {
+  margin: 0;
+}
+
+.honours-scope-select {
+  min-height: 40px;
+  padding: 4px 30px 4px 10px;
+  font-family: var(--font-caps);
+  font-size: 17px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  appearance: none;
+  /* A small inked caret. */
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    right 15px center,
+    right 10px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* The league's name under the board's title, as a running head. */
+.honours-league {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* The chosen league: a ruled card under the ledger, like a bookplate. */
+.league-card,
+.league-invitation {
+  text-align: center;
+}
+
+.league-card {
+  margin: 0 0 14px;
+  padding: 10px 12px 6px;
+  border: 1.5px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--paper-slip), inset 0 0 0 4px rgba(51, 34, 15, 0.4);
+  background: rgba(255, 250, 240, 0.45);
+}
+
+.league-name {
+  margin: 0;
+  font-family: var(--font-caps);
+  font-weight: normal;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  overflow-wrap: anywhere;
+}
+
+.league-meta {
+  margin: 2px 0 6px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.league-invite {
+  margin: 8px 0 2px;
+}
+
+.league-invite .honours-label {
+  margin: 0;
+}
+
+/* The code, in the same plain typewriter face as the recovery code. */
+.league-code {
+  display: inline-block;
+  margin: 2px 0 0;
+  padding: 4px 14px;
+  font-family: 'Courier New', Courier, ui-monospace, monospace;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  user-select: all;
+  background: var(--paper-light);
+  border: 1px dashed var(--ink-faint);
+}
+
+.league-link {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  word-break: break-all;
+  user-select: all;
+}
+
+.league-members {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.league-member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  min-height: 40px;
+  padding: 3px 4px;
+  border-bottom: 1px solid rgba(70, 92, 118, 0.3);
+}
+
+.league-member.you {
+  color: var(--red);
+}
+
+.league-member .league-confirm {
+  flex: 1 1 100%;
+}
+
+.league-member-name {
+  overflow-wrap: anywhere;
+}
+
+.league-tag {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.ink-button.subtle.league-danger {
+  color: var(--red);
+  border-color: rgba(138, 42, 27, 0.55);
+}
+
+.league-confirm .honours-warning {
+  margin-bottom: 0;
+}
+
+.league-message:focus {
+  outline: none;
+}
+
+.leagues-desk {
+  margin: 4px 0 6px;
+  padding-top: 6px;
+  text-align: center;
+  border-top: 1px solid rgba(51, 34, 15, 0.3);
+}
+
+.leagues-count {
+  margin-bottom: 2px;
+}
+
+.leagues-forms .honours-details:first-child {
+  border-top: none;
+}
+
+.league-code-input {
+  letter-spacing: 0.18em;
+}
+
+/* The end screen: a line per league, under the score. */
+.league-standings {
+  max-width: 440px;
+  margin: 2px auto 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.league-standing {
+  min-height: 36px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 18px;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted rgba(51, 34, 15, 0.45);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.league-standing::before {
+  content: '☞ ';
+  font-variant-emoji: text;
+  color: var(--red);
+}
+
+.league-standing:hover {
+  color: var(--red);
+}
+
+.league-standing:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.league-invitation .league-name {
+  font-size: 26px;
+}
+
+.league-invitation .honours-heading {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .league-card {
+    padding: 8px 8px 4px;
+  }
+  .league-code {
+    font-size: 21px;
+    letter-spacing: 0.16em;
+  }
+  .league-standing {
+    font-size: 16.5px;
   }
 }
 
