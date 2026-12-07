@@ -996,12 +996,182 @@ button {
   display: none;
 }
 
-.share-row {
+/* ---------------------------------------------------------- score card --- */
+
+/*
+ * The score card: on the end screen, the first thing and the largest, with
+ * "Share your result" under it, sized so both fit on a phone's first
+ * screen; smaller in a review and in the sheet from "Past puzzles".
+ */
+.share-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin: 2px auto 16px;
+}
+
+.card-preview {
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 1080 / 1350;
+  background: #efe1bf;
+  border: 1px solid rgba(51, 34, 15, 0.45);
+  box-shadow:
+    0 1px 2px rgba(40, 24, 8, 0.3),
+    0 10px 24px rgba(40, 24, 8, 0.32);
+  transform: rotate(-1.2deg);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.share-card-hero .card-preview {
+  width: min(100%, 380px, calc((100vh - 250px) * 0.8));
+  width: min(100%, 380px, calc((100svh - 250px) * 0.8));
+}
+
+.card-preview:hover {
+  transform: rotate(-0.5deg) translateY(-2px);
+}
+
+.card-preview:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 5px;
+}
+
+.card-preview[hidden],
+.card-save[hidden] {
+  display: none;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-engraving {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.card-preview.ready .card-engraving {
+  display: none;
+}
+
+/* Dropped on the page like a certificate under a stamp. */
+.card-drop {
+  animation: card-stamp 0.75s cubic-bezier(0.2, 0.8, 0.3, 1.1) 0.1s both;
+}
+
+@keyframes card-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.16) rotate(-7deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(0.97) rotate(-0.3deg);
+  }
+  78% {
+    transform: scale(1.012) rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(-1.2deg);
+  }
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ink-button.big.card-share {
+  width: min(100%, 320px);
+  font-size: clamp(17px, 5.6vw, 22px);
+  white-space: nowrap;
+}
+
+.share-card-compact .ink-button.big.card-share {
+  width: auto;
+  min-width: 160px;
+  font-size: 19px;
+}
+
+.card-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.share-card .share-status {
+  margin: 0;
+}
+
+.share-card .share-status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-drop {
+    animation: none;
+  }
+  .card-preview {
+    transition: none;
+  }
+}
+
+/* "Share" from the list of past puzzles: the day's card in a sheet. */
+.share-sheet {
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: auto;
+}
+
+.share-sheet::backdrop {
+  background: rgba(30, 18, 6, 0.5);
+}
+
+.share-sheet-body {
+  padding: 18px 16px 16px;
+  text-align: center;
+  background-color: var(--paper-slip);
+  background-image: var(--paper-grain);
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 5px var(--paper-slip),
+    inset 0 0 0 6px var(--ink);
+}
+
+.share-sheet-title {
+  margin: 0 0 12px;
+  font-family: var(--font-caps);
+  font-weight: normal;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.share-sheet .share-card {
+  margin-bottom: 6px;
+}
+
+.share-sheet-close {
+  margin: 8px 0 0;
 }
 
 .share-status {
@@ -2686,6 +2856,15 @@ a.ledger-row:focus-visible {
   letter-spacing: 0.05em;
   color: var(--red);
   text-underline-offset: 2px;
+}
+
+.ledger-share {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .ledger-action:hover {

@@ -51,15 +51,16 @@ class MemoryStorage {
 
 // ---------------------------------------------------------- the data ---
 
-test('the data file is a valid notice: the December 2026 hints announcement', () => {
+test('the data file is a valid notice: the December 2026 hints announcement, with score cards added', () => {
   const n = parseNotice(raw);
   assert.equal(n.version, '2026-12-hints');
   assert.equal(n.showUntil, '2026-12-21', '14 days after hints were released on 7 December');
   assert.equal(n.heading, 'Notice to Explorers');
-  assert.equal(n.intro, 'Hints are the newest instrument in the expedition kit, for the hardest rounds. The others below arrived lately too.');
+  assert.equal(n.intro, 'Score cards and hints are the newest instruments in the expedition kit. The others below arrived lately too.');
   assert.deepEqual(
     n.items.map((i) => [i.title, i.action?.label, i.action?.target, i.showIf]),
     [
+      ['Score cards', 'Play today’s puzzle to get your card', 'play-today', undefined],
       ['Hints', undefined, undefined, undefined],
       ['Friend leagues', 'Start a league', 'start-league', undefined],
       ['Your Almanac', 'Open my Almanac', 'almanac', undefined],
@@ -69,7 +70,11 @@ test('the data file is a valid notice: the December 2026 hints announcement', ()
   );
   for (const item of n.items) assert.ok(item.howTo.length > 20, `${item.id} says how`);
   // The hints item: the costs, the budget, and the real button labels (as App.ts and hints.ts make them).
-  const hints = n.items[0];
+  // The score card item: no spoilers, and the real labels (as ui/share.ts and App.ts make them).
+  const card = n.items[0];
+  assert.match(card.description, /nothing that gives the answers away/);
+  for (const label of ['Share your result', 'Copy text', 'Past puzzles', 'Share']) assert.ok(card.howTo.includes(`“${label}”`), label);
+  const hints = n.items[1];
   assert.match(hints.description, /quarter of the round’s points/);
   assert.match(hints.description, /halves them/);
   assert.match(hints.description, /three hints a game/);
@@ -92,7 +97,7 @@ test('a malformed notice is refused, naming the problem', () => {
   bad((n) => (n.showUntil = '14 December'), /showUntil/);
   bad((n) => (n.items = []), /items/);
   bad((n) => ((n.items as Record<string, unknown>[])[0].howTo = ''), /howTo/);
-  bad((n) => ((n.items as Record<string, unknown>[])[1].id = 'hints'), /duplicate/);
+  bad((n) => ((n.items as Record<string, unknown>[])[1].id = 'score-card'), /duplicate/);
   bad((n) => ((n.items as Record<string, unknown>[])[0].action = { label: 'Go', target: 'moon' }), /target/);
   bad((n) => ((n.items as Record<string, unknown>[])[0].showIf = 'tuesdays'), /showIf/);
   assert.throws(() => parseNotice(null));
@@ -115,10 +120,10 @@ test('it opens by itself only for returning players, until it expires or is clos
 test('the username item shows only for a player known to have no name; unavailable features are left out', () => {
   const ids = (username: string | null | undefined, missing: NoticeAction[] = []) =>
     visibleItems(notice, { username, available: (t) => !missing.includes(t) }).map((i) => i.id);
-  assert.deepEqual(ids(null), ['hints', 'leagues', 'almanac', 'usernames', 'archive']);
-  assert.deepEqual(ids('Ada'), ['hints', 'leagues', 'almanac', 'archive'], 'hidden for a player with a name');
-  assert.deepEqual(ids(undefined), ['hints', 'leagues', 'almanac', 'archive'], 'and while the name isn’t known yet');
-  assert.deepEqual(ids(null, ['start-league', 'claim-username']), ['hints', 'almanac', 'archive'], 'no server: no leagues or names');
+  assert.deepEqual(ids(null), ['score-card', 'hints', 'leagues', 'almanac', 'usernames', 'archive']);
+  assert.deepEqual(ids('Ada'), ['score-card', 'hints', 'leagues', 'almanac', 'archive'], 'hidden for a player with a name');
+  assert.deepEqual(ids(undefined), ['score-card', 'hints', 'leagues', 'almanac', 'archive'], 'and while the name isn’t known yet');
+  assert.deepEqual(ids(null, ['start-league', 'claim-username']), ['score-card', 'hints', 'almanac', 'archive'], 'no server: no leagues or names');
 });
 
 test('dismissals are kept per version on the device, and survive bad data', () => {
@@ -353,11 +358,11 @@ test('the close button, Escape and a tap outside each close it, and count as dis
 
 test('the username item is hidden for a player with a username, and shown for one without', async () => {
   const named = await newApp({ returning: true, username: 'Ada' });
-  assert.deepEqual(itemTitles(named.dialog), ['Hints', 'Friend leagues', 'Your Almanac', 'Review and replay']);
+  assert.deepEqual(itemTitles(named.dialog), ['Score cards', 'Hints', 'Friend leagues', 'Your Almanac', 'Review and replay']);
   const unnamed = await newApp({ returning: true, username: null });
-  assert.deepEqual(itemTitles(unnamed.dialog), ['Hints', 'Friend leagues', 'Your Almanac', 'Usernames and leaderboards', 'Review and replay']);
+  assert.deepEqual(itemTitles(unnamed.dialog), ['Score cards', 'Hints', 'Friend leagues', 'Your Almanac', 'Usernames and leaderboards', 'Review and replay']);
   const offline = await newApp({ returning: true, server: false });
-  assert.deepEqual(itemTitles(offline.dialog), ['Hints', 'Your Almanac', 'Review and replay'], 'without the server: no names, no leagues');
+  assert.deepEqual(itemTitles(offline.dialog), ['Score cards', 'Hints', 'Your Almanac', 'Review and replay'], 'without the server: no names, no leagues');
 });
 
 test('each button closes the notice and goes straight to its feature', async () => {
@@ -380,6 +385,23 @@ test('each button closes the notice and goes straight to its feature', async () 
   await settle();
   assert.equal(claim.root.dataset.phase, 'honours');
   assert.equal(document.activeElement?.id, 'honours-name', 'straight to the name field');
+
+  // "Play today's puzzle to get your card": from the start screen, straight into round I.
+  const play = await newApp({ returning: true, username: 'Ada' });
+  buttonIn(play.dialog, 'Play today’s puzzle to get your card')!.click();
+  assert.equal(play.dialog.open, false);
+  assert.equal(play.root.dataset.phase, 'guess');
+
+  // With today already finished, to the results, where the card is at the top.
+  const storage = new MemoryStorage();
+  new LocalStore(() => TODAY, storage as unknown as Storage).saveGame(finishedGame({ ...mod.dailyPuzzle(bank, schedule, TODAY), archive: false, mode: 'play' }));
+  const done = await newApp({ username: 'Ada', storage });
+  assert.equal(done.root.dataset.phase, 'results');
+  buttonIn(done.root.querySelector('.panel')!, 'What’s new')!.click();
+  buttonIn(done.dialog, 'Play today’s puzzle to get your card')!.click();
+  assert.equal(done.dialog.open, false);
+  assert.equal(done.root.dataset.phase, 'results');
+  assert.ok(done.root.querySelector('.panel')!.firstElementChild!.classList.contains('share-card'), 'the card first');
 });
 
 test('"Start a league" opens the form to found one; with no name, the name comes first', async () => {

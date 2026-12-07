@@ -24,7 +24,7 @@ To announce new features:
 2. Write `howTo` from the real UI: use the exact button and heading labels
    players will see, and check them in `src/ui/`.
 3. `action.target` is one of `start-league`, `almanac`, `claim-username`,
-   `archive`; `showIf` is `no-username`. Anything new needs adding to
+   `archive`, `play-today`; `showIf` is `no-username`. Anything new needs adding to
    `NOTICE_ACTIONS`/`NOTICE_CONDITIONS` in `src/game/whatsNew.ts` and to
    `App.canOpen`/`App.openFeature`.
 4. Update the content assertions in `tests/whatsNew.test.ts` and run

@@ -75,12 +75,14 @@ npm run dev          # http://localhost:5173
    your mark, the distance (km or miles), your points and a short note. If
    being in the right country lifted your score, it says so. **Read more**
    opens the event's entry (see [Read more](#read-more)).
-4. After seven rounds you get your total, a breakdown, your streak, how
-   everyone else did that day (see [Daily stats](#daily-stats)) and a
-   **Share** button that copies a spoiler-free result:
+4. After seven rounds your [score card](#score-cards) drops onto the page,
+   with **Share your result** under it, then your total, a breakdown, your
+   streak and how everyone else did that day (see [Daily stats](#daily-stats)).
+   The card and its message are spoiler-free:
 
    ```
-   Chronomap #42 — 6,020/7,000 🟩🟩🟩🟨🟩🟨🟧
+   Chronomap #42 — 6,020/7,000 🟩🟩🟩🟨🟩🟨🟧 · Top 20%
+   Can you beat me? https://…
    ```
 
 Reopening the page after finishing shows your results and a countdown to the
@@ -93,11 +95,12 @@ each day you played. Today's puzzle joins it tomorrow, and there are no future
 days. Any day you didn't finish on the day opens at `?day=YYYY-MM-DD` and plays
 exactly like the daily, marked with a red *Archive* stamp. Archive games are
 saved apart from daily results: they never count towards your streak, played
-days or average, and their share line reads `Chronomap #3 · Archive — …`. A
-daily game you left unfinished carries on in the archive.
+days or average, and their card is stamped *Archive* and their share line
+reads `Chronomap #3 · Archive — …`. A daily game you left unfinished carries
+on in the archive.
 
-**Review and replay.** Every finished day in the Almanac shows its score with
-two links:
+**Review, replay and share.** Every finished day in the Almanac shows its
+score with three links:
 - **Review** (`?day=…&mode=review`) steps through the seven questions one at a
   time: the event and date, your mark, the answer and the arc between them,
   the distance, the score, and Read more with Further reading. It is
@@ -109,8 +112,12 @@ two links:
 - **Replay** (`?day=…&mode=practice`) plays the day again, stamped *Practice*
   and labelled "Practice: not scored". It is saved in a slot of its own, so it
   never overwrites the original result and never touches the streak,
-  averages, daily stats or leaderboards (nothing is submitted, and there is
-  no share line). The results show both: "Original: 5,210 · Practice: 6,040".
+  averages, daily stats or leaderboards (nothing is submitted). Its card is
+  stamped *Practice* and says "Practice: not scored", and its share line
+  reads `Chronomap #3 · Practice — …`. The results show both: "Original:
+  5,210 · Practice: 6,040".
+- **Share** opens that day's score card in a sheet, to share or save as on
+  the end screen. A review's results have a smaller card and **Share** too.
 
 Unplayed past days open as before.
 
@@ -219,6 +226,65 @@ same checks on GitHub and commits the results to the branch.
 fetched the first time a Read more entry opens and never before, so it costs
 nothing until then and isn't in the script bundle. Covers come straight from
 `covers.openlibrary.org`, only for the books in the open entry.
+
+## Score cards
+
+Finishing a puzzle drops a score card onto the top of the end screen, like a
+certificate under a stamp (it simply appears with reduced motion): the first
+thing there and the largest, with **Share your result** under it, sized so
+both fit on a phone's first screen. Tapping the card shares too; **Copy text**
+copies the message alone.
+
+![A score card: the Chronomap cartouche with "No. 32 · 7 December 2026", 4,715 / 7,000 in large figures, "Charted by Ada", the seven rounds with difficulty pips, points, lamps for hints and coloured rating marks, "Top 20% today · 2nd in Office League" and "Can you beat me? Play today's puzzle"](docs/score-card.jpg)
+
+**What it shows.** The masthead's cartouche with the puzzle number and date,
+the total in large engraved figures, and a row for each round: its numeral,
+its difficulty (the game's pips), its points, an oil lamp for each hint taken
+and an inked box washed in its share square's colour. Then "Top 20% today"
+(as in the share line), the player's best place among their leagues today
+("2nd in Office League"; leagues where they are the only player today are
+left out), their username ("Charted by Ada"), and "Can you beat me? Play
+today's puzzle" over the site's address. Archive and practice cards are
+stamped in red and say so in the cartouche; their invitation is to that day in
+the archive.
+
+**No spoilers.** Friends may not have played yet, so a card never shows an
+event, a date in history, a place, a note, a distance or a mark.
+[`src/game/scoreCard.ts`](src/game/scoreCard.ts) builds the card from each
+round's score and hints alone, and everything drawn comes from that.
+`tests/scoreCard.test.ts` draws the card for every scheduled day (on a
+stand-in canvas that notes every word written) and fails if any question's
+event, date, note, source or position shows up in the card, its data or the
+message.
+
+**The message** sent with it is the share line, then the challenge and a link:
+
+```
+Chronomap #42 — 5,830/7,000 💡×2 🟩🟩🟨🟩🟧🟨🟥 · Top 20%
+Can you beat me? https://tomwoodall98-hue.github.io/History-Game/
+```
+
+The link is today's puzzle for today's daily, or `?day=YYYY-MM-DD` for any
+other day. League places are on the card only.
+
+**Drawing.** [`src/ui/scoreCard.ts`](src/ui/scoreCard.ts) draws it on a
+1080×1350 `<canvas>` (portrait 4:5, which WhatsApp and Instagram show whole):
+parchment painted from seeded noise (never an image, so the canvas can always
+be saved), a graduated map border, fleurs-de-lis, the cartouche from
+`ornaments.ts` and IM Fell type, once `document.fonts` has the faces. It is
+drawn once as the results open, about 10 ms of drawing and a few hundred
+of PNG encoding, and the same image is used for the preview, the share and
+the download. It is drawn again only if what it says changes: the
+percentile, a league place and the username arrive a moment after the finish.
+
+**Sharing** ([`src/ui/share.ts`](src/ui/share.ts)) goes through the Web Share
+API with the image and the message together where the browser can share
+files (`navigator.canShare({ files })`). Where it can't, the message goes
+alone (or, with no Web Share API, is copied) and **Save image** downloads the
+PNG. A refused image share falls back to the message, and every outcome says
+so beside the buttons ("Shared!", "Copied!", "Image saved"); only a share the
+player cancels says nothing. Sharing sends nothing to our server, so it works
+the same in previews.
 
 ## Scoring
 
@@ -693,8 +759,10 @@ The content lives in one file,
 **To announce something new**, edit that file only: give it a new `version`,
 a new `showUntil` and new items, then run `npm test` (it checks the file).
 Actions open one of `start-league` (the Roll of Honour with "Found a league"
-open, after claiming a name if need be), `almanac`, `claim-username` or
-`archive` (Past puzzles). `showIf: "no-username"` shows an item only to
+open, after claiming a name if need be), `almanac`, `claim-username`,
+`archive` (Past puzzles) or `play-today` (today's puzzle: round I from the
+start screen, or its results, card first, once it's finished; from any other
+day, today's page). `showIf: "no-username"` shows an item only to
 players known to have no username. An item whose feature this build doesn't
 have (no server: no names or leagues) is left out. A new action or condition
 needs a line in [`src/game/whatsNew.ts`](src/game/whatsNew.ts) and
@@ -895,7 +963,7 @@ src/map/globeData.ts          the data's layout and its 15° detail grid
 src/map/GlobeView.ts          canvas drawing, styling, gestures, markers, fly-tos
 src/map/fastOrtho.ts          the fast orthographic projector used for drawing
 src/map/globeMath.ts          tap vs drag, screen → lng/lat, rotation, view fitting
-src/map/ornaments.ts          compass rose, cartouche, guess mark, wax seal
+src/map/ornaments.ts          compass rose, cartouche, guess mark, wax seal (the score card draws the cartouche too)
 src/map/texture.ts            parchment grain, fibres, foxing and stains (SVG filters)
 scripts/build-mountains.ts    Natural Earth ranges + hand-drawn ones → src/data/mountains.json
 scripts/build-decorations.ts  Natural Earth regions + data/decorations/ → src/data/decorations.json

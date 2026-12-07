@@ -223,7 +223,13 @@ test('replaying a day as practice never overwrites the original result', async (
     text(root.querySelector('.practice-compare')),
     `Original: ${originalTotal.toLocaleString('en-GB')} · Practice: ${practiceTotal.toLocaleString('en-GB')}`,
   );
-  assert.equal(button(root, 'Share result'), null, 'practice is never shared');
+  // A practice card can be shared, labelled as such.
+  assert.ok(button(root, 'Share your result'));
+  let copied = '';
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => void (copied = t) }, configurable: true });
+  button(root, 'Copy text')!.click();
+  await settle();
+  assert.equal(copied, `Chronomap #${puzzle.number} · Practice — 7,000/7,000 🟩🟩🟩🟩🟩🟩🟩\nCan you beat me? https://chronomap.test/?day=${puzzle.dateKey}`);
   assert.equal(root.querySelector('.stats'), null, 'no streak or average on a practice');
   assert.equal(root.querySelector('.day-stats'), null);
   assert.equal(submitted.length, 0, 'nothing sent to the daily stats or leaderboards');
@@ -305,7 +311,8 @@ test('reviewing a past day steps through all seven, with marks, arcs and Read mo
   }
   // Done: the day's summary, read-only.
   assert.equal(text(root.querySelector('.results-title')), 'Your Atlas');
-  assert.equal(button(root, 'Share result'), null);
+  assert.equal(button(root, 'Share your result'), null, 'a review isn’t a new result…');
+  assert.ok(button(root, 'Share'), '…but the day can be shared again');
   assert.ok(button(root, 'Step through again'));
   assert.equal(storage.getItem('chronomap:v1'), raw, 'a review writes nothing');
 });
@@ -378,7 +385,7 @@ test('the almanac offers Review and Replay for finished days only', async () => 
   button(root, 'Past puzzles')!.click();
   await settle();
   const actions = [...root.querySelectorAll<HTMLAnchorElement>('.ledger-action')];
-  assert.deepEqual(actions.map((a) => a.textContent), ['Review', 'Replay']);
+  assert.deepEqual(actions.map((a) => a.textContent), ['Review', 'Replay', 'Share']);
   assert.ok(actions[0].href.endsWith(`?day=${done}&mode=review`));
   assert.ok(actions[1].href.endsWith(`?day=${done}&mode=practice`));
   const unplayed = [...root.querySelectorAll<HTMLAnchorElement>('a.ledger-row')];

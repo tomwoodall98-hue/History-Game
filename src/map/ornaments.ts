@@ -18,16 +18,17 @@ function polar(deg: number, r: number): [number, number] {
 
 const pt = (p: [number, number]) => `${p[0]},${p[1]}`;
 
-/** A fleur-de-lis pointing up, base at (0,0), roughly 26 wide × 34 tall. */
+/** A fleur-de-lis pointing up, base at (0,0), roughly 26 wide × 34 tall: its outlines (the band across it last). */
+export const FLEUR_DE_LIS_PATHS: readonly string[] = [
+  'M0,-34 C5,-27 7.5,-19 5.2,-12 C4.2,-9 3,-7.5 2.6,-6 L-2.6,-6 C-3,-7.5 -4.2,-9 -5.2,-12 C-7.5,-19 -5,-27 0,-34 Z',
+  'M3.2,-6 C4.5,-12 9,-19 14.5,-18.5 C19.5,-18 20.5,-11.5 17,-9 C14.6,-7.4 11.6,-8.6 12,-11.2 C12.3,-13.2 14.8,-13.4 15.4,-12.2 C15.4,-15 12,-15.6 9.6,-13.2 C7.4,-11 6.2,-8.2 5.8,-6 Z',
+  'M-3.2,-6 C-4.5,-12 -9,-19 -14.5,-18.5 C-19.5,-18 -20.5,-11.5 -17,-9 C-14.6,-7.4 -11.6,-8.6 -12,-11.2 C-12.3,-13.2 -14.8,-13.4 -15.4,-12.2 C-15.4,-15 -12,-15.6 -9.6,-13.2 C-7.4,-11 -6.2,-8.2 -5.8,-6 Z',
+  'M-2.2,-2.8 L2.2,-2.8 C2.6,0 4.6,2.2 7.2,2 C5.4,4.2 2.4,3.8 1.2,1.8 L0,5 L-1.2,1.8 C-2.4,3.8 -5.4,4.2 -7.2,2 C-4.6,2.2 -2.6,0 -2.2,-2.8 Z',
+  'M-6.5,-6.2 H6.5 Q7.5,-6.2 7.5,-5.2 V-3.8 Q7.5,-2.8 6.5,-2.8 H-6.5 Q-7.5,-2.8 -7.5,-3.8 V-5.2 Q-7.5,-6.2 -6.5,-6.2 Z',
+];
+
 export function fleurDeLis(fill = INK): string {
-  return `
-  <g fill="${fill}">
-    <path d="M0,-34 C5,-27 7.5,-19 5.2,-12 C4.2,-9 3,-7.5 2.6,-6 L-2.6,-6 C-3,-7.5 -4.2,-9 -5.2,-12 C-7.5,-19 -5,-27 0,-34 Z"/>
-    <path d="M3.2,-6 C4.5,-12 9,-19 14.5,-18.5 C19.5,-18 20.5,-11.5 17,-9 C14.6,-7.4 11.6,-8.6 12,-11.2 C12.3,-13.2 14.8,-13.4 15.4,-12.2 C15.4,-15 12,-15.6 9.6,-13.2 C7.4,-11 6.2,-8.2 5.8,-6 Z"/>
-    <path d="M-3.2,-6 C-4.5,-12 -9,-19 -14.5,-18.5 C-19.5,-18 -20.5,-11.5 -17,-9 C-14.6,-7.4 -11.6,-8.6 -12,-11.2 C-12.3,-13.2 -14.8,-13.4 -15.4,-12.2 C-15.4,-15 -12,-15.6 -9.6,-13.2 C-7.4,-11 -6.2,-8.2 -5.8,-6 Z"/>
-    <rect x="-7.5" y="-6.2" width="15" height="3.4" rx="1"/>
-    <path d="M-2.2,-2.8 L2.2,-2.8 C2.6,0 4.6,2.2 7.2,2 C5.4,4.2 2.4,3.8 1.2,1.8 L0,5 L-1.2,1.8 C-2.4,3.8 -5.4,4.2 -7.2,2 C-4.6,2.2 -2.6,0 -2.2,-2.8 Z"/>
-  </g>`;
+  return `<g fill="${fill}">${FLEUR_DE_LIS_PATHS.map((d) => `<path d="${d}"/>`).join('')}</g>`;
 }
 
 /**
@@ -118,12 +119,25 @@ function volute(cx: number, cy: number, r: number, turns: number, startDeg: numb
   return `M${pts.join('L')}`;
 }
 
-/**
- * Scrolled cartouche holding the title. Coordinates are in a 420×150 box;
- * the outer element scales it.
- */
-export function cartoucheSVG(opts: { title: string; subtitle?: string; idPrefix?: string }): string {
-  const id = opts.idPrefix ?? 'ct';
+/** The cartouche's outlines, in its 420×150 box: shared by the SVG and the score card's canvas. */
+export interface CartoucheGeometry {
+  W: number;
+  H: number;
+  /** The panel's left, right, top and bottom edges. */
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+  panel: string;
+  inner: string;
+  rollL: string;
+  rollR: string;
+  curls: string;
+  flourishTop: string;
+  flourishBottom: string;
+}
+
+export function cartoucheGeometry(): CartoucheGeometry {
   const W = 420;
   const H = 150;
   // Panel with concave corners.
@@ -155,7 +169,7 @@ export function cartoucheSVG(opts: { title: string; subtitle?: string; idPrefix?
     volute(x0 - 22, y1 - 8, 16, 1.6, 90, 1),
     volute(x1 + 22, y0 + 8, 16, 1.6, 270, 1),
     volute(x1 + 22, y1 - 8, 16, 1.6, 90, -1),
-  ];
+  ].join(' ');
 
   // Small acanthus-like flourishes top and bottom centre.
   const flourish = (y: number, s: 1 | -1) =>
@@ -163,6 +177,16 @@ export function cartoucheSVG(opts: { title: string; subtitle?: string; idPrefix?
     `C${W / 2 - 2},${y - 8 * s} ${W / 2 + 2},${y - 8 * s} ${W / 2 + 6},${y - 2 * s} ` +
     `C${W / 2 + 14},${y - 9 * s} ${W / 2 + 30},${y - 9 * s} ${W / 2 + 46},${y}`;
 
+  return { W, H, x0, x1, y0, y1, panel, inner, rollL, rollR, curls, flourishTop: flourish(y0 - 1, 1), flourishBottom: flourish(y1 + 1, -1) };
+}
+
+/**
+ * Scrolled cartouche holding the title. Coordinates are in a 420×150 box;
+ * the outer element scales it.
+ */
+export function cartoucheSVG(opts: { title: string; subtitle?: string; idPrefix?: string }): string {
+  const id = opts.idPrefix ?? 'ct';
+  const { W, H, y0, y1, panel, inner, rollL, rollR, curls, flourishTop, flourishBottom } = cartoucheGeometry();
   const titleY = opts.subtitle ? 80 : 88;
   return `
   <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${opts.title}">
@@ -180,11 +204,11 @@ export function cartoucheSVG(opts: { title: string; subtitle?: string; idPrefix?
     <g stroke="${INK}" stroke-linejoin="round" stroke-linecap="round">
       <path d="${rollL}" fill="url(#${id}-roll)" stroke-width="1.4"/>
       <path d="${rollR}" fill="url(#${id}-roll)" stroke-width="1.4"/>
-      <path d="${curls.join(' ')}" fill="none" stroke-width="1.5"/>
+      <path d="${curls}" fill="none" stroke-width="1.5"/>
       <path d="${panel}" fill="url(#${id}-panel)" stroke-width="1.8"/>
       <path d="${inner}" fill="none" stroke-width="0.7"/>
-      <path d="${flourish(y0 - 1, 1)}" fill="none" stroke-width="1.1"/>
-      <path d="${flourish(y1 + 1, -1)}" fill="none" stroke-width="1.1"/>
+      <path d="${flourishTop}" fill="none" stroke-width="1.1"/>
+      <path d="${flourishBottom}" fill="none" stroke-width="1.1"/>
       <circle cx="${W / 2}" cy="${y0 - 6}" r="2.2" fill="${INK}" stroke="none"/>
       <circle cx="${W / 2}" cy="${y1 + 6}" r="2.2" fill="${INK}" stroke="none"/>
     </g>

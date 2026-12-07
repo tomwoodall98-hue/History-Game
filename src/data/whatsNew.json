@@ -2,8 +2,15 @@
   "version": "2026-12-hints",
   "showUntil": "2026-12-21",
   "heading": "Notice to Explorers",
-  "intro": "Hints are the newest instrument in the expedition kit, for the hardest rounds. The others below arrived lately too.",
+  "intro": "Score cards and hints are the newest instruments in the expedition kit. The others below arrived lately too.",
   "items": [
+    {
+      "id": "score-card",
+      "title": "Score cards",
+      "description": "Finish a puzzle and your result is engraved on a card to send to friends: your total, a mark for each round and a lamp for each hint, with nothing that gives the answers away. Your percentile, your best league place and your username go on it too, once you have them.",
+      "howTo": "When you finish, your card is at the top of the results: tap “Share your result” (or the card itself) to send it with your score line, or “Copy text” for the line alone. To share a past day, open “Past puzzles” and tap “Share” beside it.",
+      "action": { "label": "Play today’s puzzle to get your card", "target": "play-today" }
+    },
     {
       "id": "hints",
       "title": "Hints",
