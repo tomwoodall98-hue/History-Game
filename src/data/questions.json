@@ -450,7 +450,7 @@
   },
   {
     "id": "t1-tokyo-olympics",
-    "event": "The first Olympic Games in Asia open",
+    "event": "The Tokyo Olympics open, the first Games in Asia",
     "dateDisplay": "10 October 1964",
     "year": 1964,
     "tier": 1,
@@ -1095,7 +1095,7 @@
   },
   {
     "id": "t1-zanzibar-war",
-    "event": "The shortest war in history",
+    "event": "The Anglo-Zanzibar War: the shortest war in history",
     "dateDisplay": "27 August 1896",
     "year": 1896,
     "tier": 1,
@@ -1684,7 +1684,7 @@
   },
   {
     "id": "t1-bastogne",
-    "event": "“Nuts!”: the siege of Bastogne",
+    "event": "The siege of Bastogne: McAuliffe replies “Nuts!”",
     "dateDisplay": "20–27 December 1944",
     "year": 1944,
     "tier": 1,
@@ -1964,7 +1964,7 @@
   },
   {
     "id": "t1-valdivia-earthquake",
-    "event": "The strongest earthquake ever recorded",
+    "event": "The Valdivia earthquake: the strongest ever recorded",
     "dateDisplay": "22 May 1960",
     "year": 1960,
     "tier": 1,
@@ -2160,7 +2160,7 @@
   },
   {
     "id": "t1-lexington-concord",
-    "event": "“The shot heard round the world”",
+    "event": "The Battles of Lexington and Concord: “the shot heard round the world”",
     "dateDisplay": "19 April 1775",
     "year": 1775,
     "tier": 1,
@@ -2413,7 +2413,7 @@
   },
   {
     "id": "t1-nautilus-north-pole",
-    "event": "A submarine passes under the North Pole",
+    "event": "USS Nautilus passes under the North Pole",
     "dateDisplay": "3 August 1958",
     "year": 1958,
     "tier": 1,
@@ -10618,7 +10618,7 @@
   },
   {
     "id": "t5-selma",
-    "event": "‘Bloody Sunday’ on the march from Selma",
+    "event": "Bloody Sunday on the Selma to Montgomery march",
     "dateDisplay": "7 March 1965",
     "year": 1965,
     "tier": 5,
@@ -10772,7 +10772,7 @@
   },
   {
     "id": "t5-shiroyama",
-    "event": "The last stand of the samurai",
+    "event": "The Battle of Shiroyama: the last stand of the samurai",
     "dateDisplay": "24 September 1877",
     "year": 1877,
     "tier": 5,
@@ -10856,7 +10856,7 @@
   },
   {
     "id": "t5-montsegur",
-    "event": "The Cathars’ last mountain stronghold falls",
+    "event": "The fall of Montségur, the Cathar stronghold",
     "dateDisplay": "16 March 1244",
     "year": 1244,
     "tier": 5,
@@ -10870,7 +10870,7 @@
   },
   {
     "id": "t5-beziers",
-    "event": "“Kill them all; God will know his own”",
+    "event": "The massacre at Béziers: “Kill them all; God will know his own”",
     "dateDisplay": "22 July 1209",
     "year": 1209,
     "tier": 5,
@@ -10926,7 +10926,7 @@
   },
   {
     "id": "t5-marengo",
-    "event": "Napoleon’s narrow victory over the Austrians",
+    "event": "The Battle of Marengo: Napoleon’s narrow victory over the Austrians",
     "dateDisplay": "14 June 1800",
     "year": 1800,
     "tier": 5,
@@ -10940,7 +10940,7 @@
   },
   {
     "id": "t5-eylau",
-    "event": "A battle fought in a snowstorm",
+    "event": "The Battle of Eylau, fought in a snowstorm",
     "dateDisplay": "7–8 February 1807",
     "year": 1807,
     "tier": 5,
@@ -10954,7 +10954,7 @@
   },
   {
     "id": "t5-aspern",
-    "event": "Napoleon’s first defeat in a decade",
+    "event": "The Battle of Aspern–Essling: Napoleon’s first defeat in a decade",
     "dateDisplay": "21–22 May 1809",
     "year": 1809,
     "tier": 5,
@@ -10982,7 +10982,7 @@
   },
   {
     "id": "t5-cape-st-vincent",
-    "event": "Nelson boards two enemy ships in a row",
+    "event": "The Battle of Cape St Vincent: Nelson boards two Spanish ships in a row",
     "dateDisplay": "14 February 1797",
     "year": 1797,
     "tier": 5,
@@ -10997,7 +10997,7 @@
   },
   {
     "id": "t5-leuthen",
-    "event": "Frederick the Great’s masterpiece",
+    "event": "The Battle of Leuthen: Frederick the Great’s masterpiece",
     "dateDisplay": "5 December 1757",
     "year": 1757,
     "tier": 5,
@@ -11011,7 +11011,7 @@
   },
   {
     "id": "t5-fontenoy",
-    "event": "“Gentlemen of the French Guard, fire first!”",
+    "event": "The Battle of Fontenoy: “Gentlemen of the French Guard, fire first!”",
     "dateDisplay": "11 May 1745",
     "year": 1745,
     "tier": 5,
@@ -11025,7 +11025,7 @@
   },
   {
     "id": "t5-dettingen",
-    "event": "The last British king to lead his troops in battle",
+    "event": "The Battle of Dettingen: the last British king to lead his army in battle",
     "dateDisplay": "27 June 1743",
     "year": 1743,
     "tier": 5,
@@ -11067,7 +11067,7 @@
   },
   {
     "id": "t5-zeebrugge",
-    "event": "The raid to block a U-boat base",
+    "event": "The Zeebrugge Raid to block a U-boat base",
     "dateDisplay": "23 April 1918",
     "year": 1918,
     "tier": 5,
@@ -11081,7 +11081,7 @@
   },
   {
     "id": "t5-amiens",
-    "event": "“The black day of the German army”",
+    "event": "The Battle of Amiens: “the black day of the German army”",
     "dateDisplay": "8 August 1918",
     "year": 1918,
     "tier": 5,
@@ -11095,7 +11095,7 @@
   },
   {
     "id": "t5-narvik",
-    "event": "The battles for an iron-ore port",
+    "event": "The Battles of Narvik: the fight for an iron-ore port",
     "dateDisplay": "April–June 1940",
     "year": 1940,
     "tier": 5,
@@ -11109,7 +11109,7 @@
   },
   {
     "id": "t5-crete",
-    "event": "The first great airborne invasion",
+    "event": "The Battle of Crete: the first great airborne invasion",
     "dateDisplay": "20 May – 1 June 1941",
     "year": 1941,
     "tier": 5,
@@ -11137,7 +11137,7 @@
   },
   {
     "id": "t5-elbe-day",
-    "event": "American and Soviet soldiers meet",
+    "event": "Elbe Day: American and Soviet troops meet",
     "dateDisplay": "25 April 1945",
     "year": 1945,
     "tier": 5,
@@ -11165,7 +11165,7 @@
   },
   {
     "id": "t5-spartacus",
-    "event": "Gladiators break out of their school",
+    "event": "The Third Servile War: Spartacus’s gladiators break out of their school",
     "dateDisplay": "73 BC",
     "year": -73,
     "tier": 5,
@@ -11193,7 +11193,7 @@
   },
   {
     "id": "t5-diocletian",
-    "event": "An emperor retires to grow cabbages",
+    "event": "Emperor Diocletian retires to his palace to grow cabbages",
     "dateDisplay": "305",
     "year": 305,
     "tier": 5,
@@ -11291,7 +11291,7 @@
   },
   {
     "id": "t5-benz",
-    "event": "The first motor car",
+    "event": "Karl Benz patents the first motor car",
     "dateDisplay": "1886",
     "year": 1886,
     "tier": 5,
@@ -11375,7 +11375,7 @@
   },
   {
     "id": "t5-newport-rising",
-    "event": "The Chartists march on a Welsh town",
+    "event": "The Newport Rising (Chartists)",
     "dateDisplay": "4 November 1839",
     "year": 1839,
     "tier": 5,
@@ -11389,7 +11389,7 @@
   },
   {
     "id": "t5-barcelona-1714",
-    "event": "A Catalan city falls to the Bourbons",
+    "event": "The siege of Barcelona (War of the Spanish Succession)",
     "dateDisplay": "11 September 1714",
     "year": 1714,
     "tier": 5,
@@ -11403,7 +11403,7 @@
   },
   {
     "id": "t5-lissa",
-    "event": "The first battle of ironclad fleets",
+    "event": "The Battle of Lissa: the first battle between ironclad fleets",
     "dateDisplay": "20 July 1866",
     "year": 1866,
     "tier": 5,
@@ -11518,7 +11518,7 @@
   },
   {
     "id": "t5-diponegoro",
-    "event": "A Javanese prince is seized at peace talks",
+    "event": "The Java War: Prince Diponegoro is seized at peace talks",
     "dateDisplay": "28 March 1830",
     "year": 1830,
     "tier": 5,
@@ -11532,7 +11532,7 @@
   },
   {
     "id": "t5-manila-bay",
-    "event": "“You may fire when ready, Gridley”",
+    "event": "The Battle of Manila Bay: “You may fire when ready, Gridley”",
     "dateDisplay": "1 May 1898",
     "year": 1898,
     "tier": 5,
@@ -11561,7 +11561,7 @@
   },
   {
     "id": "t5-talikota",
-    "event": "The fall of Vijayanagara",
+    "event": "The Battle of Talikota (fall of Vijayanagara)",
     "dateDisplay": "23 January 1565",
     "year": 1565,
     "tier": 5,
@@ -11603,7 +11603,7 @@
   },
   {
     "id": "t5-rani-jhansi",
-    "event": "The warrior queen of 1857 dies in battle",
+    "event": "The Rani of Jhansi, the warrior queen of 1857, dies in battle",
     "dateDisplay": "18 June 1858",
     "year": 1858,
     "tier": 5,
@@ -11631,7 +11631,7 @@
   },
   {
     "id": "t5-kandyan",
-    "event": "The last Sinhalese kingdom falls",
+    "event": "The Kandyan Convention: the last Sinhalese kingdom falls",
     "dateDisplay": "2 March 1815",
     "year": 1815,
     "tier": 5,
@@ -11659,7 +11659,7 @@
   },
   {
     "id": "t5-kut",
-    "event": "A British army surrenders after a 147-day siege",
+    "event": "The siege of Kut: a British army surrenders after 147 days",
     "dateDisplay": "29 April 1916",
     "year": 1916,
     "tier": 5,
@@ -11673,7 +11673,7 @@
   },
   {
     "id": "t5-antioch",
-    "event": "Crusaders take a great Syrian city",
+    "event": "The siege of Antioch (First Crusade)",
     "dateDisplay": "3 June 1098",
     "year": 1098,
     "tier": 5,
@@ -11701,7 +11701,7 @@
   },
   {
     "id": "t5-diriyah",
-    "event": "The first Saudi capital falls",
+    "event": "The siege of Diriyah: the first Saudi capital falls",
     "dateDisplay": "September 1818",
     "year": 1818,
     "tier": 5,
@@ -11715,7 +11715,7 @@
   },
   {
     "id": "t5-riyadh-1902",
-    "event": "A young exile seizes a mud-brick fort at dawn",
+    "event": "The Battle of Riyadh: the young exile Ibn Saud seizes a mud-brick fort at dawn",
     "dateDisplay": "15 January 1902",
     "year": 1902,
     "tier": 5,
@@ -11743,7 +11743,7 @@
   },
   {
     "id": "t5-merv",
-    "event": "The Mongols annihilate a great oasis city",
+    "event": "The sack of Merv: the Mongols annihilate a great oasis city",
     "dateDisplay": "February 1221",
     "year": 1221,
     "tier": 5,
@@ -11757,7 +11757,7 @@
   },
   {
     "id": "t5-yermak",
-    "event": "Cossacks take the Siberian khanate’s capital",
+    "event": "Yermak takes Qashliq, capital of the Khanate of Sibir",
     "dateDisplay": "26 October 1582",
     "year": 1582,
     "tier": 5,
@@ -11771,7 +11771,7 @@
   },
   {
     "id": "t5-mansurah",
-    "event": "A French king is captured in Egypt",
+    "event": "The Battle of Mansurah (Seventh Crusade)",
     "dateDisplay": "February–April 1250",
     "year": 1250,
     "tier": 5,
@@ -11785,7 +11785,7 @@
   },
   {
     "id": "t5-toba-fushimi",
-    "event": "The shogun’s army is routed outside the old capital",
+    "event": "The Battle of Toba–Fushimi: the shogun’s army is routed",
     "dateDisplay": "27–31 January 1868",
     "year": 1868,
     "tier": 5,
@@ -11813,7 +11813,7 @@
   },
   {
     "id": "t5-chillianwala",
-    "event": "A bloody draw with the Sikhs",
+    "event": "The Battle of Chillianwala: a bloody draw with the Sikhs",
     "dateDisplay": "13 January 1849",
     "year": 1849,
     "tier": 5,
@@ -11827,7 +11827,7 @@
   },
   {
     "id": "t5-mandalay-palace",
-    "event": "The last Burmese kings build a new royal city",
+    "event": "Mandalay Palace is built (Konbaung dynasty)",
     "dateDisplay": "1857",
     "year": 1857,
     "tier": 5,
@@ -11841,7 +11841,7 @@
   },
   {
     "id": "t5-kota-bharu",
-    "event": "Japan’s first landing of the Pacific war",
+    "event": "The Battle of Kota Bharu: Japan’s first landing of the Pacific War",
     "dateDisplay": "8 December 1941",
     "year": 1941,
     "tier": 5,
@@ -11855,7 +11855,7 @@
   },
   {
     "id": "t5-james-brooke",
-    "event": "An English adventurer becomes a rajah",
+    "event": "James Brooke, an English adventurer, becomes Rajah of Sarawak",
     "dateDisplay": "1841",
     "year": 1841,
     "tier": 5,
@@ -11869,7 +11869,7 @@
   },
   {
     "id": "t5-fei-river",
-    "event": "A small army routs a huge one on a riverbank",
+    "event": "The Battle of Fei River: a small army routs a huge one",
     "dateDisplay": "383",
     "year": 383,
     "tier": 5,
@@ -11911,7 +11911,7 @@
   },
   {
     "id": "t5-ctesiphon-1915",
-    "event": "The British advance on Baghdad is stopped",
+    "event": "The Battle of Ctesiphon (Mesopotamian campaign)",
     "dateDisplay": "22–25 November 1915",
     "year": 1915,
     "tier": 5,
@@ -11925,7 +11925,7 @@
   },
   {
     "id": "t5-dorylaeum",
-    "event": "The First Crusade wins its first battle",
+    "event": "The Battle of Dorylaeum: the First Crusade wins its first battle",
     "dateDisplay": "1 July 1097",
     "year": 1097,
     "tier": 5,
@@ -11939,7 +11939,7 @@
   },
   {
     "id": "t5-didgori",
-    "event": "Georgia’s “miraculous victory”",
+    "event": "The Battle of Didgori: David the Builder’s “miraculous victory”",
     "dateDisplay": "12 August 1121",
     "year": 1121,
     "tier": 5,
@@ -11953,7 +11953,7 @@
   },
   {
     "id": "t5-gal-vihara",
-    "event": "Great Buddhas are carved into a granite cliff",
+    "event": "The Buddhas of Gal Vihara are carved into a granite cliff",
     "dateDisplay": "c. 1150",
     "year": 1150,
     "tier": 5,
@@ -11981,7 +11981,7 @@
   },
   {
     "id": "t5-abu-klea",
-    "event": "A British square is broken in the desert",
+    "event": "The Battle of Abu Klea: a British square is broken",
     "dateDisplay": "17 January 1885",
     "year": 1885,
     "tier": 5,
@@ -11995,7 +11995,7 @@
   },
   {
     "id": "t5-bir-hakeim",
-    "event": "Free French troops hold a desert fort",
+    "event": "The Battle of Bir Hakeim: Free French troops hold a desert fort",
     "dateDisplay": "26 May – 11 June 1942",
     "year": 1942,
     "tier": 5,
@@ -12023,7 +12023,7 @@
   },
   {
     "id": "t5-antananarivo",
-    "event": "The French take the Merina capital",
+    "event": "The French take Antananarivo (Second Madagascar expedition)",
     "dateDisplay": "30 September 1895",
     "year": 1895,
     "tier": 5,
@@ -12037,7 +12037,7 @@
   },
   {
     "id": "t5-uganda-railway",
-    "event": "The “Lunatic Express” reaches a swampy depot",
+    "event": "The Uganda Railway, the “Lunatic Express”, founds Nairobi as a depot",
     "dateDisplay": "30 May 1899",
     "year": 1899,
     "tier": 5,
@@ -12051,7 +12051,7 @@
   },
   {
     "id": "t5-uganda-martyrs",
-    "event": "Young Christian converts are burned alive",
+    "event": "The Uganda Martyrs: young Christian converts are burned alive",
     "dateDisplay": "3 June 1886",
     "year": 1886,
     "tier": 5,
@@ -12065,7 +12065,7 @@
   },
   {
     "id": "t5-taleh",
-    "event": "Britain bombs the Dervish fortress",
+    "event": "Britain bombs the Dervish forts (Somaliland campaign)",
     "dateDisplay": "February 1920",
     "year": 1920,
     "tier": 5,
@@ -12079,7 +12079,7 @@
   },
   {
     "id": "t5-amarna",
-    "event": "A pharaoh builds a new capital for his one god",
+    "event": "Akhenaten founds Amarna, a new capital for his one god",
     "dateDisplay": "c. 1346 BC",
     "year": -1346,
     "tier": 5,
@@ -12093,7 +12093,7 @@
   },
   {
     "id": "t5-hatshepsut",
-    "event": "A woman pharaoh builds her terraced temple",
+    "event": "The woman pharaoh Hatshepsut builds her terraced temple",
     "dateDisplay": "c. 1470 BC",
     "year": -1470,
     "tier": 5,
@@ -12107,7 +12107,7 @@
   },
   {
     "id": "t5-jebel-barkal",
-    "event": "Kushite kings conquer Egypt",
+    "event": "Piye sets out from Jebel Barkal to conquer Egypt",
     "dateDisplay": "c. 744 BC",
     "year": -744,
     "tier": 5,
@@ -12121,7 +12121,7 @@
   },
   {
     "id": "t5-vegkop",
-    "event": "Voortrekkers hold off an army from a wagon laager",
+    "event": "The Battle of Vegkop: Voortrekkers hold off an army from a wagon laager",
     "dateDisplay": "16 October 1836",
     "year": 1836,
     "tier": 5,
@@ -12149,7 +12149,7 @@
   },
   {
     "id": "t5-igbo-ukwu",
-    "event": "Bronzes are cast in the Niger forest",
+    "event": "The Igbo-Ukwu bronzes are cast",
     "dateDisplay": "c. 900",
     "year": 900,
     "tier": 5,
@@ -12163,7 +12163,7 @@
   },
   {
     "id": "t5-addis-ababa",
-    "event": "An empress chooses a site for a new capital",
+    "event": "Empress Taytu founds Addis Ababa",
     "dateDisplay": "1886",
     "year": 1886,
     "tier": 5,
@@ -12191,7 +12191,7 @@
   },
   {
     "id": "t5-shaykan",
-    "event": "An Egyptian army under a British officer is annihilated",
+    "event": "The Battle of Shaykan: Hicks Pasha’s Egyptian army is annihilated",
     "dateDisplay": "3–5 November 1883",
     "year": 1883,
     "tier": 5,
@@ -12205,7 +12205,7 @@
   },
   {
     "id": "t5-pelusium",
-    "event": "Persia conquers Egypt",
+    "event": "The Battle of Pelusium (Cambyses II conquers Egypt)",
     "dateDisplay": "525 BC",
     "year": -525,
     "tier": 5,
@@ -12219,7 +12219,7 @@
   },
   {
     "id": "t5-omar-mukhtar",
-    "event": "The “Lion of the Desert” is hanged",
+    "event": "Omar Mukhtar, the “Lion of the Desert”, is hanged",
     "dateDisplay": "16 September 1931",
     "year": 1931,
     "tier": 5,
@@ -12233,7 +12233,7 @@
   },
   {
     "id": "t5-djerba",
-    "event": "An Ottoman fleet routs a Christian armada",
+    "event": "The Battle of Djerba: an Ottoman fleet routs a Christian armada",
     "dateDisplay": "9–14 May 1560",
     "year": 1560,
     "tier": 5,
@@ -12248,7 +12248,7 @@
   },
   {
     "id": "t5-ibn-battuta",
-    "event": "A young lawyer sets out on a 29-year journey",
+    "event": "Ibn Battuta, a young lawyer, sets out on a 29-year journey",
     "dateDisplay": "1325",
     "year": 1325,
     "tier": 5,
@@ -12262,7 +12262,7 @@
   },
   {
     "id": "t5-fetterman",
-    "event": "Eighty soldiers are lured into an ambush",
+    "event": "The Fetterman Fight: eighty soldiers are lured into an ambush",
     "dateDisplay": "21 December 1866",
     "year": 1866,
     "tier": 5,
@@ -12290,7 +12290,7 @@
   },
   {
     "id": "t5-donner",
-    "event": "Snowbound emigrants turn to cannibalism",
+    "event": "The Donner Party: snowbound emigrants turn to cannibalism",
     "dateDisplay": "Winter 1846–47",
     "year": 1846,
     "tier": 5,
@@ -12318,7 +12318,7 @@
   },
   {
     "id": "t5-roanoke",
-    "event": "The Lost Colony",
+    "event": "The Roanoke colonists vanish (the Lost Colony)",
     "dateDisplay": "1587–90",
     "year": 1587,
     "tier": 5,
@@ -12388,7 +12388,7 @@
   },
   {
     "id": "t5-frank-slide",
-    "event": "A mountainside buries a mining town",
+    "event": "The Frank Slide: a mountainside buries a mining town",
     "dateDisplay": "29 April 1903",
     "year": 1903,
     "tier": 5,
@@ -12416,7 +12416,7 @@
   },
   {
     "id": "t5-comstock",
-    "event": "The first great American silver strike",
+    "event": "The Comstock Lode is discovered",
     "dateDisplay": "1859",
     "year": 1859,
     "tier": 5,
@@ -12458,7 +12458,7 @@
   },
   {
     "id": "t5-oka",
-    "event": "A dispute over a golf course becomes an armed standoff",
+    "event": "The Oka Crisis: a dispute over a golf course becomes an armed standoff",
     "dateDisplay": "July–September 1990",
     "year": 1990,
     "tier": 5,
@@ -12472,7 +12472,7 @@
   },
   {
     "id": "t5-blair-mountain",
-    "event": "The largest armed uprising since the Civil War",
+    "event": "The Battle of Blair Mountain: the largest armed uprising since the Civil War",
     "dateDisplay": "August–September 1921",
     "year": 1921,
     "tier": 5,
@@ -12500,7 +12500,7 @@
   },
   {
     "id": "t5-tucapel",
-    "event": "A Mapuche leader defeats the conquistador who owned him",
+    "event": "The Battle of Tucapel: a Mapuche leader defeats the conquistador who owned him",
     "dateDisplay": "25 December 1553",
     "year": 1553,
     "tier": 5,
@@ -12514,7 +12514,7 @@
   },
   {
     "id": "t5-tuyuti",
-    "event": "The largest battle in South American history",
+    "event": "The Battle of Tuyutí: the largest battle of the Paraguayan War",
     "dateDisplay": "24 May 1866",
     "year": 1866,
     "tier": 5,
@@ -12528,7 +12528,7 @@
   },
   {
     "id": "t5-canudos",
-    "event": "The army destroys a backlands holy city",
+    "event": "The War of Canudos: the army destroys a backlands holy city",
     "dateDisplay": "1896–97",
     "year": 1896,
     "tier": 5,
@@ -12542,7 +12542,7 @@
   },
   {
     "id": "t5-palmares",
-    "event": "The fall of a kingdom of escaped slaves",
+    "event": "The fall of Palmares, the quilombo of escaped slaves",
     "dateDisplay": "1694",
     "year": 1694,
     "tier": 5,
@@ -12556,7 +12556,7 @@
   },
   {
     "id": "t5-bonampak",
-    "event": "Maya murals of battle and celebration",
+    "event": "The murals of Bonampak, scenes of battle and celebration, are painted",
     "dateDisplay": "c. 790",
     "year": 790,
     "tier": 5,
@@ -12570,7 +12570,7 @@
   },
   {
     "id": "t5-balboa",
-    "event": "A European first sees the Pacific from the Americas",
+    "event": "Vasco Núñez de Balboa sights the Pacific",
     "dateDisplay": "25 September 1513",
     "year": 1513,
     "tier": 5,
@@ -12613,7 +12613,7 @@
   },
   {
     "id": "t5-chan-chan",
-    "event": "The largest adobe city in the Americas",
+    "event": "The Chimú build Chan Chan, a vast city of adobe",
     "dateDisplay": "c. 1300",
     "year": 1300,
     "tier": 5,
@@ -12627,7 +12627,7 @@
   },
   {
     "id": "t5-caral",
-    "event": "One of the oldest cities in the Americas",
+    "event": "Caral flourishes (Norte Chico civilisation)",
     "dateDisplay": "c. 2600 BC",
     "year": -2600,
     "tier": 5,
@@ -12655,7 +12655,7 @@
   },
   {
     "id": "t5-otumba",
-    "event": "The conquistadors survive a desperate battle",
+    "event": "The Battle of Otumba (Spanish conquest of the Aztecs)",
     "dateDisplay": "7 July 1520",
     "year": 1520,
     "tier": 5,
@@ -12669,7 +12669,7 @@
   },
   {
     "id": "t5-rancagua",
-    "event": "Chile’s patriots are crushed",
+    "event": "The Battle of Rancagua (Chilean War of Independence)",
     "dateDisplay": "1–2 October 1814",
     "year": 1814,
     "tier": 5,
@@ -12683,7 +12683,7 @@
   },
   {
     "id": "t5-inconfidencia",
-    "event": "A plot against Portuguese rule in Brazil’s gold country",
+    "event": "The Inconfidência Mineira (Tiradentes)",
     "dateDisplay": "1789",
     "year": 1789,
     "tier": 5,
@@ -12697,7 +12697,7 @@
   },
   {
     "id": "t5-jose-marti",
-    "event": "Cuba’s poet of independence dies in his first battle",
+    "event": "José Martí, poet of independence, dies in his first battle",
     "dateDisplay": "19 May 1895",
     "year": 1895,
     "tier": 5,
@@ -12725,7 +12725,7 @@
   },
   {
     "id": "t5-apia-cyclone",
-    "event": "A cyclone wrecks six warships",
+    "event": "The Apia cyclone wrecks six warships",
     "dateDisplay": "15–16 March 1889",
     "year": 1889,
     "tier": 5,
@@ -12754,7 +12754,7 @@
   },
   {
     "id": "t5-parihaka",
-    "event": "Troops march into a peaceful Māori village",
+    "event": "The invasion of Parihaka: troops march into a peaceful Māori village",
     "dateDisplay": "5 November 1881",
     "year": 1881,
     "tier": 5,
@@ -12782,7 +12782,7 @@
   },
   {
     "id": "t5-port-arthur-tas",
-    "event": "A convict prison opens on a guarded peninsula",
+    "event": "The Port Arthur penal settlement opens on a guarded peninsula",
     "dateDisplay": "1830",
     "year": 1830,
     "tier": 5,
@@ -12796,7 +12796,7 @@
   },
   {
     "id": "t5-pt-109",
-    "event": "A future president’s patrol boat is cut in two",
+    "event": "John F. Kennedy’s patrol boat PT-109 is cut in two",
     "dateDisplay": "2 August 1943",
     "year": 1943,
     "tier": 5,
@@ -12839,7 +12839,7 @@
   },
   {
     "id": "t5-orakau",
-    "event": "“We will fight on for ever”",
+    "event": "The Battle of Ōrākau: “We will fight on for ever”",
     "dateDisplay": "31 March – 2 April 1864",
     "year": 1864,
     "tier": 5,
@@ -12853,7 +12853,7 @@
   },
   {
     "id": "t5-nan-madol",
-    "event": "Islanders build a city of basalt on a reef",
+    "event": "Nan Madol, a city of basalt, is built on a reef",
     "dateDisplay": "c. 1180",
     "year": 1180,
     "tier": 5,
@@ -13430,7 +13430,7 @@
   },
   {
     "id": "t6-lewes",
-    "event": "A rebel earl captures the king of England",
+    "event": "The Battle of Lewes: Simon de Montfort captures King Henry III",
     "dateDisplay": "14 May 1264",
     "year": 1264,
     "tier": 6,
@@ -13458,7 +13458,7 @@
   },
   {
     "id": "t6-morgarten",
-    "event": "Swiss peasants ambush the Habsburg knights",
+    "event": "The Battle of Morgarten: Swiss peasants ambush the Habsburg knights",
     "dateDisplay": "15 November 1315",
     "year": 1315,
     "tier": 6,
@@ -13472,7 +13472,7 @@
   },
   {
     "id": "t6-sempach",
-    "event": "A Swiss hero gathers the enemy’s spears",
+    "event": "The Battle of Sempach: Arnold von Winkelried gathers the enemy’s spears",
     "dateDisplay": "9 July 1386",
     "year": 1386,
     "tier": 6,
@@ -13486,7 +13486,7 @@
   },
   {
     "id": "t6-neva",
-    "event": "A prince wins his famous name",
+    "event": "The Battle of the Neva: Prince Alexander wins the name Nevsky",
     "dateDisplay": "15 July 1240",
     "year": 1240,
     "tier": 6,
@@ -13514,7 +13514,7 @@
   },
   {
     "id": "t6-cynoscephalae",
-    "event": "The legion beats the phalanx",
+    "event": "The Battle of Cynoscephalae: the legion beats the phalanx",
     "dateDisplay": "197 BC",
     "year": -197,
     "tier": 6,
@@ -13528,7 +13528,7 @@
   },
   {
     "id": "t6-aegospotami",
-    "event": "Sparta wins the Peloponnesian War at a stroke",
+    "event": "The Battle of Aegospotami: Sparta wins the Peloponnesian War at a stroke",
     "dateDisplay": "405 BC",
     "year": -405,
     "tier": 6,
@@ -13543,7 +13543,7 @@
   },
   {
     "id": "t6-trebia",
-    "event": "Hannibal’s first great victory in Italy",
+    "event": "The Battle of the Trebia: Hannibal’s first great victory over Rome",
     "dateDisplay": "December 218 BC",
     "year": -218,
     "tier": 6,
@@ -13571,7 +13571,7 @@
   },
   {
     "id": "t6-kunersdorf",
-    "event": "Frederick the Great’s worst defeat",
+    "event": "The Battle of Kunersdorf: Frederick the Great’s worst defeat",
     "dateDisplay": "12 August 1759",
     "year": 1759,
     "tier": 6,
@@ -13600,7 +13600,7 @@
   },
   {
     "id": "t6-camperdown",
-    "event": "The Dutch fleet is crushed in the North Sea",
+    "event": "The Battle of Camperdown: the Dutch fleet is crushed",
     "dateDisplay": "11 October 1797",
     "year": 1797,
     "tier": 6,
@@ -13615,7 +13615,7 @@
   },
   {
     "id": "t6-malplaquet",
-    "event": "The bloodiest battle of the 18th century",
+    "event": "The Battle of Malplaquet: the bloodiest battle of the 18th century",
     "dateDisplay": "11 September 1709",
     "year": 1709,
     "tier": 6,
@@ -13629,7 +13629,7 @@
   },
   {
     "id": "t6-gangut",
-    "event": "Russia’s first great naval victory",
+    "event": "The Battle of Gangut: Russia’s first great naval victory",
     "dateDisplay": "7 August 1714",
     "year": 1714,
     "tier": 6,
@@ -13644,7 +13644,7 @@
   },
   {
     "id": "t6-salamanca",
-    "event": "“Forty thousand men defeated in forty minutes”",
+    "event": "The Battle of Salamanca: “forty thousand men defeated in forty minutes”",
     "dateDisplay": "22 July 1812",
     "year": 1812,
     "tier": 6,
@@ -13672,7 +13672,7 @@
   },
   {
     "id": "t6-alma",
-    "event": "The first battle of the Crimean War",
+    "event": "The Battle of the Alma: the first battle of the Crimean War",
     "dateDisplay": "20 September 1854",
     "year": 1854,
     "tier": 6,
@@ -13686,7 +13686,7 @@
   },
   {
     "id": "t6-guadalete",
-    "event": "The Moors win Spain in a single battle",
+    "event": "The Battle of Guadalete: the Moors win Hispania in a single battle",
     "dateDisplay": "711",
     "year": 711,
     "tier": 6,
@@ -13700,7 +13700,7 @@
   },
   {
     "id": "t6-castillon",
-    "event": "The last battle of the Hundred Years’ War",
+    "event": "The Battle of Castillon: the last battle of the Hundred Years’ War",
     "dateDisplay": "17 July 1453",
     "year": 1453,
     "tier": 6,
@@ -13714,7 +13714,7 @@
   },
   {
     "id": "t6-nevilles-cross",
-    "event": "A Scottish king is taken in battle",
+    "event": "The Battle of Neville’s Cross: David II, King of Scots, is captured",
     "dateDisplay": "17 October 1346",
     "year": 1346,
     "tier": 6,
@@ -13728,7 +13728,7 @@
   },
   {
     "id": "t6-sedgemoor",
-    "event": "The last battle fought on English soil",
+    "event": "The Battle of Sedgemoor (Monmouth Rebellion)",
     "dateDisplay": "6 July 1685",
     "year": 1685,
     "tier": 6,
@@ -13756,7 +13756,7 @@
   },
   {
     "id": "t6-vinegar-hill",
-    "event": "The United Irishmen make their stand",
+    "event": "The Battle of Vinegar Hill: the United Irishmen make their stand",
     "dateDisplay": "21 June 1798",
     "year": 1798,
     "tier": 6,
@@ -13770,7 +13770,7 @@
   },
   {
     "id": "t6-orsha",
-    "event": "Lithuania routs the Muscovites",
+    "event": "The Battle of Orsha (Lithuania vs Muscovy)",
     "dateDisplay": "8 September 1514",
     "year": 1514,
     "tier": 6,
@@ -13784,7 +13784,7 @@
   },
   {
     "id": "t6-zenta",
-    "event": "Prince Eugene destroys an Ottoman army",
+    "event": "The Battle of Zenta: Prince Eugene destroys an Ottoman army",
     "dateDisplay": "11 September 1697",
     "year": 1697,
     "tier": 6,
@@ -13798,7 +13798,7 @@
   },
   {
     "id": "t6-vaslui",
-    "event": "Stephen the Great’s victory in the fog",
+    "event": "The Battle of Vaslui: Stephen the Great’s victory in the fog",
     "dateDisplay": "10 January 1475",
     "year": 1475,
     "tier": 6,
@@ -13812,7 +13812,7 @@
   },
   {
     "id": "t6-marignano",
-    "event": "The Battle of Giants",
+    "event": "The Battle of Marignano: the “Battle of Giants”",
     "dateDisplay": "13–14 September 1515",
     "year": 1515,
     "tier": 6,
@@ -13826,7 +13826,7 @@
   },
   {
     "id": "t6-vittorio-veneto",
-    "event": "Italy’s final victory over Austria-Hungary",
+    "event": "The Battle of Vittorio Veneto: Italy’s final victory over Austria-Hungary",
     "dateDisplay": "24 October – 3 November 1918",
     "year": 1918,
     "tier": 6,
@@ -13840,7 +13840,7 @@
   },
   {
     "id": "t6-caxton",
-    "event": "The first book printed in English",
+    "event": "William Caxton prints the first book in English",
     "dateDisplay": "c. 1473",
     "year": 1473,
     "tier": 6,
@@ -13882,7 +13882,7 @@
   },
   {
     "id": "t6-mappa-mundi",
-    "event": "The largest surviving medieval world map is drawn",
+    "event": "The Hereford Mappa Mundi, the largest surviving medieval world map, is drawn",
     "dateDisplay": "c. 1300",
     "year": 1300,
     "tier": 6,
@@ -13896,7 +13896,7 @@
   },
   {
     "id": "t6-ashmolean",
-    "event": "The first public museum in Britain opens",
+    "event": "The Ashmolean Museum opens",
     "dateDisplay": "24 May 1683",
     "year": 1683,
     "tier": 6,
@@ -13924,7 +13924,7 @@
   },
   {
     "id": "t6-chauvet",
-    "event": "The oldest known cave paintings in France",
+    "event": "The Chauvet Cave is painted: some of the oldest known cave art",
     "dateDisplay": "c. 30000 BC",
     "year": -30000,
     "tier": 6,
@@ -13952,7 +13952,7 @@
   },
   {
     "id": "t6-willendorf",
-    "event": "A limestone figurine is carved in the Danube valley",
+    "event": "The Venus of Willendorf is carved",
     "dateDisplay": "c. 28000 BC",
     "year": -28000,
     "tier": 6,
@@ -13966,7 +13966,7 @@
   },
   {
     "id": "t6-gundestrup",
-    "event": "A silver cauldron is buried in a Danish bog",
+    "event": "The silver Gundestrup cauldron is buried in a bog",
     "dateDisplay": "c. 100 BC",
     "year": -100,
     "tier": 6,
@@ -14008,7 +14008,7 @@
   },
   {
     "id": "t6-baekgang",
-    "event": "Japan’s first battle with China",
+    "event": "The Battle of Baekgang: Japan’s first battle with China",
     "dateDisplay": "August 663",
     "year": 663,
     "tier": 6,
@@ -14023,7 +14023,7 @@
   },
   {
     "id": "t6-poyang",
-    "event": "The largest naval battle of the Middle Ages",
+    "event": "The Battle of Lake Poyang: the largest naval battle of the Middle Ages",
     "dateDisplay": "August–October 1363",
     "year": 1363,
     "tier": 6,
@@ -14037,7 +14037,7 @@
   },
   {
     "id": "t6-sarhu",
-    "event": "The Manchus rout the Ming",
+    "event": "The Battle of Sarhū: Nurhaci’s Manchus rout the Ming",
     "dateDisplay": "April 1619",
     "year": 1619,
     "tier": 6,
@@ -14065,7 +14065,7 @@
   },
   {
     "id": "t6-albazin",
-    "event": "Russia and China fight over the Amur",
+    "event": "The siege of Albazin (Qing vs Russian Cossacks)",
     "dateDisplay": "1685–86",
     "year": 1685,
     "tier": 6,
@@ -14093,7 +14093,7 @@
   },
   {
     "id": "t6-salsu",
-    "event": "A Sui invasion army drowns in a river",
+    "event": "The Battle of Salsu: a Sui invasion army drowns in a river",
     "dateDisplay": "612",
     "year": 612,
     "tier": 6,
@@ -14107,7 +14107,7 @@
   },
   {
     "id": "t6-kawanakajima",
-    "event": "Two warlords fight on the same plain five times",
+    "event": "The Battles of Kawanakajima: Takeda Shingen and Uesugi Kenshin fight five times",
     "dateDisplay": "1553–1564",
     "year": 1553,
     "tier": 6,
@@ -14121,7 +14121,7 @@
   },
   {
     "id": "t6-mikatagahara",
-    "event": "Tokugawa Ieyasu’s worst defeat",
+    "event": "The Battle of Mikatagahara: Tokugawa Ieyasu’s worst defeat",
     "dateDisplay": "25 January 1573",
     "year": 1573,
     "tier": 6,
@@ -14135,7 +14135,7 @@
   },
   {
     "id": "t6-ichinotani",
-    "event": "Riders charge down a cliff",
+    "event": "The Battle of Ichi-no-Tani: riders charge down a cliff",
     "dateDisplay": "20 March 1184",
     "year": 1184,
     "tier": 6,
@@ -14149,7 +14149,7 @@
   },
   {
     "id": "t6-minatogawa",
-    "event": "A loyal samurai dies for the emperor",
+    "event": "The Battle of Minatogawa: Kusunoki Masashige dies loyal to the emperor",
     "dateDisplay": "5 July 1336",
     "year": 1336,
     "tier": 6,
@@ -14163,7 +14163,7 @@
   },
   {
     "id": "t6-kumamoto-1877",
-    "event": "Rebel samurai besiege a castle",
+    "event": "The siege of Kumamoto Castle (Satsuma Rebellion)",
     "dateDisplay": "February–April 1877",
     "year": 1877,
     "tier": 6,
@@ -14177,7 +14177,7 @@
   },
   {
     "id": "t6-chi-lang",
-    "event": "Vietnam ambushes a Ming army in a mountain pass",
+    "event": "The Battle of Chi Lăng: a Ming army is ambushed in a mountain pass",
     "dateDisplay": "1427",
     "year": 1427,
     "tier": 6,
@@ -14191,7 +14191,7 @@
   },
   {
     "id": "t6-rach-gam",
-    "event": "The Tây Sơn ambush a Siamese fleet",
+    "event": "The Battle of Rạch Gầm–Xoài Mút (Tây Sơn vs Siam)",
     "dateDisplay": "January 1785",
     "year": 1785,
     "tier": 6,
@@ -14205,7 +14205,7 @@
   },
   {
     "id": "t6-ngasaunggyan",
-    "event": "Mongol archers fight war elephants",
+    "event": "The Battle of Ngasaunggyan: Mongol archers fight war elephants",
     "dateDisplay": "1277",
     "year": 1277,
     "tier": 6,
@@ -14219,7 +14219,7 @@
   },
   {
     "id": "t6-nong-sarai",
-    "event": "A duel on elephants",
+    "event": "The Battle of Nong Sarai (Naresuan’s elephant duel)",
     "dateDisplay": "1593",
     "year": 1593,
     "tier": 6,
@@ -14233,7 +14233,7 @@
   },
   {
     "id": "t6-bubat",
-    "event": "A royal wedding becomes a massacre",
+    "event": "The Battle of Bubat: a royal wedding becomes a massacre",
     "dateDisplay": "1357",
     "year": 1357,
     "tier": 6,
@@ -14275,7 +14275,7 @@
   },
   {
     "id": "t6-samugarh",
-    "event": "Aurangzeb defeats his brother for the throne",
+    "event": "The Battle of Samugarh: Aurangzeb defeats his brother Dara Shikoh for the throne",
     "dateDisplay": "29 May 1658",
     "year": 1658,
     "tier": 6,
@@ -14289,7 +14289,7 @@
   },
   {
     "id": "t6-wandiwash",
-    "event": "Britain wins the war for south India",
+    "event": "The Battle of Wandiwash (Third Carnatic War)",
     "dateDisplay": "22 January 1760",
     "year": 1760,
     "tier": 6,
@@ -14303,7 +14303,7 @@
   },
   {
     "id": "t6-sobraon",
-    "event": "The last battle of the first Anglo-Sikh war",
+    "event": "The Battle of Sobraon: the last battle of the First Anglo-Sikh War",
     "dateDisplay": "10 February 1846",
     "year": 1846,
     "tier": 6,
@@ -14317,7 +14317,7 @@
   },
   {
     "id": "t6-longewala",
-    "event": "A desert post holds off a tank column",
+    "event": "The Battle of Longewala: a desert post holds off a tank column",
     "dateDisplay": "4–7 December 1971",
     "year": 1971,
     "tier": 6,
@@ -14331,7 +14331,7 @@
   },
   {
     "id": "t6-nahavand",
-    "event": "The Sasanian Empire is broken",
+    "event": "The Battle of Nahavand: the Sasanian Empire is broken",
     "dateDisplay": "642",
     "year": 642,
     "tier": 6,
@@ -14345,7 +14345,7 @@
   },
   {
     "id": "t6-edessa-260",
-    "event": "A Roman emperor is taken prisoner",
+    "event": "The Battle of Edessa (Shapur I captures Valerian)",
     "dateDisplay": "260",
     "year": 260,
     "tier": 6,
@@ -14373,7 +14373,7 @@
   },
   {
     "id": "t6-marj-dabiq",
-    "event": "The Ottomans destroy the Mamluk army",
+    "event": "The Battle of Marj Dabiq: the Ottomans destroy the Mamluk army",
     "dateDisplay": "24 August 1516",
     "year": 1516,
     "tier": 6,
@@ -14387,7 +14387,7 @@
   },
   {
     "id": "t6-beersheba",
-    "event": "The charge of the Light Horse",
+    "event": "The Battle of Beersheba: the charge of the Light Horse",
     "dateDisplay": "31 October 1917",
     "year": 1917,
     "tier": 6,
@@ -14401,7 +14401,7 @@
   },
   {
     "id": "t6-sarikamish",
-    "event": "An Ottoman army freezes in the Caucasus",
+    "event": "The Battle of Sarikamish: an Ottoman army freezes",
     "dateDisplay": "December 1914 – January 1915",
     "year": 1914,
     "tier": 6,
@@ -14415,7 +14415,7 @@
   },
   {
     "id": "t6-otrar",
-    "event": "A governor’s greed brings the Mongols west",
+    "event": "The Otrar Catastrophe: a governor’s greed brings the Mongols west",
     "dateDisplay": "1219–20",
     "year": 1219,
     "tier": 6,
@@ -14429,7 +14429,7 @@
   },
   {
     "id": "t6-kalka",
-    "event": "The Mongols’ first battle with the Rus’",
+    "event": "The Battle of the Kalka River: the Mongols’ first battle with the Rus’",
     "dateDisplay": "31 May 1223",
     "year": 1223,
     "tier": 6,
@@ -14443,7 +14443,7 @@
   },
   {
     "id": "t6-sanxingdui",
-    "event": "Bronze masks are buried in Sichuan",
+    "event": "The Sanxingdui bronze masks are buried",
     "dateDisplay": "c. 1200 BC",
     "year": -1200,
     "tier": 6,
@@ -14499,7 +14499,7 @@
   },
   {
     "id": "t6-konark",
-    "event": "A temple is built as the sun god’s chariot",
+    "event": "The Konark Sun Temple is built as the sun god’s chariot",
     "dateDisplay": "c. 1250",
     "year": 1250,
     "tier": 6,
@@ -14541,7 +14541,7 @@
   },
   {
     "id": "t6-hattusa",
-    "event": "The capital of the Hittites",
+    "event": "Hattusa becomes the Hittite capital",
     "dateDisplay": "c. 1650 BC",
     "year": -1650,
     "tier": 6,
@@ -14555,7 +14555,7 @@
   },
   {
     "id": "t6-gura",
-    "event": "Ethiopia beats Egypt in the highlands",
+    "event": "The Battle of Gura (Ethiopian–Egyptian War)",
     "dateDisplay": "7–9 March 1876",
     "year": 1876,
     "tier": 6,
@@ -14569,7 +14569,7 @@
   },
   {
     "id": "t6-atbara",
-    "event": "Kitchener storms a Mahdist camp",
+    "event": "The Battle of Atbara: Kitchener storms a Mahdist camp",
     "dateDisplay": "8 April 1898",
     "year": 1898,
     "tier": 6,
@@ -14583,7 +14583,7 @@
   },
   {
     "id": "t6-mbwila",
-    "event": "The Portuguese kill the king of Kongo",
+    "event": "The Battle of Mbwila: the Portuguese kill the king of Kongo",
     "dateDisplay": "29 October 1665",
     "year": 1665,
     "tier": 6,
@@ -14597,7 +14597,7 @@
   },
   {
     "id": "t6-nsamankow",
-    "event": "The Asante defeat a British governor",
+    "event": "The Battle of Nsamankow: the Asante defeat a British governor",
     "dateDisplay": "21 January 1824",
     "year": 1824,
     "tier": 6,
@@ -14625,7 +14625,7 @@
   },
   {
     "id": "t6-boomplaats",
-    "event": "British troops defeat the Boers north of the Orange",
+    "event": "The Battle of Boomplaats (Orange River Sovereignty)",
     "dateDisplay": "29 August 1848",
     "year": 1848,
     "tier": 6,
@@ -14639,7 +14639,7 @@
   },
   {
     "id": "t6-congella",
-    "event": "The Boers besiege a British camp at a harbour",
+    "event": "The Battle of Congella (Natalia Republic)",
     "dateDisplay": "23–24 May 1842",
     "year": 1842,
     "tier": 6,
@@ -14653,7 +14653,7 @@
   },
   {
     "id": "t6-hlobane",
-    "event": "A British column is driven off a mountain",
+    "event": "The Battle of Hlobane: a British column is driven off a mountain",
     "dateDisplay": "28 March 1879",
     "year": 1879,
     "tier": 6,
@@ -14667,7 +14667,7 @@
   },
   {
     "id": "t6-amba-alagi",
-    "event": "An Italian outpost is overrun in the highlands",
+    "event": "The Battle of Amba Alagi (First Italo-Ethiopian War)",
     "dateDisplay": "7 December 1895",
     "year": 1895,
     "tier": 6,
@@ -14695,7 +14695,7 @@
   },
   {
     "id": "t6-mahiwa",
-    "event": "The bloodiest battle of the East African campaign",
+    "event": "The Battle of Mahiwa: the bloodiest battle of the East African campaign",
     "dateDisplay": "15–18 October 1917",
     "year": 1917,
     "tier": 6,
@@ -14709,7 +14709,7 @@
   },
   {
     "id": "t6-beda-fomm",
-    "event": "A whole Italian army is cut off",
+    "event": "The Battle of Beda Fomm: a whole Italian army is cut off",
     "dateDisplay": "5–7 February 1941",
     "year": 1941,
     "tier": 6,
@@ -14752,7 +14752,7 @@
   },
   {
     "id": "t6-tricamarum",
-    "event": "Belisarius retakes North Africa",
+    "event": "The Battle of Tricamarum: Belisarius defeats the Vandals",
     "dateDisplay": "December 533",
     "year": 533,
     "tier": 6,
@@ -14766,7 +14766,7 @@
   },
   {
     "id": "t6-sufetula",
-    "event": "The Arab conquest of North Africa begins",
+    "event": "The Battle of Sufetula (Arab conquest of North Africa)",
     "dateDisplay": "647",
     "year": 647,
     "tier": 6,
@@ -14780,7 +14780,7 @@
   },
   {
     "id": "t6-kumbi-saleh",
-    "event": "The capital of ancient Ghana",
+    "event": "Koumbi Saleh, capital of the Ghana Empire, flourishes",
     "dateDisplay": "c. 1000",
     "year": 1000,
     "tier": 6,
@@ -14794,7 +14794,7 @@
   },
   {
     "id": "t6-gedi",
-    "event": "A Swahili town is abandoned to the forest",
+    "event": "The Swahili town of Gedi is abandoned to the forest",
     "dateDisplay": "c. 1600",
     "year": 1600,
     "tier": 6,
@@ -14822,7 +14822,7 @@
   },
   {
     "id": "t6-tamai",
-    "event": "A Black Watch square is broken",
+    "event": "The Battle of Tamai: a Black Watch square is broken",
     "dateDisplay": "13 March 1884",
     "year": 1884,
     "tier": 6,
@@ -14836,7 +14836,7 @@
   },
   {
     "id": "t6-palo-alto",
-    "event": "The first battle of the Mexican–American War",
+    "event": "The Battle of Palo Alto: the first battle of the Mexican–American War",
     "dateDisplay": "8 May 1846",
     "year": 1846,
     "tier": 6,
@@ -14864,7 +14864,7 @@
   },
   {
     "id": "t6-cerro-gordo",
-    "event": "A young engineer finds the way round",
+    "event": "The Battle of Cerro Gordo: a young engineer, Robert E. Lee, finds the way round",
     "dateDisplay": "18 April 1847",
     "year": 1847,
     "tier": 6,
@@ -14878,7 +14878,7 @@
   },
   {
     "id": "t6-glorieta",
-    "event": "The Gettysburg of the West",
+    "event": "The Battle of Glorieta Pass: “the Gettysburg of the West”",
     "dateDisplay": "26–28 March 1862",
     "year": 1862,
     "tier": 6,
@@ -14892,7 +14892,7 @@
   },
   {
     "id": "t6-pea-ridge",
-    "event": "The Union saves Missouri",
+    "event": "The Battle of Pea Ridge (American Civil War)",
     "dateDisplay": "7–8 March 1862",
     "year": 1862,
     "tier": 6,
@@ -14934,7 +14934,7 @@
   },
   {
     "id": "t6-big-hole",
-    "event": "The Nez Perce are attacked at dawn",
+    "event": "The Battle of the Big Hole: the Nez Perce are attacked at dawn",
     "dateDisplay": "9–10 August 1877",
     "year": 1877,
     "tier": 6,
@@ -14962,7 +14962,7 @@
   },
   {
     "id": "t6-adobe-walls",
-    "event": "Buffalo hunters hold off a war party",
+    "event": "The Second Battle of Adobe Walls: buffalo hunters hold off a war party",
     "dateDisplay": "27 June 1874",
     "year": 1874,
     "tier": 6,
@@ -14976,7 +14976,7 @@
   },
   {
     "id": "t6-chateauguay",
-    "event": "French Canadians turn back an American invasion",
+    "event": "The Battle of the Chateauguay: French Canadians turn back an American invasion",
     "dateDisplay": "26 October 1813",
     "year": 1813,
     "tier": 6,
@@ -15018,7 +15018,7 @@
   },
   {
     "id": "t6-seven-oaks",
-    "event": "Fur traders fight beside the Red River",
+    "event": "The Battle of Seven Oaks (Pemmican War)",
     "dateDisplay": "19 June 1816",
     "year": 1816,
     "tier": 6,
@@ -15032,7 +15032,7 @@
   },
   {
     "id": "t6-kings-mountain",
-    "event": "Frontier militia destroy a Loyalist army",
+    "event": "The Battle of Kings Mountain: frontier militia destroy a Loyalist army",
     "dateDisplay": "7 October 1780",
     "year": 1780,
     "tier": 6,
@@ -15046,7 +15046,7 @@
   },
   {
     "id": "t6-monmouth",
-    "event": "A battle on the hottest day",
+    "event": "The Battle of Monmouth, fought on the hottest day of the year",
     "dateDisplay": "28 June 1778",
     "year": 1778,
     "tier": 6,
@@ -15060,7 +15060,7 @@
   },
   {
     "id": "t6-brandywine",
-    "event": "Washington is outflanked in a creek valley",
+    "event": "The Battle of Brandywine: Washington is outflanked in a creek valley",
     "dateDisplay": "11 September 1777",
     "year": 1777,
     "tier": 6,
@@ -15102,7 +15102,7 @@
   },
   {
     "id": "t6-mixton",
-    "event": "An indigenous rising in western Mexico",
+    "event": "The Mixtón War",
     "dateDisplay": "1541",
     "year": 1541,
     "tier": 6,
@@ -15130,7 +15130,7 @@
   },
   {
     "id": "t6-pantano-de-vargas",
-    "event": "The British Legion charges in a swamp",
+    "event": "The Battle of Vargas Swamp: the British Legion charges",
     "dateDisplay": "25 July 1819",
     "year": 1819,
     "tier": 6,
@@ -15144,7 +15144,7 @@
   },
   {
     "id": "t6-lake-maracaibo",
-    "event": "Independence is won on a lake",
+    "event": "The Battle of Lake Maracaibo seals Venezuelan independence",
     "dateDisplay": "24 July 1823",
     "year": 1823,
     "tier": 6,
@@ -15158,7 +15158,7 @@
   },
   {
     "id": "t6-bombona",
-    "event": "Bolívar’s costly victory in the southern Andes",
+    "event": "The Battle of Bomboná: Bolívar’s costly victory",
     "dateDisplay": "7 April 1822",
     "year": 1822,
     "tier": 6,
@@ -15172,7 +15172,7 @@
   },
   {
     "id": "t6-cancha-rayada",
-    "event": "A night attack scatters San Martín’s army",
+    "event": "The Second Battle of Cancha Rayada: a night attack scatters San Martín’s army",
     "dateDisplay": "19 March 1818",
     "year": 1818,
     "tier": 6,
@@ -15200,7 +15200,7 @@
   },
   {
     "id": "t6-cerro-cora",
-    "event": "Paraguay’s dictator dies fighting",
+    "event": "The Battle of Cerro Corá: Francisco Solano López dies fighting",
     "dateDisplay": "1 March 1870",
     "year": 1870,
     "tier": 6,
@@ -15214,7 +15214,7 @@
   },
   {
     "id": "t6-humaita",
-    "event": "The river fortress of Paraguay falls",
+    "event": "The siege of Humaitá: the great river fortress falls",
     "dateDisplay": "1868",
     "year": 1868,
     "tier": 6,
@@ -15228,7 +15228,7 @@
   },
   {
     "id": "t6-boqueron",
-    "event": "The first battle of the Chaco War",
+    "event": "The Battle of Boquerón: the first battle of the Chaco War",
     "dateDisplay": "September 1932",
     "year": 1932,
     "tier": 6,
@@ -15242,7 +15242,7 @@
   },
   {
     "id": "t6-crete-a-pierrot",
-    "event": "The Haitians hold a small fort",
+    "event": "The Battle of Crête-à-Pierrot: the Haitians hold a small fort",
     "dateDisplay": "March 1802",
     "year": 1802,
     "tier": 6,
@@ -15256,7 +15256,7 @@
   },
   {
     "id": "t6-chavin",
-    "event": "A temple with a labyrinth of stone galleries",
+    "event": "The temple of Chavín de Huántar, with its labyrinth of stone galleries, is built",
     "dateDisplay": "c. 900 BC",
     "year": -900,
     "tier": 6,
@@ -15270,7 +15270,7 @@
   },
   {
     "id": "t6-kuelap",
-    "event": "A walled city on a mountain ridge",
+    "event": "The Chachapoyas build Kuélap, a walled city on a mountain ridge",
     "dateDisplay": "c. 900",
     "year": 900,
     "tier": 6,
@@ -15284,7 +15284,7 @@
   },
   {
     "id": "t6-el-mirador",
-    "event": "The first great Maya city",
+    "event": "El Mirador, the first great Maya city, flourishes",
     "dateDisplay": "c. 300 BC",
     "year": -300,
     "tier": 6,
@@ -15298,7 +15298,7 @@
   },
   {
     "id": "t6-rangiriri",
-    "event": "The British storm a Waikato pā",
+    "event": "The Battle of Rangiriri: the British storm a Māori pā",
     "dateDisplay": "20–21 November 1863",
     "year": 1863,
     "tier": 6,
@@ -15312,7 +15312,7 @@
   },
   {
     "id": "t6-wau",
-    "event": "Australians hold an airstrip in the highlands",
+    "event": "The Battle of Wau: Australians hold an airstrip",
     "dateDisplay": "January 1943",
     "year": 1943,
     "tier": 6,
@@ -15326,7 +15326,7 @@
   },
   {
     "id": "t6-edsons-ridge",
-    "event": "Marines hold a ridge above the airfield",
+    "event": "The Battle of Edson’s Ridge (Guadalcanal campaign)",
     "dateDisplay": "12–14 September 1942",
     "year": 1942,
     "tier": 6,
@@ -15340,7 +15340,7 @@
   },
   {
     "id": "t6-kwajalein",
-    "event": "The Marshall Islands are taken",
+    "event": "The Battle of Kwajalein (Marshall Islands campaign)",
     "dateDisplay": "31 January – 3 February 1944",
     "year": 1944,
     "tier": 6,
@@ -15355,7 +15355,7 @@
   },
   {
     "id": "t6-philippine-sea",
-    "event": "The Great Marianas Turkey Shoot",
+    "event": "The Battle of the Philippine Sea: the “Great Marianas Turkey Shoot”",
     "dateDisplay": "19–20 June 1944",
     "year": 1944,
     "tier": 6,
@@ -15370,7 +15370,7 @@
   },
   {
     "id": "t6-hollandia",
-    "event": "MacArthur leaps along New Guinea",
+    "event": "The Battle of Hollandia: MacArthur’s great leap along the coast",
     "dateDisplay": "22 April 1944",
     "year": 1944,
     "tier": 6,
@@ -15384,7 +15384,7 @@
   },
   {
     "id": "t6-kepaniwai",
-    "event": "The waters of Maui run red",
+    "event": "The Battle of Kepaniwai: Kamehameha conquers Maui and the waters run red",
     "dateDisplay": "1790",
     "year": 1790,
     "tier": 6,
@@ -15398,7 +15398,7 @@
   },
   {
     "id": "t6-tulagi",
-    "event": "Marines land on a small island harbour",
+    "event": "The Battle of Tulagi and Gavutu–Tanambogo (Guadalcanal campaign)",
     "dateDisplay": "7–9 August 1942",
     "year": 1942,
     "tier": 6,
@@ -15833,7 +15833,7 @@
   },
   {
     "id": "t7-alcacer-quibir",
-    "event": "The Battle of the Three Kings",
+    "event": "The Battle of Alcácer Quibir (Battle of the Three Kings)",
     "dateDisplay": "4 August 1578",
     "year": 1578,
     "tier": 7,
@@ -16018,7 +16018,7 @@
   },
   {
     "id": "t7-mycale",
-    "event": "The Greeks burn the Persian fleet ashore",
+    "event": "The Battle of Mycale: the Greeks burn the Persian fleet ashore",
     "dateDisplay": "479 BC",
     "year": -479,
     "tier": 7,
@@ -16032,7 +16032,7 @@
   },
   {
     "id": "t7-arausio",
-    "event": "Rome’s worst defeat since Cannae",
+    "event": "The Battle of Arausio: Rome’s worst defeat since Cannae",
     "dateDisplay": "6 October 105 BC",
     "year": -105,
     "tier": 7,
@@ -16088,7 +16088,7 @@
   },
   {
     "id": "t7-frigidus",
-    "event": "A wind decides the last battle of the old gods",
+    "event": "The Battle of the Frigidus: a wind decides the last battle of the old gods",
     "dateDisplay": "5–6 September 394",
     "year": 394,
     "tier": 7,
@@ -16116,7 +16116,7 @@
   },
   {
     "id": "t7-nechtansmere",
-    "event": "The Picts stop the Northumbrians",
+    "event": "The Battle of Dun Nechtain: the Picts stop the Northumbrians",
     "dateDisplay": "20 May 685",
     "year": 685,
     "tier": 7,
@@ -16158,7 +16158,7 @@
   },
   {
     "id": "t7-tinchebray",
-    "event": "A king captures his own brother",
+    "event": "The Battle of Tinchebray: Henry I captures his own brother",
     "dateDisplay": "28 September 1106",
     "year": 1106,
     "tier": 7,
@@ -16172,7 +16172,7 @@
   },
   {
     "id": "t7-lincoln-1217",
-    "event": "The Fair of Lincoln",
+    "event": "The Second Battle of Lincoln: the “Fair of Lincoln”",
     "dateDisplay": "20 May 1217",
     "year": 1217,
     "tier": 7,
@@ -16186,7 +16186,7 @@
   },
   {
     "id": "t7-otterburn",
-    "event": "A battle fought by moonlight",
+    "event": "The Battle of Otterburn: Percy and Douglas fight by moonlight",
     "dateDisplay": "5 August 1388",
     "year": 1388,
     "tier": 7,
@@ -16214,7 +16214,7 @@
   },
   {
     "id": "t7-st-albans",
-    "event": "The first battle of the Wars of the Roses",
+    "event": "The First Battle of St Albans opens the Wars of the Roses",
     "dateDisplay": "22 May 1455",
     "year": 1455,
     "tier": 7,
@@ -16228,7 +16228,7 @@
   },
   {
     "id": "t7-stoke-field",
-    "event": "The last battle of the Wars of the Roses",
+    "event": "The Battle of Stoke Field: the last battle of the Wars of the Roses",
     "dateDisplay": "16 June 1487",
     "year": 1487,
     "tier": 7,
@@ -16242,7 +16242,7 @@
   },
   {
     "id": "t7-solway-moss",
-    "event": "A Scottish army is routed in a bog",
+    "event": "The Battle of Solway Moss: a Scottish army is routed in a bog",
     "dateDisplay": "24 November 1542",
     "year": 1542,
     "tier": 7,
@@ -16270,7 +16270,7 @@
   },
   {
     "id": "t7-sheriffmuir",
-    "event": "A Jacobite battle both sides claimed to have lost",
+    "event": "The Battle of Sheriffmuir: a Jacobite battle both sides claimed to have won",
     "dateDisplay": "13 November 1715",
     "year": 1715,
     "tier": 7,
@@ -16284,7 +16284,7 @@
   },
   {
     "id": "t7-glenshiel",
-    "event": "Spanish soldiers fight in the Highlands",
+    "event": "The Battle of Glen Shiel: Spanish soldiers fight for the Jacobites",
     "dateDisplay": "10 June 1719",
     "year": 1719,
     "tier": 7,
@@ -16298,7 +16298,7 @@
   },
   {
     "id": "t7-aughrim",
-    "event": "The bloodiest battle in Irish history",
+    "event": "The Battle of Aughrim: the bloodiest battle in Irish history",
     "dateDisplay": "12 July 1691",
     "year": 1691,
     "tier": 7,
@@ -16312,7 +16312,7 @@
   },
   {
     "id": "t7-yellow-ford",
-    "event": "Hugh O’Neill’s greatest victory",
+    "event": "The Battle of the Yellow Ford: Hugh O’Neill’s greatest victory",
     "dateDisplay": "14 August 1598",
     "year": 1598,
     "tier": 7,
@@ -16340,7 +16340,7 @@
   },
   {
     "id": "t7-toro",
-    "event": "Ferdinand and Isabella secure their crown",
+    "event": "The Battle of Toro: Ferdinand and Isabella secure their crown",
     "dateDisplay": "1 March 1476",
     "year": 1476,
     "tier": 7,
@@ -16354,7 +16354,7 @@
   },
   {
     "id": "t7-alarcos",
-    "event": "The Almohads crush Castile",
+    "event": "The Battle of Alarcos: the Almohads crush Castile",
     "dateDisplay": "18 July 1195",
     "year": 1195,
     "tier": 7,
@@ -16368,7 +16368,7 @@
   },
   {
     "id": "t7-campaldino",
-    "event": "A young Dante fights in the cavalry",
+    "event": "The Battle of Campaldino: a young Dante fights in the cavalry",
     "dateDisplay": "11 June 1289",
     "year": 1289,
     "tier": 7,
@@ -16396,7 +16396,7 @@
   },
   {
     "id": "t7-custoza",
-    "event": "Austria beats a larger Italian army",
+    "event": "The Battle of Custoza: Austria beats a larger Italian army",
     "dateDisplay": "24 June 1866",
     "year": 1866,
     "tier": 7,
@@ -16410,7 +16410,7 @@
   },
   {
     "id": "t7-maritsa",
-    "event": "The Ottomans destroy a Serbian army",
+    "event": "The Battle of Maritsa (Ottomans vs the Serbian kings)",
     "dateDisplay": "26 September 1371",
     "year": 1371,
     "tier": 7,
@@ -16424,7 +16424,7 @@
   },
   {
     "id": "t7-slankamen",
-    "event": "An Ottoman grand vizier dies on the Danube",
+    "event": "The Battle of Slankamen: an Ottoman grand vizier dies in battle",
     "dateDisplay": "19 August 1691",
     "year": 1691,
     "tier": 7,
@@ -16438,7 +16438,7 @@
   },
   {
     "id": "t7-khotyn",
-    "event": "Jan Sobieski storms an Ottoman camp",
+    "event": "The Battle of Khotyn: Jan Sobieski storms an Ottoman camp",
     "dateDisplay": "11 November 1673",
     "year": 1673,
     "tier": 7,
@@ -16452,7 +16452,7 @@
   },
   {
     "id": "t7-kagul",
-    "event": "Rumyantsev routs a vast Ottoman army",
+    "event": "The Battle of Kagul: Rumyantsev routs a vast Ottoman army",
     "dateDisplay": "1 August 1770",
     "year": 1770,
     "tier": 7,
@@ -16466,7 +16466,7 @@
   },
   {
     "id": "t7-hemmingstedt",
-    "event": "Peasants flood a king’s army",
+    "event": "The Battle of Hemmingstedt: peasants flood a Danish king’s army",
     "dateDisplay": "17 February 1500",
     "year": 1500,
     "tier": 7,
@@ -16480,7 +16480,7 @@
   },
   {
     "id": "t7-worringen",
-    "event": "A city wins freedom from its archbishop",
+    "event": "The Battle of Worringen: a city wins freedom from its archbishop",
     "dateDisplay": "5 June 1288",
     "year": 1288,
     "tier": 7,
@@ -16494,7 +16494,7 @@
   },
   {
     "id": "t7-fehrbellin",
-    "event": "Brandenburg beats the Swedes",
+    "event": "The Battle of Fehrbellin: Brandenburg beats the Swedes",
     "dateDisplay": "28 June 1675",
     "year": 1675,
     "tier": 7,
@@ -16508,7 +16508,7 @@
   },
   {
     "id": "t7-kolin",
-    "event": "Frederick the Great’s first defeat",
+    "event": "The Battle of Kolín: Frederick the Great’s first defeat",
     "dateDisplay": "18 June 1757",
     "year": 1757,
     "tier": 7,
@@ -16522,7 +16522,7 @@
   },
   {
     "id": "t7-lewis-chessmen",
-    "event": "Norse chess pieces are buried on a Hebridean island",
+    "event": "The Lewis chessmen, Norse chess pieces, are buried",
     "dateDisplay": "c. 1150",
     "year": 1150,
     "tier": 7,
@@ -16536,7 +16536,7 @@
   },
   {
     "id": "t7-oseberg",
-    "event": "Two women are buried in a Viking ship",
+    "event": "The Oseberg ship burial: two women are buried in a Viking ship",
     "dateDisplay": "834",
     "year": 834,
     "tier": 7,
@@ -16550,7 +16550,7 @@
   },
   {
     "id": "t7-tollund",
-    "event": "A man is laid in a bog with a noose round his neck",
+    "event": "Tollund Man is laid in a bog with a noose round his neck",
     "dateDisplay": "c. 400 BC",
     "year": -400,
     "tier": 7,
@@ -16564,7 +16564,7 @@
   },
   {
     "id": "t7-hwangsanbeol",
-    "event": "Baekje’s last stand",
+    "event": "The Battle of Hwangsanbeol: Baekje’s last stand",
     "dateDisplay": "660",
     "year": 660,
     "tier": 7,
@@ -16578,7 +16578,7 @@
   },
   {
     "id": "t7-gwiju",
-    "event": "Goryeo destroys a Khitan army",
+    "event": "The Battle of Gwiju: Goryeo destroys a Khitan army",
     "dateDisplay": "1019",
     "year": 1019,
     "tier": 7,
@@ -16607,7 +16607,7 @@
   },
   {
     "id": "t7-yalu-1894",
-    "event": "Japan’s new navy beats China’s Beiyang Fleet",
+    "event": "The Battle of the Yalu River: Japan’s new navy beats China’s Beiyang Fleet",
     "dateDisplay": "17 September 1894",
     "year": 1894,
     "tier": 7,
@@ -16622,7 +16622,7 @@
   },
   {
     "id": "t7-weihaiwei",
-    "event": "China’s last fleet surrenders",
+    "event": "The Battle of Weihaiwei: China’s last fleet surrenders",
     "dateDisplay": "February 1895",
     "year": 1895,
     "tier": 7,
@@ -16650,7 +16650,7 @@
   },
   {
     "id": "t7-shizugatake",
-    "event": "The Seven Spears",
+    "event": "The Battle of Shizugatake: Hideyoshi’s Seven Spears",
     "dateDisplay": "1583",
     "year": 1583,
     "tier": 7,
@@ -16664,7 +16664,7 @@
   },
   {
     "id": "t7-odawara",
-    "event": "The last clan to defy Hideyoshi surrenders",
+    "event": "The siege of Odawara: the last clan to defy Hideyoshi surrenders",
     "dateDisplay": "1590",
     "year": 1590,
     "tier": 7,
@@ -16678,7 +16678,7 @@
   },
   {
     "id": "t7-yashima",
-    "event": "An archer shoots a fan from a boat",
+    "event": "The Battle of Yashima: an archer shoots a fan from a boat",
     "dateDisplay": "22 March 1185",
     "year": 1185,
     "tier": 7,
@@ -16692,7 +16692,7 @@
   },
   {
     "id": "t7-tabaruzaka",
-    "event": "Conscripts fight samurai in the rain",
+    "event": "The Battle of Tabaruzaka: conscripts fight samurai in the rain",
     "dateDisplay": "March 1877",
     "year": 1877,
     "tier": 7,
@@ -16720,7 +16720,7 @@
   },
   {
     "id": "t7-hulao",
-    "event": "Li Shimin wins two wars in one battle",
+    "event": "The Battle of Hulao: Li Shimin wins two wars in one battle",
     "dateDisplay": "28 May 621",
     "year": 621,
     "tier": 7,
@@ -16734,7 +16734,7 @@
   },
   {
     "id": "t7-caishi",
-    "event": "Paddle-wheel warships stop the Jin",
+    "event": "The Battle of Caishi: paddle-wheel warships stop the Jin",
     "dateDisplay": "November 1161",
     "year": 1161,
     "tier": 7,
@@ -16748,7 +16748,7 @@
   },
   {
     "id": "t7-diaoyu",
-    "event": "A Mongol Great Khan dies besieging a fortress",
+    "event": "The siege of Diaoyucheng: the Great Khan Möngke dies before its walls",
     "dateDisplay": "1259",
     "year": 1259,
     "tier": 7,
@@ -16762,7 +16762,7 @@
   },
   {
     "id": "t7-my-son",
-    "event": "The Cham kings’ holy valley of temples",
+    "event": "Champa’s kings build a holy valley of temples at Mỹ Sơn",
     "dateDisplay": "c. 1000",
     "year": 1000,
     "tier": 7,
@@ -16776,7 +16776,7 @@
   },
   {
     "id": "t7-oc-eo",
-    "event": "A Mekong port trades with Rome",
+    "event": "Óc Eo, the port of Funan, trades with Rome",
     "dateDisplay": "c. 200",
     "year": 200,
     "tier": 7,
@@ -16790,7 +16790,7 @@
   },
   {
     "id": "t7-kedukan-bukit",
-    "event": "The earliest record of Srivijaya",
+    "event": "The Kedukan Bukit inscription, the earliest record of Srivijaya",
     "dateDisplay": "683",
     "year": 683,
     "tier": 7,
@@ -16804,7 +16804,7 @@
   },
   {
     "id": "t7-ramkhamhaeng",
-    "event": "An inscription in a new Thai script",
+    "event": "The Ram Khamhaeng inscription is carved in a new Thai script",
     "dateDisplay": "1292",
     "year": 1292,
     "tier": 7,
@@ -16818,7 +16818,7 @@
   },
   {
     "id": "t7-chausa",
-    "event": "Sher Shah Suri routs Humayun",
+    "event": "The Battle of Chausa (Sher Shah Suri vs Humayun)",
     "dateDisplay": "26 June 1539",
     "year": 1539,
     "tier": 7,
@@ -16832,7 +16832,7 @@
   },
   {
     "id": "t7-kannauj",
-    "event": "Humayun loses his empire",
+    "event": "The Battle of Kannauj: Humayun loses his empire to Sher Shah Suri",
     "dateDisplay": "17 May 1540",
     "year": 1540,
     "tier": 7,
@@ -16846,7 +16846,7 @@
   },
   {
     "id": "t7-porto-novo",
-    "event": "Eyre Coote beats Hyder Ali",
+    "event": "The Battle of Porto Novo: Eyre Coote beats Hyder Ali",
     "dateDisplay": "1 July 1781",
     "year": 1781,
     "tier": 7,
@@ -16860,7 +16860,7 @@
   },
   {
     "id": "t7-laswari",
-    "event": "Lord Lake breaks the Maratha army of the north",
+    "event": "The Battle of Laswari: Lord Lake breaks the Maratha army of the north",
     "dateDisplay": "1 November 1803",
     "year": 1803,
     "tier": 7,
@@ -16874,7 +16874,7 @@
   },
   {
     "id": "t7-ferozeshah",
-    "event": "A two-day battle in the Punjab",
+    "event": "The Battle of Ferozeshah (First Anglo-Sikh War)",
     "dateDisplay": "21–22 December 1845",
     "year": 1845,
     "tier": 7,
@@ -16888,7 +16888,7 @@
   },
   {
     "id": "t7-gujrat-1849",
-    "event": "The Sikh Empire falls",
+    "event": "The Battle of Gujrat: the Sikh Empire falls",
     "dateDisplay": "21 February 1849",
     "year": 1849,
     "tier": 7,
@@ -16902,7 +16902,7 @@
   },
   {
     "id": "t7-danture",
-    "event": "The Kandyans destroy a Portuguese army",
+    "event": "The Campaign of Danture: the Kandyans destroy a Portuguese army",
     "dateDisplay": "1594",
     "year": 1594,
     "tier": 7,
@@ -16916,7 +16916,7 @@
   },
   {
     "id": "t7-nalapani",
-    "event": "Gurkhas hold a hill fort",
+    "event": "The Battle of Nalapani: Gurkhas hold a hill fort",
     "dateDisplay": "October–November 1814",
     "year": 1814,
     "tier": 7,
@@ -16930,7 +16930,7 @@
   },
   {
     "id": "t7-gulnabad",
-    "event": "Afghans defeat the Safavid army",
+    "event": "The Battle of Gulnabad (Hotaki Afghans vs the Safavids)",
     "dateDisplay": "8 March 1722",
     "year": 1722,
     "tier": 7,
@@ -16958,7 +16958,7 @@
   },
   {
     "id": "t7-uhud",
-    "event": "Muhammad’s followers are beaten below a mountain",
+    "event": "The Battle of Uhud: Muhammad’s followers are beaten below the mountain",
     "dateDisplay": "23 March 625",
     "year": 625,
     "tier": 7,
@@ -16972,7 +16972,7 @@
   },
   {
     "id": "t7-ajnadayn",
-    "event": "The Arabs’ first great victory over Byzantium",
+    "event": "The Battle of Ajnadayn: the Arabs’ first great victory over Byzantium",
     "dateDisplay": "July 634",
     "year": 634,
     "tier": 7,
@@ -16986,7 +16986,7 @@
   },
   {
     "id": "t7-harran",
-    "event": "The crusaders’ first great defeat",
+    "event": "The Battle of Harran: the crusaders’ first great defeat",
     "dateDisplay": "7 May 1104",
     "year": 1104,
     "tier": 7,
@@ -17000,7 +17000,7 @@
   },
   {
     "id": "t7-myriokephalon",
-    "event": "A Byzantine emperor is ambushed in a pass",
+    "event": "The Battle of Myriokephalon: Manuel I is ambushed in a mountain pass",
     "dateDisplay": "17 September 1176",
     "year": 1176,
     "tier": 7,
@@ -17028,7 +17028,7 @@
   },
   {
     "id": "t7-nezib",
-    "event": "An Egyptian army beats the Ottomans",
+    "event": "The Battle of Nezib: an Egyptian army beats the Ottomans",
     "dateDisplay": "24 June 1839",
     "year": 1839,
     "tier": 7,
@@ -17042,7 +17042,7 @@
   },
   {
     "id": "t7-avarayr",
-    "event": "Armenians fight for their faith",
+    "event": "The Battle of Avarayr: Vardan Mamikonian’s Armenians fight for their faith",
     "dateDisplay": "26 May 451",
     "year": 451,
     "tier": 7,
@@ -17070,7 +17070,7 @@
   },
   {
     "id": "t7-parwan",
-    "event": "A Khwarazmian prince beats a Mongol army",
+    "event": "The Battle of Parwan (Jalal al-Din vs the Mongols)",
     "dateDisplay": "1221",
     "year": 1221,
     "tier": 7,
@@ -17084,7 +17084,7 @@
   },
   {
     "id": "t7-indus-1221",
-    "event": "A prince leaps his horse into a river to escape Genghis Khan",
+    "event": "The Battle of the Indus: Jalal al-Din leaps into the river to flee Genghis Khan",
     "dateDisplay": "24 November 1221",
     "year": 1221,
     "tier": 7,
@@ -17098,7 +17098,7 @@
   },
   {
     "id": "t7-ad-decimum",
-    "event": "Belisarius defeats the Vandals at the tenth milestone",
+    "event": "The Battle of Ad Decimum: Belisarius defeats the Vandals at the tenth milestone",
     "dateDisplay": "13 September 533",
     "year": 533,
     "tier": 7,
@@ -17112,7 +17112,7 @@
   },
   {
     "id": "t7-ruspina",
-    "event": "Caesar is nearly beaten in Africa",
+    "event": "The Battle of Ruspina: Caesar is nearly beaten",
     "dateDisplay": "4 January 46 BC",
     "year": -46,
     "tier": 7,
@@ -17126,7 +17126,7 @@
   },
   {
     "id": "t7-tetuan",
-    "event": "Spain takes a Moroccan city",
+    "event": "The Battle of Tétouan (Hispano-Moroccan War)",
     "dateDisplay": "4 February 1860",
     "year": 1860,
     "tier": 7,
@@ -17140,7 +17140,7 @@
   },
   {
     "id": "t7-ginnis",
-    "event": "The last battle fought in red coats",
+    "event": "The Battle of Ginnis: the last battle fought in red coats",
     "dateDisplay": "30 December 1885",
     "year": 1885,
     "tier": 7,
@@ -17154,7 +17154,7 @@
   },
   {
     "id": "t7-el-teb",
-    "event": "British troops beat Osman Digna near the Red Sea",
+    "event": "The Second Battle of El Teb: British troops beat Osman Digna",
     "dateDisplay": "29 February 1884",
     "year": 1884,
     "tier": 7,
@@ -17168,7 +17168,7 @@
   },
   {
     "id": "t7-toski",
-    "event": "A Mahdist invasion of Egypt is stopped",
+    "event": "The Battle of Toski: the Mahdist invasion is stopped",
     "dateDisplay": "3 August 1889",
     "year": 1889,
     "tier": 7,
@@ -17182,7 +17182,7 @@
   },
   {
     "id": "t7-coatit",
-    "event": "Italy beats a Tigrayan army",
+    "event": "The Battle of Coatit: Italy beats a Tigrayan army",
     "dateDisplay": "13–14 January 1895",
     "year": 1895,
     "tier": 7,
@@ -17196,7 +17196,7 @@
   },
   {
     "id": "t7-segale",
-    "event": "The father of a deposed emperor is defeated",
+    "event": "The Battle of Segale: Negus Mikael, father of a deposed emperor, is defeated",
     "dateDisplay": "27 October 1916",
     "year": 1916,
     "tier": 7,
@@ -17210,7 +17210,7 @@
   },
   {
     "id": "t7-embabo",
-    "event": "Shewa wins the south of Ethiopia",
+    "event": "The Battle of Embabo (Menelik of Shewa vs Gojjam)",
     "dateDisplay": "6 June 1882",
     "year": 1882,
     "tier": 7,
@@ -17224,7 +17224,7 @@
   },
   {
     "id": "t7-gallabat",
-    "event": "An Ethiopian emperor dies fighting the Mahdists",
+    "event": "The Battle of Gallabat: Yohannes IV dies fighting the Mahdists",
     "dateDisplay": "9 March 1889",
     "year": 1889,
     "tier": 7,
@@ -17238,7 +17238,7 @@
   },
   {
     "id": "t7-kambula",
-    "event": "The turning point of the Zulu War",
+    "event": "The Battle of Kambula: the turning point of the Zulu War",
     "dateDisplay": "29 March 1879",
     "year": 1879,
     "tier": 7,
@@ -17252,7 +17252,7 @@
   },
   {
     "id": "t7-gingindlovu",
-    "event": "A British column marches to relieve Eshowe",
+    "event": "The Battle of Gingindlovu (Anglo-Zulu War)",
     "dateDisplay": "2 April 1879",
     "year": 1879,
     "tier": 7,
@@ -17266,7 +17266,7 @@
   },
   {
     "id": "t7-ndondakusuka",
-    "event": "Cetshwayo wins the Zulu succession",
+    "event": "The Battle of Ndondakusuka: Cetshwayo wins the Zulu succession",
     "dateDisplay": "2 December 1856",
     "year": 1856,
     "tier": 7,
@@ -17280,7 +17280,7 @@
   },
   {
     "id": "t7-katamanso",
-    "event": "The Asante are defeated near the coast",
+    "event": "The Battle of Katamanso (Asante vs the British, Danes and Ga)",
     "dateDisplay": "7 August 1826",
     "year": 1826,
     "tier": 7,
@@ -17294,7 +17294,7 @@
   },
   {
     "id": "t7-blombos",
-    "event": "Someone engraves a piece of ochre",
+    "event": "The Blombos Cave ochre is engraved",
     "dateDisplay": "c. 73000 BC",
     "year": -73000,
     "tier": 7,
@@ -17308,7 +17308,7 @@
   },
   {
     "id": "t7-apollo-11-cave",
-    "event": "Animals are painted on slabs of stone",
+    "event": "The Apollo 11 Cave stones are painted",
     "dateDisplay": "c. 25000 BC",
     "year": -25000,
     "tier": 7,
@@ -17322,7 +17322,7 @@
   },
   {
     "id": "t7-tassili",
-    "event": "Rock painters record a green Sahara",
+    "event": "The rock art of Tassili n’Ajjer records a green desert",
     "dateDisplay": "c. 6000 BC",
     "year": -6000,
     "tier": 7,
@@ -17336,7 +17336,7 @@
   },
   {
     "id": "t7-nok",
-    "event": "Terracotta heads are fired in central Nigeria",
+    "event": "The Nok culture fires its terracotta heads",
     "dateDisplay": "c. 500 BC",
     "year": -500,
     "tier": 7,
@@ -17350,7 +17350,7 @@
   },
   {
     "id": "t7-djenne-djenno",
-    "event": "One of the oldest cities south of the Sahara",
+    "event": "The town of Djenné-Djenno is founded",
     "dateDisplay": "c. 250 BC",
     "year": -250,
     "tier": 7,
@@ -17364,7 +17364,7 @@
   },
   {
     "id": "t7-kerma",
-    "event": "A mud-brick temple towers over Nubia",
+    "event": "The Western Deffufa, a towering mud-brick temple, rises at Kerma",
     "dateDisplay": "c. 2400 BC",
     "year": -2400,
     "tier": 7,
@@ -17378,7 +17378,7 @@
   },
   {
     "id": "t7-engaruka",
-    "event": "Farmers terrace the foot of the Rift Valley wall",
+    "event": "Farmers build the stone terraces of Engaruka",
     "dateDisplay": "c. 1500",
     "year": 1500,
     "tier": 7,
@@ -17392,7 +17392,7 @@
   },
   {
     "id": "t7-thulamela",
-    "event": "A stone-walled hilltop town in the far north",
+    "event": "The hilltop town of Thulamela flourishes",
     "dateDisplay": "c. 1400",
     "year": 1400,
     "tier": 7,
@@ -17434,7 +17434,7 @@
   },
   {
     "id": "t7-oriskany",
-    "event": "An ambush in a ravine",
+    "event": "The Battle of Oriskany: an ambush in a ravine",
     "dateDisplay": "6 August 1777",
     "year": 1777,
     "tier": 7,
@@ -17462,7 +17462,7 @@
   },
   {
     "id": "t7-guilford",
-    "event": "Cornwallis wins a battle and loses a campaign",
+    "event": "The Battle of Guilford Court House: a victory that costs Cornwallis his campaign",
     "dateDisplay": "15 March 1781",
     "year": 1781,
     "tier": 7,
@@ -17476,7 +17476,7 @@
   },
   {
     "id": "t7-blue-licks",
-    "event": "Daniel Boone’s son dies in an ambush",
+    "event": "The Battle of Blue Licks: Daniel Boone’s son dies in an ambush",
     "dateDisplay": "19 August 1782",
     "year": 1782,
     "tier": 7,
@@ -17490,7 +17490,7 @@
   },
   {
     "id": "t7-st-clair",
-    "event": "The worst defeat of the US Army by Native Americans",
+    "event": "St. Clair’s defeat: the US Army’s worst defeat by Native Americans",
     "dateDisplay": "4 November 1791",
     "year": 1791,
     "tier": 7,
@@ -17504,7 +17504,7 @@
   },
   {
     "id": "t7-frenchtown",
-    "event": "“Remember the Raisin!”",
+    "event": "The Battle of Frenchtown: “Remember the Raisin!”",
     "dateDisplay": "22 January 1813",
     "year": 1813,
     "tier": 7,
@@ -17518,7 +17518,7 @@
   },
   {
     "id": "t7-chippawa",
-    "event": "American regulars stand firm",
+    "event": "The Battle of Chippawa: American regulars stand firm",
     "dateDisplay": "5 July 1814",
     "year": 1814,
     "tier": 7,
@@ -17532,7 +17532,7 @@
   },
   {
     "id": "t7-plattsburgh",
-    "event": "A lake battle ends a British invasion",
+    "event": "The Battle of Plattsburgh: a lake battle ends a British invasion",
     "dateDisplay": "11 September 1814",
     "year": 1814,
     "tier": 7,
@@ -17546,7 +17546,7 @@
   },
   {
     "id": "t7-crysler",
-    "event": "A small force saves Montreal",
+    "event": "The Battle of Crysler’s Farm (War of 1812)",
     "dateDisplay": "11 November 1813",
     "year": 1813,
     "tier": 7,
@@ -17560,7 +17560,7 @@
   },
   {
     "id": "t7-stoney-creek",
-    "event": "A night attack on an American camp",
+    "event": "The Battle of Stoney Creek: a night attack on an American camp",
     "dateDisplay": "6 June 1813",
     "year": 1813,
     "tier": 7,
@@ -17588,7 +17588,7 @@
   },
   {
     "id": "t7-palo-duro",
-    "event": "The army destroys a hidden canyon camp",
+    "event": "The Battle of Palo Duro Canyon: the army destroys a hidden camp",
     "dateDisplay": "28 September 1874",
     "year": 1874,
     "tier": 7,
@@ -17602,7 +17602,7 @@
   },
   {
     "id": "t7-beecher-island",
-    "event": "Scouts hold a sandbar for nine days",
+    "event": "The Battle of Beecher Island: scouts hold a sandbar for nine days",
     "dateDisplay": "17–25 September 1868",
     "year": 1868,
     "tier": 7,
@@ -17630,7 +17630,7 @@
   },
   {
     "id": "t7-serpent-mound",
-    "event": "A great earthwork serpent",
+    "event": "The Serpent Mound is built",
     "dateDisplay": "c. 1070",
     "year": 1070,
     "tier": 7,
@@ -17644,7 +17644,7 @@
   },
   {
     "id": "t7-poverty-point",
-    "event": "Huge earthen rings in the Mississippi valley",
+    "event": "The huge earthen rings of Poverty Point are built",
     "dateDisplay": "c. 1600 BC",
     "year": -1600,
     "tier": 7,
@@ -17658,7 +17658,7 @@
   },
   {
     "id": "t7-huamachuco",
-    "event": "Peru’s last stand in the War of the Pacific",
+    "event": "The Battle of Huamachuco: Peru’s last stand in the War of the Pacific",
     "dateDisplay": "10 July 1883",
     "year": 1883,
     "tier": 7,
@@ -17672,7 +17672,7 @@
   },
   {
     "id": "t7-tarapaca",
-    "event": "Peru’s last victory of the War of the Pacific",
+    "event": "The Battle of Tarapacá: Peru’s last victory of the War of the Pacific",
     "dateDisplay": "27 November 1879",
     "year": 1879,
     "tier": 7,
@@ -17686,7 +17686,7 @@
   },
   {
     "id": "t7-ituzaingo",
-    "event": "The largest battle of the Cisplatine War",
+    "event": "The Battle of Ituzaingó: the largest battle of the Cisplatine War",
     "dateDisplay": "20 February 1827",
     "year": 1827,
     "tier": 7,
@@ -17700,7 +17700,7 @@
   },
   {
     "id": "t7-las-piedras",
-    "event": "Artigas wins Uruguay’s first victory",
+    "event": "The Battle of Las Piedras: Artigas wins Uruguay’s first victory",
     "dateDisplay": "18 May 1811",
     "year": 1811,
     "tier": 7,
@@ -17714,7 +17714,7 @@
   },
   {
     "id": "t7-tarqui",
-    "event": "Gran Colombia beats Peru",
+    "event": "The Battle of Tarqui (Gran Colombia–Peru War)",
     "dateDisplay": "27 February 1829",
     "year": 1829,
     "tier": 7,
@@ -17728,7 +17728,7 @@
   },
   {
     "id": "t7-acosta-nu",
-    "event": "Children fight in Paraguay’s last battles",
+    "event": "The Battle of Acosta Ñu: children fight in Paraguay’s last battles",
     "dateDisplay": "16 August 1869",
     "year": 1869,
     "tier": 7,
@@ -17742,7 +17742,7 @@
   },
   {
     "id": "t7-jenipapo",
-    "event": "Cowboys fight for Brazil’s independence",
+    "event": "The Battle of Jenipapo: cowboys fight for Brazil’s independence",
     "dateDisplay": "13 March 1823",
     "year": 1823,
     "tier": 7,
@@ -17756,7 +17756,7 @@
   },
   {
     "id": "t7-mal-tiempo",
-    "event": "Cuban horsemen charge with machetes",
+    "event": "The Battle of Mal Tiempo: Cuban horsemen charge with machetes",
     "dateDisplay": "15 December 1895",
     "year": 1895,
     "tier": 7,
@@ -17770,7 +17770,7 @@
   },
   {
     "id": "t7-st-georges-caye",
-    "event": "Baymen beat off a Spanish fleet",
+    "event": "The Battle of St. George’s Caye: Baymen beat off a Spanish fleet",
     "dateDisplay": "10 September 1798",
     "year": 1798,
     "tier": 7,
@@ -17785,7 +17785,7 @@
   },
   {
     "id": "t7-cuautla",
-    "event": "Morelos holds out in a besieged town",
+    "event": "The siege of Cuautla: Morelos holds out",
     "dateDisplay": "February–May 1812",
     "year": 1812,
     "tier": 7,
@@ -17799,7 +17799,7 @@
   },
   {
     "id": "t7-monte-de-las-cruces",
-    "event": "Hidalgo’s army wins in the mountains",
+    "event": "The Battle of Monte de las Cruces: Hidalgo’s army wins in the mountains",
     "dateDisplay": "30 October 1810",
     "year": 1810,
     "tier": 7,
@@ -17813,7 +17813,7 @@
   },
   {
     "id": "t7-sipan",
-    "event": "A Moche lord is buried in gold",
+    "event": "The Moche Lord of Sipán is buried in gold",
     "dateDisplay": "c. 250",
     "year": 250,
     "tier": 7,
@@ -17827,7 +17827,7 @@
   },
   {
     "id": "t7-chankillo",
-    "event": "A solar observatory of thirteen towers",
+    "event": "The solar observatory of Chankillo, with its thirteen towers, is built",
     "dateDisplay": "c. 300 BC",
     "year": -300,
     "tier": 7,
@@ -17841,7 +17841,7 @@
   },
   {
     "id": "t7-joya-de-ceren",
-    "event": "An ash fall buries a Maya village",
+    "event": "Volcanic ash buries the Maya village of Joya de Cerén",
     "dateDisplay": "c. 600",
     "year": 600,
     "tier": 7,
@@ -17855,7 +17855,7 @@
   },
   {
     "id": "t7-san-lorenzo",
-    "event": "The Olmecs carve their colossal heads",
+    "event": "The Olmecs carve colossal heads at San Lorenzo",
     "dateDisplay": "c. 1200 BC",
     "year": -1200,
     "tier": 7,
@@ -17869,7 +17869,7 @@
   },
   {
     "id": "t7-la-venta",
-    "event": "An Olmec ceremonial centre rises in the swamps",
+    "event": "The Olmec ceremonial centre of La Venta rises in the swamps",
     "dateDisplay": "c. 900 BC",
     "year": -900,
     "tier": 7,
@@ -17883,7 +17883,7 @@
   },
   {
     "id": "t7-ohaeawai",
-    "event": "A Māori pā defeats a British assault",
+    "event": "The Battle of Ōhaeawai: a Māori pā defeats a British assault",
     "dateDisplay": "1 July 1845",
     "year": 1845,
     "tier": 7,
@@ -17897,7 +17897,7 @@
   },
   {
     "id": "t7-boulcott",
-    "event": "A dawn attack on a farm stockade",
+    "event": "The Battle of Boulcott’s Farm: a dawn attack on a stockade",
     "dateDisplay": "16 May 1846",
     "year": 1846,
     "tier": 7,
@@ -17911,7 +17911,7 @@
   },
   {
     "id": "t7-shaggy-ridge",
-    "event": "A knife-edge ridge in New Guinea",
+    "event": "The Battle of Shaggy Ridge (Finisterre Range campaign)",
     "dateDisplay": "December 1943 – January 1944",
     "year": 1943,
     "tier": 7,
@@ -17925,7 +17925,7 @@
   },
   {
     "id": "t7-sattelberg",
-    "event": "Australians take a mountain mission",
+    "event": "The Battle of Sattelberg: Australians take a mountain mission",
     "dateDisplay": "17–25 November 1943",
     "year": 1943,
     "tier": 7,
@@ -17939,7 +17939,7 @@
   },
   {
     "id": "t7-eniwetok",
-    "event": "An atoll falls in a week",
+    "event": "The Battle of Eniwetok: an atoll falls in a week",
     "dateDisplay": "17–23 February 1944",
     "year": 1944,
     "tier": 7,
@@ -17954,7 +17954,7 @@
   },
   {
     "id": "t7-makin",
-    "event": "Marines raid a Pacific atoll",
+    "event": "The Makin Island raid (Carlson’s Raiders)",
     "dateDisplay": "17–18 August 1942",
     "year": 1942,
     "tier": 7,
@@ -17969,7 +17969,7 @@
   },
   {
     "id": "t7-lake-mungo",
-    "event": "The oldest known burials in Australia",
+    "event": "Mungo Lady and Mungo Man are buried",
     "dateDisplay": "c. 40000 BC",
     "year": -40000,
     "tier": 7,
@@ -17983,7 +17983,7 @@
   },
   {
     "id": "t7-taputapuatea",
-    "event": "The great marae of Polynesian voyagers",
+    "event": "Taputapuātea, the great marae of Polynesian voyagers, is built",
     "dateDisplay": "c. 1000",
     "year": 1000,
     "tier": 7,

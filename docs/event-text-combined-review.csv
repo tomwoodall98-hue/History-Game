@@ -1,0 +1,318 @@
+id,tier,original_text,current_text,combined_text,why
+t1-tokyo-olympics,1,The first Olympic Games in Asia open,The Tokyo Olympics open,"The Tokyo Olympics open, the first Games in Asia",distinctive first
+t1-zanzibar-war,1,The shortest war in history,The Anglo-Zanzibar War,The Anglo-Zanzibar War: the shortest war in history,famous superlative
+t1-bastogne,1,“Nuts!”: the siege of Bastogne,The siege of Bastogne (Battle of the Bulge),The siege of Bastogne: McAuliffe replies “Nuts!”,famous quotation (adds who said it)
+t1-valdivia-earthquake,1,The strongest earthquake ever recorded,The Valdivia earthquake,The Valdivia earthquake: the strongest ever recorded,distinctive superlative
+t1-lexington-concord,1,“The shot heard round the world”,The Battles of Lexington and Concord,The Battles of Lexington and Concord: “the shot heard round the world”,famous quotation
+t1-nautilus-north-pole,1,A submarine passes under the North Pole,USS Nautilus passes under the North Pole,,name-only text already holds the detail
+t5-selma,5,‘Bloody Sunday’ on the march from Selma,Bloody Sunday on the Selma to Montgomery march,,name-only text already holds the detail
+t5-shiroyama,5,The last stand of the samurai,The Battle of Shiroyama (Satsuma Rebellion),The Battle of Shiroyama: the last stand of the samurai,vivid outcome
+t5-montsegur,5,The Cathars’ last mountain stronghold falls,"The fall of Montségur, the Cathar stronghold",,name-only text already holds the detail; 'last' is disputed
+t5-beziers,5,“Kill them all; God will know his own”,The massacre at Béziers (Albigensian Crusade),The massacre at Béziers: “Kill them all; God will know his own”,famous quotation
+t5-marengo,5,Napoleon’s narrow victory over the Austrians,The Battle of Marengo (War of the Second Coalition),The Battle of Marengo: Napoleon’s narrow victory over the Austrians,distinctive outcome
+t5-eylau,5,A battle fought in a snowstorm,The Battle of Eylau (War of the Fourth Coalition),"The Battle of Eylau, fought in a snowstorm",vivid detail
+t5-aspern,5,Napoleon’s first defeat in a decade,The Battle of Aspern–Essling (War of the Fifth Coalition),The Battle of Aspern–Essling: Napoleon’s first defeat in a decade,distinctive outcome
+t5-cape-st-vincent,5,Nelson boards two enemy ships in a row,The Battle of Cape St Vincent (French Revolutionary Wars),The Battle of Cape St Vincent: Nelson boards two Spanish ships in a row,famous act
+t5-leuthen,5,Frederick the Great’s masterpiece,The Battle of Leuthen (Seven Years’ War),The Battle of Leuthen: Frederick the Great’s masterpiece,distinctive verdict
+t5-fontenoy,5,"“Gentlemen of the French Guard, fire first!”",The Battle of Fontenoy (War of the Austrian Succession),"The Battle of Fontenoy: “Gentlemen of the French Guard, fire first!”",famous quotation
+t5-dettingen,5,The last British king to lead his troops in battle,The Battle of Dettingen (War of the Austrian Succession),The Battle of Dettingen: the last British king to lead his army in battle,famous first/last
+t5-zeebrugge,5,The raid to block a U-boat base,The Zeebrugge Raid (First World War),The Zeebrugge Raid to block a U-boat base,distinctive aim
+t5-amiens,5,“The black day of the German army”,The Battle of Amiens (Hundred Days Offensive),The Battle of Amiens: “the black day of the German army”,famous quotation
+t5-narvik,5,The battles for an iron-ore port,The Battles of Narvik (Norwegian campaign),The Battles of Narvik: the fight for an iron-ore port,distinctive aim
+t5-crete,5,The first great airborne invasion,The Battle of Crete (German airborne invasion),The Battle of Crete: the first great airborne invasion,distinctive first
+t5-elbe-day,5,American and Soviet soldiers meet,Elbe Day: American and Soviet troops meet,,name-only text already holds the detail
+t5-spartacus,5,Gladiators break out of their school,Spartacus’s gladiators break out (Third Servile War),The Third Servile War: Spartacus’s gladiators break out of their school,vivid act
+t5-diocletian,5,An emperor retires to grow cabbages,Emperor Diocletian retires to his palace,Emperor Diocletian retires to his palace to grow cabbages,famous anecdote
+t5-benz,5,The first motor car,Karl Benz patents his Motorwagen,Karl Benz patents the first motor car,distinctive first
+t5-newport-rising,5,The Chartists march on a Welsh town,The Newport Rising (Chartists),,original adds only a region ('Welsh town')
+t5-barcelona-1714,5,A Catalan city falls to the Bourbons,The siege of Barcelona (War of the Spanish Succession),,original adds only a region ('Catalan city')
+t5-lissa,5,The first battle of ironclad fleets,The Battle of Lissa (Third Italian War of Independence),The Battle of Lissa: the first battle between ironclad fleets,distinctive first
+t5-diponegoro,5,A Javanese prince is seized at peace talks,The arrest of Prince Diponegoro (Java War),The Java War: Prince Diponegoro is seized at peace talks,vivid act (betrayal)
+t5-manila-bay,5,"“You may fire when ready, Gridley”",The Battle of Manila Bay (Spanish–American War),"The Battle of Manila Bay: “You may fire when ready, Gridley”",famous quotation
+t5-talikota,5,The fall of Vijayanagara,The Battle of Talikota (fall of Vijayanagara),,name-only text already holds the detail
+t5-rani-jhansi,5,The warrior queen of 1857 dies in battle,The Rani of Jhansi dies in battle (Indian Rebellion of 1857),"The Rani of Jhansi, the warrior queen of 1857, dies in battle",vivid person
+t5-kandyan,5,The last Sinhalese kingdom falls,The Kandyan Convention ends the Kingdom of Kandy,The Kandyan Convention: the last Sinhalese kingdom falls,distinctive outcome
+t5-kut,5,A British army surrenders after a 147-day siege,The siege of Kut (Mesopotamian campaign),The siege of Kut: a British army surrenders after 147 days,distinctive outcome
+t5-antioch,5,Crusaders take a great Syrian city,The siege of Antioch (First Crusade),,original is generic
+t5-diriyah,5,The first Saudi capital falls,The siege of Diriyah (Ottoman–Wahhabi War),The siege of Diriyah: the first Saudi capital falls,distinctive outcome
+t5-riyadh-1902,5,A young exile seizes a mud-brick fort at dawn,Ibn Saud captures Riyadh,The Battle of Riyadh: the young exile Ibn Saud seizes a mud-brick fort at dawn,vivid act
+t5-merv,5,The Mongols annihilate a great oasis city,The sack of Merv (Mongol invasion of Khwarazm),The sack of Merv: the Mongols annihilate a great oasis city,vivid outcome
+t5-yermak,5,Cossacks take the Siberian khanate’s capital,"Yermak takes Qashliq, capital of the Khanate of Sibir",,name-only text already holds the detail
+t5-mansurah,5,A French king is captured in Egypt,The Battle of Mansurah (Seventh Crusade),,original's detail is inaccurate (Louis IX was taken at Fariskur) and names Egypt
+t5-toba-fushimi,5,The shogun’s army is routed outside the old capital,The Battle of Toba–Fushimi (Boshin War),The Battle of Toba–Fushimi: the shogun’s army is routed,distinctive outcome; drops 'outside the old capital' (location)
+t5-chillianwala,5,A bloody draw with the Sikhs,The Battle of Chillianwala (Second Anglo-Sikh War),The Battle of Chillianwala: a bloody draw with the Sikhs,distinctive outcome
+t5-mandalay-palace,5,The last Burmese kings build a new royal city,Mandalay Palace is built (Konbaung dynasty),,original adds only 'Burmese' (location)
+t5-kota-bharu,5,Japan’s first landing of the Pacific war,The Battle of Kota Bharu (Malayan campaign),The Battle of Kota Bharu: Japan’s first landing of the Pacific War,distinctive first
+t5-james-brooke,5,An English adventurer becomes a rajah,James Brooke becomes Rajah of Sarawak,"James Brooke, an English adventurer, becomes Rajah of Sarawak",vivid person
+t5-fei-river,5,A small army routs a huge one on a riverbank,The Battle of Fei River (Eastern Jin vs Former Qin),The Battle of Fei River: a small army routs a huge one,distinctive outcome
+t5-ctesiphon-1915,5,The British advance on Baghdad is stopped,The Battle of Ctesiphon (Mesopotamian campaign),,original's detail names Baghdad (location)
+t5-dorylaeum,5,The First Crusade wins its first battle,The Battle of Dorylaeum (First Crusade),The Battle of Dorylaeum: the First Crusade wins its first battle,distinctive first
+t5-didgori,5,Georgia’s “miraculous victory”,The Battle of Didgori (David the Builder),The Battle of Didgori: David the Builder’s “miraculous victory”,famous epithet; drops 'Georgia’s' (country)
+t5-gal-vihara,5,Great Buddhas are carved into a granite cliff,The Buddhas of Gal Vihara are carved,The Buddhas of Gal Vihara are carved into a granite cliff,vivid detail
+t5-abu-klea,5,A British square is broken in the desert,The Battle of Abu Klea (Mahdist War),The Battle of Abu Klea: a British square is broken,famous act
+t5-bir-hakeim,5,Free French troops hold a desert fort,The Battle of Bir Hakeim (Western Desert campaign),The Battle of Bir Hakeim: Free French troops hold a desert fort,distinctive defenders
+t5-antananarivo,5,The French take the Merina capital,The French take Antananarivo (Second Madagascar expedition),,name-only text already holds the detail
+t5-uganda-railway,5,The “Lunatic Express” reaches a swampy depot,Nairobi is founded as a Uganda Railway depot,"The Uganda Railway, the “Lunatic Express”, founds Nairobi as a depot",famous nickname
+t5-uganda-martyrs,5,Young Christian converts are burned alive,The execution of the Uganda Martyrs,The Uganda Martyrs: young Christian converts are burned alive,vivid outcome
+t5-taleh,5,Britain bombs the Dervish fortress,Britain bombs the Dervish forts (Somaliland campaign),,name-only text already holds the detail
+t5-amarna,5,A pharaoh builds a new capital for his one god,Akhenaten founds his new capital at Amarna,"Akhenaten founds Amarna, a new capital for his one god",distinctive purpose
+t5-hatshepsut,5,A woman pharaoh builds her terraced temple,Pharaoh Hatshepsut builds her mortuary temple,The woman pharaoh Hatshepsut builds her terraced temple,distinctive person
+t5-jebel-barkal,5,Kushite kings conquer Egypt,Piye sets out from Jebel Barkal to conquer Egypt,,original misled players to Egypt
+t5-vegkop,5,Voortrekkers hold off an army from a wagon laager,The Battle of Vegkop (Great Trek),The Battle of Vegkop: Voortrekkers hold off an army from a wagon laager,vivid act
+t5-igbo-ukwu,5,Bronzes are cast in the Niger forest,The Igbo-Ukwu bronzes are cast,,original adds only a region ('Niger forest')
+t5-addis-ababa,5,An empress chooses a site for a new capital,Empress Taytu founds Addis Ababa,,name-only text already holds the detail
+t5-shaykan,5,An Egyptian army under a British officer is annihilated,The Battle of Shaykan (Mahdist War),The Battle of Shaykan: Hicks Pasha’s Egyptian army is annihilated,distinctive outcome
+t5-pelusium,5,Persia conquers Egypt,The Battle of Pelusium (Cambyses II conquers Egypt),,name-only text already holds the detail
+t5-omar-mukhtar,5,The “Lion of the Desert” is hanged,Omar Mukhtar is hanged,"Omar Mukhtar, the “Lion of the Desert”, is hanged",famous epithet
+t5-djerba,5,An Ottoman fleet routs a Christian armada,The Battle of Djerba (Ottoman–Habsburg wars),The Battle of Djerba: an Ottoman fleet routs a Christian armada,distinctive outcome
+t5-ibn-battuta,5,A young lawyer sets out on a 29-year journey,Ibn Battuta sets out on his travels,"Ibn Battuta, a young lawyer, sets out on a 29-year journey",vivid detail
+t5-fetterman,5,Eighty soldiers are lured into an ambush,The Fetterman Fight (Red Cloud’s War),The Fetterman Fight: eighty soldiers are lured into an ambush,distinctive outcome
+t5-donner,5,Snowbound emigrants turn to cannibalism,The Donner Party is trapped by snow,The Donner Party: snowbound emigrants turn to cannibalism,vivid outcome
+t5-roanoke,5,The Lost Colony,The Roanoke colonists vanish (the Lost Colony),,name-only text already holds the detail
+t5-frank-slide,5,A mountainside buries a mining town,The Frank Slide,The Frank Slide: a mountainside buries a mining town,vivid outcome
+t5-comstock,5,The first great American silver strike,The Comstock Lode is discovered,,original's distinction rests on 'American' (location)
+t5-oka,5,A dispute over a golf course becomes an armed standoff,The Oka Crisis,The Oka Crisis: a dispute over a golf course becomes an armed standoff,distinctive cause
+t5-blair-mountain,5,The largest armed uprising since the Civil War,The Battle of Blair Mountain (coal miners’ uprising),The Battle of Blair Mountain: the largest armed uprising since the Civil War,distinctive superlative
+t5-tucapel,5,A Mapuche leader defeats the conquistador who owned him,The Battle of Tucapel (Arauco War),The Battle of Tucapel: a Mapuche leader defeats the conquistador who owned him,vivid twist
+t5-tuyuti,5,The largest battle in South American history,The Battle of Tuyutí (Paraguayan War),The Battle of Tuyutí: the largest battle of the Paraguayan War,superlative; 'South American' (region) swapped for the war
+t5-canudos,5,The army destroys a backlands holy city,The War of Canudos,The War of Canudos: the army destroys a backlands holy city,vivid outcome
+t5-palmares,5,The fall of a kingdom of escaped slaves,"The fall of Palmares, the quilombo of escaped slaves",,name-only text already holds the detail
+t5-bonampak,5,Maya murals of battle and celebration,The murals of Bonampak are painted,"The murals of Bonampak, scenes of battle and celebration, are painted",descriptive detail
+t5-balboa,5,A European first sees the Pacific from the Americas,Vasco Núñez de Balboa sights the Pacific,,name-only text already holds the detail
+t5-chan-chan,5,The largest adobe city in the Americas,The Chimú build Chan Chan,"The Chimú build Chan Chan, a vast city of adobe",distinctive detail; drops 'in the Americas' (region)
+t5-caral,5,One of the oldest cities in the Americas,Caral flourishes (Norte Chico civilisation),,original's detail rests on 'the Americas' (region)
+t5-otumba,5,The conquistadors survive a desperate battle,The Battle of Otumba (Spanish conquest of the Aztecs),,original is generic
+t5-rancagua,5,Chile’s patriots are crushed,The Battle of Rancagua (Chilean War of Independence),,original is generic
+t5-inconfidencia,5,A plot against Portuguese rule in Brazil’s gold country,The Inconfidência Mineira (Tiradentes),,original adds only location ('Brazil’s gold country')
+t5-jose-marti,5,Cuba’s poet of independence dies in his first battle,José Martí dies in his first battle,"José Martí, poet of independence, dies in his first battle",vivid person; drops 'Cuba’s' (country)
+t5-apia-cyclone,5,A cyclone wrecks six warships,The Apia cyclone (Samoan crisis),The Apia cyclone wrecks six warships,distinctive outcome
+t5-parihaka,5,Troops march into a peaceful Māori village,The invasion of Parihaka,The invasion of Parihaka: troops march into a peaceful Māori village,vivid act
+t5-port-arthur-tas,5,A convict prison opens on a guarded peninsula,The Port Arthur penal settlement opens,The Port Arthur penal settlement opens on a guarded peninsula,distinctive detail
+t5-pt-109,5,A future president’s patrol boat is cut in two,John F. Kennedy’s PT-109 is sunk,John F. Kennedy’s patrol boat PT-109 is cut in two,vivid outcome
+t5-orakau,5,“We will fight on for ever”,The Battle of Ōrākau (Invasion of the Waikato),The Battle of Ōrākau: “We will fight on for ever”,famous quotation
+t5-nan-madol,5,Islanders build a city of basalt on a reef,Nan Madol is built,"Nan Madol, a city of basalt, is built on a reef",vivid detail
+t6-lewes,6,A rebel earl captures the king of England,The Battle of Lewes (Second Barons’ War),The Battle of Lewes: Simon de Montfort captures King Henry III,"distinctive outcome, with names for 'rebel earl' and 'king of England'"
+t6-morgarten,6,Swiss peasants ambush the Habsburg knights,The Battle of Morgarten (Swiss vs Habsburgs),The Battle of Morgarten: Swiss peasants ambush the Habsburg knights,vivid act
+t6-sempach,6,A Swiss hero gathers the enemy’s spears,The Battle of Sempach (Arnold von Winkelried),The Battle of Sempach: Arnold von Winkelried gathers the enemy’s spears,famous act
+t6-neva,6,A prince wins his famous name,The Battle of the Neva (Alexander Nevsky),The Battle of the Neva: Prince Alexander wins the name Nevsky,famous outcome
+t6-cynoscephalae,6,The legion beats the phalanx,The Battle of Cynoscephalae (Second Macedonian War),The Battle of Cynoscephalae: the legion beats the phalanx,distinctive outcome
+t6-aegospotami,6,Sparta wins the Peloponnesian War at a stroke,The Battle of Aegospotami (Peloponnesian War),The Battle of Aegospotami: Sparta wins the Peloponnesian War at a stroke,distinctive outcome
+t6-trebia,6,Hannibal’s first great victory in Italy,The Battle of the Trebia (Second Punic War),The Battle of the Trebia: Hannibal’s first great victory over Rome,distinctive first; 'in Italy' (country) dropped
+t6-kunersdorf,6,Frederick the Great’s worst defeat,The Battle of Kunersdorf (Seven Years’ War),The Battle of Kunersdorf: Frederick the Great’s worst defeat,distinctive outcome
+t6-camperdown,6,The Dutch fleet is crushed in the North Sea,The Battle of Camperdown (French Revolutionary Wars),The Battle of Camperdown: the Dutch fleet is crushed,distinctive outcome; drops 'in the North Sea' (location)
+t6-malplaquet,6,The bloodiest battle of the 18th century,The Battle of Malplaquet (War of the Spanish Succession),The Battle of Malplaquet: the bloodiest battle of the 18th century,distinctive superlative
+t6-gangut,6,Russia’s first great naval victory,The Battle of Gangut (Great Northern War),The Battle of Gangut: Russia’s first great naval victory,distinctive first
+t6-salamanca,6,“Forty thousand men defeated in forty minutes”,The Battle of Salamanca (Peninsular War),The Battle of Salamanca: “forty thousand men defeated in forty minutes”,famous quotation
+t6-alma,6,The first battle of the Crimean War,The Battle of the Alma (Crimean War),The Battle of the Alma: the first battle of the Crimean War,distinctive first
+t6-guadalete,6,The Moors win Spain in a single battle,The Battle of Guadalete (Umayyad conquest of Hispania),The Battle of Guadalete: the Moors win Hispania in a single battle,"distinctive outcome; 'Spain' (country) as Hispania, from the war's name"
+t6-castillon,6,The last battle of the Hundred Years’ War,The Battle of Castillon (Hundred Years’ War),The Battle of Castillon: the last battle of the Hundred Years’ War,distinctive last
+t6-nevilles-cross,6,A Scottish king is taken in battle,The Battle of Neville’s Cross (Wars of Scottish Independence),"The Battle of Neville’s Cross: David II, King of Scots, is captured","distinctive outcome, with the king's name"
+t6-sedgemoor,6,The last battle fought on English soil,The Battle of Sedgemoor (Monmouth Rebellion),,original's detail is location ('English soil') and disputed
+t6-vinegar-hill,6,The United Irishmen make their stand,The Battle of Vinegar Hill (Irish Rebellion of 1798),The Battle of Vinegar Hill: the United Irishmen make their stand,distinctive people
+t6-orsha,6,Lithuania routs the Muscovites,The Battle of Orsha (Lithuania vs Muscovy),,name-only text already holds the detail
+t6-zenta,6,Prince Eugene destroys an Ottoman army,The Battle of Zenta (Great Turkish War),The Battle of Zenta: Prince Eugene destroys an Ottoman army,famous person
+t6-vaslui,6,Stephen the Great’s victory in the fog,The Battle of Vaslui (Stephen the Great vs the Ottomans),The Battle of Vaslui: Stephen the Great’s victory in the fog,vivid detail
+t6-marignano,6,The Battle of Giants,The Battle of Marignano (Italian Wars),The Battle of Marignano: the “Battle of Giants”,famous epithet
+t6-vittorio-veneto,6,Italy’s final victory over Austria-Hungary,The Battle of Vittorio Veneto (First World War),The Battle of Vittorio Veneto: Italy’s final victory over Austria-Hungary,distinctive outcome
+t6-caxton,6,The first book printed in English,William Caxton prints the first book in English,,name-only text already holds the detail
+t6-mappa-mundi,6,The largest surviving medieval world map is drawn,The Hereford Mappa Mundi is drawn,"The Hereford Mappa Mundi, the largest surviving medieval world map, is drawn",distinctive superlative
+t6-ashmolean,6,The first public museum in Britain opens,The Ashmolean Museum opens,,original's detail rests on 'in Britain' (location)
+t6-chauvet,6,The oldest known cave paintings in France,The Chauvet Cave is painted,The Chauvet Cave is painted: some of the oldest known cave art,distinctive superlative; drops 'in France' (country)
+t6-willendorf,6,A limestone figurine is carved in the Danube valley,The Venus of Willendorf is carved,,original adds only 'limestone' and a region ('Danube valley')
+t6-gundestrup,6,A silver cauldron is buried in a Danish bog,The Gundestrup cauldron is buried,The silver Gundestrup cauldron is buried in a bog,vivid detail; drops 'Danish' (country)
+t6-baekgang,6,Japan’s first battle with China,The Battle of Baekgang (Yamato and Baekje vs Tang and Silla),The Battle of Baekgang: Japan’s first battle with China,distinctive first (the battle was in Korea)
+t6-poyang,6,The largest naval battle of the Middle Ages,The Battle of Lake Poyang (Zhu Yuanzhang vs Chen Youliang),The Battle of Lake Poyang: the largest naval battle of the Middle Ages,distinctive superlative
+t6-sarhu,6,The Manchus rout the Ming,The Battle of Sarhū (Nurhaci vs the Ming),The Battle of Sarhū: Nurhaci’s Manchus rout the Ming,distinctive people
+t6-albazin,6,Russia and China fight over the Amur,The siege of Albazin (Qing vs Russian Cossacks),,original's detail is a location ('the Amur')
+t6-salsu,6,A Sui invasion army drowns in a river,The Battle of Salsu (Goguryeo–Sui War),The Battle of Salsu: a Sui invasion army drowns in a river,vivid outcome
+t6-kawanakajima,6,Two warlords fight on the same plain five times,The Battles of Kawanakajima (Takeda Shingen vs Uesugi Kenshin),The Battles of Kawanakajima: Takeda Shingen and Uesugi Kenshin fight five times,distinctive detail
+t6-mikatagahara,6,Tokugawa Ieyasu’s worst defeat,The Battle of Mikatagahara (Takeda Shingen vs Tokugawa Ieyasu),The Battle of Mikatagahara: Tokugawa Ieyasu’s worst defeat,distinctive outcome
+t6-ichinotani,6,Riders charge down a cliff,The Battle of Ichi-no-Tani (Genpei War),The Battle of Ichi-no-Tani: riders charge down a cliff,vivid act
+t6-minatogawa,6,A loyal samurai dies for the emperor,The Battle of Minatogawa (Kusunoki Masashige),The Battle of Minatogawa: Kusunoki Masashige dies loyal to the emperor,famous act
+t6-kumamoto-1877,6,Rebel samurai besiege a castle,The siege of Kumamoto Castle (Satsuma Rebellion),,name-only text already holds the detail
+t6-chi-lang,6,Vietnam ambushes a Ming army in a mountain pass,The Battle of Chi Lăng (Lam Sơn uprising),The Battle of Chi Lăng: a Ming army is ambushed in a mountain pass,vivid act; drops 'Vietnam' (country)
+t6-rach-gam,6,The Tây Sơn ambush a Siamese fleet,The Battle of Rạch Gầm–Xoài Mút (Tây Sơn vs Siam),,name-only text already holds the detail
+t6-ngasaunggyan,6,Mongol archers fight war elephants,The Battle of Ngasaunggyan (first Mongol invasion of Burma),The Battle of Ngasaunggyan: Mongol archers fight war elephants,vivid detail
+t6-nong-sarai,6,A duel on elephants,The Battle of Nong Sarai (Naresuan’s elephant duel),,name-only text already holds the detail
+t6-bubat,6,A royal wedding becomes a massacre,The Battle of Bubat (Majapahit vs Sunda),The Battle of Bubat: a royal wedding becomes a massacre,vivid outcome
+t6-samugarh,6,Aurangzeb defeats his brother for the throne,The Battle of Samugarh (Aurangzeb vs Dara Shikoh),The Battle of Samugarh: Aurangzeb defeats his brother Dara Shikoh for the throne,distinctive stakes
+t6-wandiwash,6,Britain wins the war for south India,The Battle of Wandiwash (Third Carnatic War),,original's detail is a region ('south India')
+t6-sobraon,6,The last battle of the first Anglo-Sikh war,The Battle of Sobraon (First Anglo-Sikh War),The Battle of Sobraon: the last battle of the First Anglo-Sikh War,distinctive last
+t6-longewala,6,A desert post holds off a tank column,The Battle of Longewala (Indo-Pakistani War of 1971),The Battle of Longewala: a desert post holds off a tank column,vivid act
+t6-nahavand,6,The Sasanian Empire is broken,The Battle of Nahavand (Muslim conquest of Persia),The Battle of Nahavand: the Sasanian Empire is broken,distinctive outcome
+t6-edessa-260,6,A Roman emperor is taken prisoner,The Battle of Edessa (Shapur I captures Valerian),,name-only text already holds the detail
+t6-marj-dabiq,6,The Ottomans destroy the Mamluk army,The Battle of Marj Dabiq (Ottoman–Mamluk War),The Battle of Marj Dabiq: the Ottomans destroy the Mamluk army,distinctive outcome
+t6-beersheba,6,The charge of the Light Horse,The Battle of Beersheba (Sinai and Palestine campaign),The Battle of Beersheba: the charge of the Light Horse,famous act
+t6-sarikamish,6,An Ottoman army freezes in the Caucasus,The Battle of Sarikamish (Caucasus campaign),The Battle of Sarikamish: an Ottoman army freezes,vivid outcome; 'in the Caucasus' (region) dropped
+t6-otrar,6,A governor’s greed brings the Mongols west,The Otrar Catastrophe (Mongol invasion of Khwarazm),The Otrar Catastrophe: a governor’s greed brings the Mongols west,distinctive cause
+t6-kalka,6,The Mongols’ first battle with the Rus’,The Battle of the Kalka River (Mongols vs the Rus’),The Battle of the Kalka River: the Mongols’ first battle with the Rus’,distinctive first
+t6-sanxingdui,6,Bronze masks are buried in Sichuan,The Sanxingdui bronzes are buried,The Sanxingdui bronze masks are buried,vivid detail; drops 'in Sichuan' (region)
+t6-konark,6,A temple is built as the sun god’s chariot,The Konark Sun Temple is built,The Konark Sun Temple is built as the sun god’s chariot,distinctive design
+t6-hattusa,6,The capital of the Hittites,Hattusa becomes the Hittite capital,,original is generic
+t6-gura,6,Ethiopia beats Egypt in the highlands,The Battle of Gura (Ethiopian–Egyptian War),,name-only text already holds the detail
+t6-atbara,6,Kitchener storms a Mahdist camp,The Battle of Atbara (Mahdist War),The Battle of Atbara: Kitchener storms a Mahdist camp,famous person
+t6-mbwila,6,The Portuguese kill the king of Kongo,The Battle of Mbwila (Portugal vs Kongo),The Battle of Mbwila: the Portuguese kill the king of Kongo,distinctive outcome
+t6-nsamankow,6,The Asante defeat a British governor,The Battle of Nsamankow (First Anglo-Ashanti War),The Battle of Nsamankow: the Asante defeat a British governor,distinctive outcome
+t6-boomplaats,6,British troops defeat the Boers north of the Orange,The Battle of Boomplaats (Orange River Sovereignty),,original adds only a location ('north of the Orange')
+t6-congella,6,The Boers besiege a British camp at a harbour,The Battle of Congella (Natalia Republic),,original is generic
+t6-hlobane,6,A British column is driven off a mountain,The Battle of Hlobane (Anglo-Zulu War),The Battle of Hlobane: a British column is driven off a mountain,vivid outcome
+t6-amba-alagi,6,An Italian outpost is overrun in the highlands,The Battle of Amba Alagi (First Italo-Ethiopian War),,original is generic
+t6-mahiwa,6,The bloodiest battle of the East African campaign,The Battle of Mahiwa (East African campaign),The Battle of Mahiwa: the bloodiest battle of the East African campaign,distinctive superlative
+t6-beda-fomm,6,A whole Italian army is cut off,The Battle of Beda Fomm (Operation Compass),The Battle of Beda Fomm: a whole Italian army is cut off,distinctive outcome
+t6-tricamarum,6,Belisarius retakes North Africa,The Battle of Tricamarum (Vandalic War),The Battle of Tricamarum: Belisarius defeats the Vandals,famous person; drops 'North Africa' (region)
+t6-sufetula,6,The Arab conquest of North Africa begins,The Battle of Sufetula (Arab conquest of North Africa),,name-only text already holds the detail
+t6-kumbi-saleh,6,The capital of ancient Ghana,"Koumbi Saleh, capital of the Ghana Empire, flourishes",,name-only text already holds the detail
+t6-gedi,6,A Swahili town is abandoned to the forest,The Swahili town of Gedi is abandoned,The Swahili town of Gedi is abandoned to the forest,vivid outcome
+t6-tamai,6,A Black Watch square is broken,The Battle of Tamai (Mahdist War),The Battle of Tamai: a Black Watch square is broken,vivid act
+t6-palo-alto,6,The first battle of the Mexican–American War,The Battle of Palo Alto (Mexican–American War),The Battle of Palo Alto: the first battle of the Mexican–American War,distinctive first
+t6-cerro-gordo,6,A young engineer finds the way round,The Battle of Cerro Gordo (Mexican–American War),"The Battle of Cerro Gordo: a young engineer, Robert E. Lee, finds the way round",famous person
+t6-glorieta,6,The Gettysburg of the West,The Battle of Glorieta Pass (American Civil War),The Battle of Glorieta Pass: “the Gettysburg of the West”,famous epithet
+t6-pea-ridge,6,The Union saves Missouri,The Battle of Pea Ridge (American Civil War),,original's detail names Missouri (location)
+t6-big-hole,6,The Nez Perce are attacked at dawn,The Battle of the Big Hole (Nez Perce War),The Battle of the Big Hole: the Nez Perce are attacked at dawn,vivid act
+t6-adobe-walls,6,Buffalo hunters hold off a war party,The Second Battle of Adobe Walls (Red River War),The Second Battle of Adobe Walls: buffalo hunters hold off a war party,vivid act
+t6-chateauguay,6,French Canadians turn back an American invasion,The Battle of the Chateauguay (War of 1812),The Battle of the Chateauguay: French Canadians turn back an American invasion,distinctive outcome
+t6-seven-oaks,6,Fur traders fight beside the Red River,The Battle of Seven Oaks (Pemmican War),,original's detail is a location ('the Red River')
+t6-kings-mountain,6,Frontier militia destroy a Loyalist army,The Battle of Kings Mountain (American Revolutionary War),The Battle of Kings Mountain: frontier militia destroy a Loyalist army,distinctive outcome
+t6-monmouth,6,A battle on the hottest day,The Battle of Monmouth (American Revolutionary War),"The Battle of Monmouth, fought on the hottest day of the year",vivid detail
+t6-brandywine,6,Washington is outflanked in a creek valley,The Battle of Brandywine (American Revolutionary War),The Battle of Brandywine: Washington is outflanked in a creek valley,distinctive outcome
+t6-mixton,6,An indigenous rising in western Mexico,The Mixtón War,,original adds only a region ('western Mexico')
+t6-pantano-de-vargas,6,The British Legion charges in a swamp,The Battle of Vargas Swamp (Liberation Campaign of New Granada),The Battle of Vargas Swamp: the British Legion charges,distinctive people
+t6-lake-maracaibo,6,Independence is won on a lake,The Battle of Lake Maracaibo (Venezuelan War of Independence),The Battle of Lake Maracaibo seals Venezuelan independence,distinctive outcome
+t6-bombona,6,Bolívar’s costly victory in the southern Andes,The Battle of Bomboná (Bolívar’s Pasto campaign),The Battle of Bomboná: Bolívar’s costly victory,distinctive outcome; drops 'in the southern Andes' (region)
+t6-cancha-rayada,6,A night attack scatters San Martín’s army,The Second Battle of Cancha Rayada (Chilean War of Independence),The Second Battle of Cancha Rayada: a night attack scatters San Martín’s army,vivid act
+t6-cerro-cora,6,Paraguay’s dictator dies fighting,The Battle of Cerro Corá (Paraguayan War),The Battle of Cerro Corá: Francisco Solano López dies fighting,"famous outcome, with the dictator's name"
+t6-humaita,6,The river fortress of Paraguay falls,The siege of Humaitá (Paraguayan War),The siege of Humaitá: the great river fortress falls,distinctive detail
+t6-boqueron,6,The first battle of the Chaco War,The Battle of Boquerón (Chaco War),The Battle of Boquerón: the first battle of the Chaco War,distinctive first
+t6-crete-a-pierrot,6,The Haitians hold a small fort,The Battle of Crête-à-Pierrot (Haitian Revolution),The Battle of Crête-à-Pierrot: the Haitians hold a small fort,distinctive act
+t6-chavin,6,A temple with a labyrinth of stone galleries,The temple of Chavín de Huántar is built,"The temple of Chavín de Huántar, with its labyrinth of stone galleries, is built",vivid detail
+t6-kuelap,6,A walled city on a mountain ridge,The Chachapoyas build Kuélap,"The Chachapoyas build Kuélap, a walled city on a mountain ridge",vivid detail
+t6-el-mirador,6,The first great Maya city,The Maya city of El Mirador flourishes,"El Mirador, the first great Maya city, flourishes",distinctive first
+t6-rangiriri,6,The British storm a Waikato pā,The Battle of Rangiriri (Invasion of the Waikato),The Battle of Rangiriri: the British storm a Māori pā,distinctive act; 'Waikato' (region) as Māori
+t6-wau,6,Australians hold an airstrip in the highlands,The Battle of Wau (New Guinea campaign),The Battle of Wau: Australians hold an airstrip,distinctive act; drops 'in the highlands'
+t6-edsons-ridge,6,Marines hold a ridge above the airfield,The Battle of Edson’s Ridge (Guadalcanal campaign),,original is generic
+t6-kwajalein,6,The Marshall Islands are taken,The Battle of Kwajalein (Marshall Islands campaign),,original is generic
+t6-philippine-sea,6,The Great Marianas Turkey Shoot,The Battle of the Philippine Sea (the Marianas Turkey Shoot),The Battle of the Philippine Sea: the “Great Marianas Turkey Shoot”,famous nickname
+t6-hollandia,6,MacArthur leaps along New Guinea,The Battle of Hollandia (New Guinea campaign),The Battle of Hollandia: MacArthur’s great leap along the coast,famous person; drops 'New Guinea' (region)
+t6-kepaniwai,6,The waters of Maui run red,The Battle of Kepaniwai (Kamehameha conquers Maui),The Battle of Kepaniwai: Kamehameha conquers Maui and the waters run red,vivid detail
+t6-tulagi,6,Marines land on a small island harbour,The Battle of Tulagi and Gavutu–Tanambogo (Guadalcanal campaign),,original is generic
+t7-alcacer-quibir,7,The Battle of the Three Kings,The Battle of Alcácer Quibir (Battle of the Three Kings),,name-only text already holds the detail
+t7-mycale,7,The Greeks burn the Persian fleet ashore,The Battle of Mycale (Greco-Persian Wars),The Battle of Mycale: the Greeks burn the Persian fleet ashore,vivid act
+t7-arausio,7,Rome’s worst defeat since Cannae,The Battle of Arausio (Cimbrian War),The Battle of Arausio: Rome’s worst defeat since Cannae,distinctive superlative
+t7-frigidus,7,A wind decides the last battle of the old gods,The Battle of the Frigidus (Theodosius vs Eugenius),The Battle of the Frigidus: a wind decides the last battle of the old gods,vivid detail
+t7-nechtansmere,7,The Picts stop the Northumbrians,The Battle of Dun Nechtain (Picts vs Northumbrians),The Battle of Dun Nechtain: the Picts stop the Northumbrians,distinctive outcome
+t7-tinchebray,7,A king captures his own brother,The Battle of Tinchebray (Henry I vs Robert Curthose),The Battle of Tinchebray: Henry I captures his own brother,distinctive twist
+t7-lincoln-1217,7,The Fair of Lincoln,The Second Battle of Lincoln (First Barons’ War),The Second Battle of Lincoln: the “Fair of Lincoln”,famous nickname
+t7-otterburn,7,A battle fought by moonlight,The Battle of Otterburn (Percy vs Douglas),The Battle of Otterburn: Percy and Douglas fight by moonlight,vivid detail
+t7-st-albans,7,The first battle of the Wars of the Roses,The First Battle of St Albans (Wars of the Roses),The First Battle of St Albans opens the Wars of the Roses,distinctive first
+t7-stoke-field,7,The last battle of the Wars of the Roses,The Battle of Stoke Field (Wars of the Roses),The Battle of Stoke Field: the last battle of the Wars of the Roses,distinctive last
+t7-solway-moss,7,A Scottish army is routed in a bog,The Battle of Solway Moss (Anglo-Scottish Wars),The Battle of Solway Moss: a Scottish army is routed in a bog,vivid outcome
+t7-sheriffmuir,7,A Jacobite battle both sides claimed to have lost,The Battle of Sheriffmuir (Jacobite rising of 1715),The Battle of Sheriffmuir: a Jacobite battle both sides claimed to have won,distinctive outcome ('lost' corrected to 'won')
+t7-glenshiel,7,Spanish soldiers fight in the Highlands,The Battle of Glen Shiel (Jacobite rising of 1719),The Battle of Glen Shiel: Spanish soldiers fight for the Jacobites,distinctive people; drops 'in the Highlands' (region)
+t7-aughrim,7,The bloodiest battle in Irish history,The Battle of Aughrim (Williamite War in Ireland),The Battle of Aughrim: the bloodiest battle in Irish history,distinctive superlative
+t7-yellow-ford,7,Hugh O’Neill’s greatest victory,The Battle of the Yellow Ford (Nine Years’ War),The Battle of the Yellow Ford: Hugh O’Neill’s greatest victory,famous person
+t7-toro,7,Ferdinand and Isabella secure their crown,The Battle of Toro (War of the Castilian Succession),The Battle of Toro: Ferdinand and Isabella secure their crown,famous people
+t7-alarcos,7,The Almohads crush Castile,The Battle of Alarcos (Reconquista),The Battle of Alarcos: the Almohads crush Castile,distinctive outcome
+t7-campaldino,7,A young Dante fights in the cavalry,The Battle of Campaldino (Guelphs vs Ghibellines),The Battle of Campaldino: a young Dante fights in the cavalry,famous person
+t7-custoza,7,Austria beats a larger Italian army,The Battle of Custoza (Third Italian War of Independence),The Battle of Custoza: Austria beats a larger Italian army,distinctive outcome
+t7-maritsa,7,The Ottomans destroy a Serbian army,The Battle of Maritsa (Ottomans vs the Serbian kings),,name-only text already holds the detail
+t7-slankamen,7,An Ottoman grand vizier dies on the Danube,The Battle of Slankamen (Great Turkish War),The Battle of Slankamen: an Ottoman grand vizier dies in battle,distinctive outcome; drops 'on the Danube' (location)
+t7-khotyn,7,Jan Sobieski storms an Ottoman camp,The Battle of Khotyn (Jan Sobieski vs the Ottomans),The Battle of Khotyn: Jan Sobieski storms an Ottoman camp,famous person
+t7-kagul,7,Rumyantsev routs a vast Ottoman army,The Battle of Kagul (Russo-Turkish War),The Battle of Kagul: Rumyantsev routs a vast Ottoman army,famous person
+t7-hemmingstedt,7,Peasants flood a king’s army,The Battle of Hemmingstedt (Dithmarschen vs Denmark),The Battle of Hemmingstedt: peasants flood a Danish king’s army,vivid act
+t7-worringen,7,A city wins freedom from its archbishop,The Battle of Worringen (War of the Limburg Succession),The Battle of Worringen: a city wins freedom from its archbishop,distinctive outcome
+t7-fehrbellin,7,Brandenburg beats the Swedes,The Battle of Fehrbellin (Scanian War),The Battle of Fehrbellin: Brandenburg beats the Swedes,distinctive outcome
+t7-kolin,7,Frederick the Great’s first defeat,The Battle of Kolín (Seven Years’ War),The Battle of Kolín: Frederick the Great’s first defeat,distinctive first
+t7-lewis-chessmen,7,Norse chess pieces are buried on a Hebridean island,The Lewis chessmen are buried,"The Lewis chessmen, Norse chess pieces, are buried",distinctive detail; drops 'on a Hebridean island' (location)
+t7-oseberg,7,Two women are buried in a Viking ship,The Oseberg ship burial,The Oseberg ship burial: two women are buried in a Viking ship,vivid detail
+t7-tollund,7,A man is laid in a bog with a noose round his neck,Tollund Man is laid in a bog,Tollund Man is laid in a bog with a noose round his neck,vivid detail
+t7-hwangsanbeol,7,Baekje’s last stand,The Battle of Hwangsanbeol (Baekje vs Silla),The Battle of Hwangsanbeol: Baekje’s last stand,vivid outcome
+t7-gwiju,7,Goryeo destroys a Khitan army,The Battle of Gwiju (Goryeo–Khitan War),The Battle of Gwiju: Goryeo destroys a Khitan army,distinctive outcome
+t7-yalu-1894,7,Japan’s new navy beats China’s Beiyang Fleet,The Battle of the Yalu River (First Sino-Japanese War),The Battle of the Yalu River: Japan’s new navy beats China’s Beiyang Fleet,distinctive outcome
+t7-weihaiwei,7,China’s last fleet surrenders,The Battle of Weihaiwei (First Sino-Japanese War),The Battle of Weihaiwei: China’s last fleet surrenders,distinctive outcome
+t7-shizugatake,7,The Seven Spears,The Battle of Shizugatake (Hideyoshi vs Shibata Katsuie),The Battle of Shizugatake: Hideyoshi’s Seven Spears,famous nickname
+t7-odawara,7,The last clan to defy Hideyoshi surrenders,The siege of Odawara (Hideyoshi vs the Hōjō),The siege of Odawara: the last clan to defy Hideyoshi surrenders,distinctive outcome
+t7-yashima,7,An archer shoots a fan from a boat,The Battle of Yashima (Genpei War),The Battle of Yashima: an archer shoots a fan from a boat,famous act
+t7-tabaruzaka,7,Conscripts fight samurai in the rain,The Battle of Tabaruzaka (Satsuma Rebellion),The Battle of Tabaruzaka: conscripts fight samurai in the rain,vivid detail
+t7-hulao,7,Li Shimin wins two wars in one battle,The Battle of Hulao (Li Shimin vs Dou Jiande),The Battle of Hulao: Li Shimin wins two wars in one battle,distinctive outcome
+t7-caishi,7,Paddle-wheel warships stop the Jin,The Battle of Caishi (Jin–Song wars),The Battle of Caishi: paddle-wheel warships stop the Jin,vivid detail
+t7-diaoyu,7,A Mongol Great Khan dies besieging a fortress,The siege of Diaoyucheng (death of Möngke Khan),The siege of Diaoyucheng: the Great Khan Möngke dies before its walls,distinctive outcome
+t7-my-son,7,The Cham kings’ holy valley of temples,Champa’s kings build temples at Mỹ Sơn,Champa’s kings build a holy valley of temples at Mỹ Sơn,distinctive detail
+t7-oc-eo,7,A Mekong port trades with Rome,"Óc Eo, the port of Funan, trades with Rome",,name-only text already holds the detail
+t7-kedukan-bukit,7,The earliest record of Srivijaya,The Kedukan Bukit inscription is carved (Srivijaya),"The Kedukan Bukit inscription, the earliest record of Srivijaya",distinctive first
+t7-ramkhamhaeng,7,An inscription in a new Thai script,The Ram Khamhaeng inscription is carved,The Ram Khamhaeng inscription is carved in a new Thai script,distinctive detail
+t7-chausa,7,Sher Shah Suri routs Humayun,The Battle of Chausa (Sher Shah Suri vs Humayun),,name-only text already holds the detail
+t7-kannauj,7,Humayun loses his empire,The Battle of Kannauj (Sher Shah Suri vs Humayun),The Battle of Kannauj: Humayun loses his empire to Sher Shah Suri,distinctive outcome
+t7-porto-novo,7,Eyre Coote beats Hyder Ali,The Battle of Porto Novo (Second Anglo-Mysore War),The Battle of Porto Novo: Eyre Coote beats Hyder Ali,famous people
+t7-laswari,7,Lord Lake breaks the Maratha army of the north,The Battle of Laswari (Second Anglo-Maratha War),The Battle of Laswari: Lord Lake breaks the Maratha army of the north,famous person
+t7-ferozeshah,7,A two-day battle in the Punjab,The Battle of Ferozeshah (First Anglo-Sikh War),,original adds only a region ('the Punjab')
+t7-gujrat-1849,7,The Sikh Empire falls,The Battle of Gujrat (Second Anglo-Sikh War),The Battle of Gujrat: the Sikh Empire falls,distinctive outcome
+t7-danture,7,The Kandyans destroy a Portuguese army,The Campaign of Danture (Kandy vs the Portuguese),The Campaign of Danture: the Kandyans destroy a Portuguese army,distinctive outcome
+t7-nalapani,7,Gurkhas hold a hill fort,The Battle of Nalapani (Anglo-Nepalese War),The Battle of Nalapani: Gurkhas hold a hill fort,distinctive people
+t7-gulnabad,7,Afghans defeat the Safavid army,The Battle of Gulnabad (Hotaki Afghans vs the Safavids),,name-only text already holds the detail
+t7-uhud,7,Muhammad’s followers are beaten below a mountain,The Battle of Uhud (Muslims vs the Quraysh),The Battle of Uhud: Muhammad’s followers are beaten below the mountain,distinctive outcome
+t7-ajnadayn,7,The Arabs’ first great victory over Byzantium,The Battle of Ajnadayn (Muslim conquest of the Levant),The Battle of Ajnadayn: the Arabs’ first great victory over Byzantium,distinctive first
+t7-harran,7,The crusaders’ first great defeat,The Battle of Harran (Crusaders vs Seljuks),The Battle of Harran: the crusaders’ first great defeat,distinctive first
+t7-myriokephalon,7,A Byzantine emperor is ambushed in a pass,The Battle of Myriokephalon (Manuel I vs the Seljuks),The Battle of Myriokephalon: Manuel I is ambushed in a mountain pass,"vivid act, with the emperor's name"
+t7-nezib,7,An Egyptian army beats the Ottomans,The Battle of Nezib (Egyptian–Ottoman War),The Battle of Nezib: an Egyptian army beats the Ottomans,distinctive outcome
+t7-avarayr,7,Armenians fight for their faith,The Battle of Avarayr (Vardan Mamikonian),The Battle of Avarayr: Vardan Mamikonian’s Armenians fight for their faith,distinctive cause
+t7-parwan,7,A Khwarazmian prince beats a Mongol army,The Battle of Parwan (Jalal al-Din vs the Mongols),,name-only text already holds the detail
+t7-indus-1221,7,A prince leaps his horse into a river to escape Genghis Khan,The Battle of the Indus (Jalal al-Din vs Genghis Khan),The Battle of the Indus: Jalal al-Din leaps into the river to flee Genghis Khan,famous act
+t7-ad-decimum,7,Belisarius defeats the Vandals at the tenth milestone,The Battle of Ad Decimum (Vandalic War),The Battle of Ad Decimum: Belisarius defeats the Vandals at the tenth milestone,distinctive detail
+t7-ruspina,7,Caesar is nearly beaten in Africa,The Battle of Ruspina (Caesar’s Civil War),The Battle of Ruspina: Caesar is nearly beaten,distinctive outcome; drops 'in Africa' (region)
+t7-tetuan,7,Spain takes a Moroccan city,The Battle of Tétouan (Hispano-Moroccan War),,original adds only a country ('Moroccan city')
+t7-ginnis,7,The last battle fought in red coats,The Battle of Ginnis (Mahdist War),The Battle of Ginnis: the last battle fought in red coats,distinctive last
+t7-el-teb,7,British troops beat Osman Digna near the Red Sea,The Second Battle of El Teb (Mahdist War),The Second Battle of El Teb: British troops beat Osman Digna,famous person; drops 'near the Red Sea' (location)
+t7-toski,7,A Mahdist invasion of Egypt is stopped,The Battle of Toski (Mahdist War),The Battle of Toski: the Mahdist invasion is stopped,distinctive outcome; drops 'of Egypt' (country)
+t7-coatit,7,Italy beats a Tigrayan army,The Battle of Coatit (First Italo-Ethiopian War),The Battle of Coatit: Italy beats a Tigrayan army,distinctive outcome
+t7-segale,7,The father of a deposed emperor is defeated,The Battle of Segale (Negus Mikael vs Ras Tafari),"The Battle of Segale: Negus Mikael, father of a deposed emperor, is defeated",distinctive person
+t7-embabo,7,Shewa wins the south of Ethiopia,The Battle of Embabo (Menelik of Shewa vs Gojjam),,original's detail names Ethiopia (location)
+t7-gallabat,7,An Ethiopian emperor dies fighting the Mahdists,The Battle of Gallabat (Yohannes IV vs the Mahdists),The Battle of Gallabat: Yohannes IV dies fighting the Mahdists,"distinctive outcome, with the emperor's name"
+t7-kambula,7,The turning point of the Zulu War,The Battle of Kambula (Anglo-Zulu War),The Battle of Kambula: the turning point of the Zulu War,distinctive outcome
+t7-gingindlovu,7,A British column marches to relieve Eshowe,The Battle of Gingindlovu (Anglo-Zulu War),,original's detail names Eshowe (location)
+t7-ndondakusuka,7,Cetshwayo wins the Zulu succession,The Battle of Ndondakusuka (Cetshwayo vs Mbuyazi),The Battle of Ndondakusuka: Cetshwayo wins the Zulu succession,distinctive outcome
+t7-katamanso,7,The Asante are defeated near the coast,"The Battle of Katamanso (Asante vs the British, Danes and Ga)",,original adds only a location ('near the coast')
+t7-blombos,7,Someone engraves a piece of ochre,The Blombos Cave ochre is engraved,,name-only text already holds the detail
+t7-apollo-11-cave,7,Animals are painted on slabs of stone,The Apollo 11 Cave stones are painted,,name-only text already holds the detail
+t7-tassili,7,Rock painters record a green Sahara,The rock art of Tassili n’Ajjer is painted,The rock art of Tassili n’Ajjer records a green desert,vivid detail; 'Sahara' (region) as 'desert'
+t7-nok,7,Terracotta heads are fired in central Nigeria,The Nok culture fires its terracotta heads,,name-only text already holds the detail
+t7-djenne-djenno,7,One of the oldest cities south of the Sahara,The town of Djenné-Djenno is founded,,original's detail rests on 'south of the Sahara' (region)
+t7-kerma,7,A mud-brick temple towers over Nubia,The Western Deffufa rises at Kerma,"The Western Deffufa, a towering mud-brick temple, rises at Kerma",vivid detail; drops 'Nubia' (region)
+t7-engaruka,7,Farmers terrace the foot of the Rift Valley wall,Farmers build the stone terraces of Engaruka,,original's detail is a region ('the Rift Valley')
+t7-thulamela,7,A stone-walled hilltop town in the far north,The hilltop town of Thulamela flourishes,,original adds only a location ('in the far north')
+t7-oriskany,7,An ambush in a ravine,The Battle of Oriskany (Saratoga campaign),The Battle of Oriskany: an ambush in a ravine,vivid detail
+t7-guilford,7,Cornwallis wins a battle and loses a campaign,The Battle of Guilford Court House (American Revolutionary War),The Battle of Guilford Court House: a victory that costs Cornwallis his campaign,distinctive twist
+t7-blue-licks,7,Daniel Boone’s son dies in an ambush,The Battle of Blue Licks (American Revolutionary War),The Battle of Blue Licks: Daniel Boone’s son dies in an ambush,famous person
+t7-st-clair,7,The worst defeat of the US Army by Native Americans,St. Clair’s defeat (Northwest Indian War),St. Clair’s defeat: the US Army’s worst defeat by Native Americans,distinctive superlative
+t7-frenchtown,7,“Remember the Raisin!”,The Battle of Frenchtown (War of 1812),The Battle of Frenchtown: “Remember the Raisin!”,famous slogan
+t7-chippawa,7,American regulars stand firm,The Battle of Chippawa (War of 1812),The Battle of Chippawa: American regulars stand firm,distinctive act
+t7-plattsburgh,7,A lake battle ends a British invasion,The Battle of Plattsburgh (War of 1812),The Battle of Plattsburgh: a lake battle ends a British invasion,distinctive outcome
+t7-crysler,7,A small force saves Montreal,The Battle of Crysler’s Farm (War of 1812),,original's detail names Montreal (location)
+t7-stoney-creek,7,A night attack on an American camp,The Battle of Stoney Creek (War of 1812),The Battle of Stoney Creek: a night attack on an American camp,vivid act
+t7-palo-duro,7,The army destroys a hidden canyon camp,The Battle of Palo Duro Canyon (Red River War),The Battle of Palo Duro Canyon: the army destroys a hidden camp,vivid act
+t7-beecher-island,7,Scouts hold a sandbar for nine days,The Battle of Beecher Island (American Indian Wars),The Battle of Beecher Island: scouts hold a sandbar for nine days,vivid detail
+t7-serpent-mound,7,A great earthwork serpent,The Serpent Mound is built,,name-only text already holds the detail
+t7-poverty-point,7,Huge earthen rings in the Mississippi valley,The earthworks of Poverty Point are built,The huge earthen rings of Poverty Point are built,vivid detail; drops 'the Mississippi valley' (region)
+t7-huamachuco,7,Peru’s last stand in the War of the Pacific,The Battle of Huamachuco (War of the Pacific),The Battle of Huamachuco: Peru’s last stand in the War of the Pacific,distinctive last
+t7-tarapaca,7,Peru’s last victory of the War of the Pacific,The Battle of Tarapacá (War of the Pacific),The Battle of Tarapacá: Peru’s last victory of the War of the Pacific,distinctive last
+t7-ituzaingo,7,The largest battle of the Cisplatine War,The Battle of Ituzaingó (Cisplatine War),The Battle of Ituzaingó: the largest battle of the Cisplatine War,distinctive superlative
+t7-las-piedras,7,Artigas wins Uruguay’s first victory,The Battle of Las Piedras (Artigas vs the Spanish royalists),The Battle of Las Piedras: Artigas wins Uruguay’s first victory,distinctive first
+t7-tarqui,7,Gran Colombia beats Peru,The Battle of Tarqui (Gran Colombia–Peru War),,name-only text already holds the detail
+t7-acosta-nu,7,Children fight in Paraguay’s last battles,The Battle of Acosta Ñu (Paraguayan War),The Battle of Acosta Ñu: children fight in Paraguay’s last battles,vivid detail
+t7-jenipapo,7,Cowboys fight for Brazil’s independence,The Battle of Jenipapo (Brazilian War of Independence),The Battle of Jenipapo: cowboys fight for Brazil’s independence,vivid people
+t7-mal-tiempo,7,Cuban horsemen charge with machetes,The Battle of Mal Tiempo (Cuban War of Independence),The Battle of Mal Tiempo: Cuban horsemen charge with machetes,vivid act
+t7-st-georges-caye,7,Baymen beat off a Spanish fleet,The Battle of St. George’s Caye (Baymen vs Spain),The Battle of St. George’s Caye: Baymen beat off a Spanish fleet,distinctive people
+t7-cuautla,7,Morelos holds out in a besieged town,The siege of Cuautla (Mexican War of Independence),The siege of Cuautla: Morelos holds out,famous person
+t7-monte-de-las-cruces,7,Hidalgo’s army wins in the mountains,The Battle of Monte de las Cruces (Mexican War of Independence),The Battle of Monte de las Cruces: Hidalgo’s army wins in the mountains,famous person
+t7-sipan,7,A Moche lord is buried in gold,The Lord of Sipán is buried,The Moche Lord of Sipán is buried in gold,vivid detail
+t7-chankillo,7,A solar observatory of thirteen towers,The solar observatory of Chankillo is built,"The solar observatory of Chankillo, with its thirteen towers, is built",distinctive detail
+t7-joya-de-ceren,7,An ash fall buries a Maya village,Volcanic ash buries Joya de Cerén,Volcanic ash buries the Maya village of Joya de Cerén,distinctive detail
+t7-san-lorenzo,7,The Olmecs carve their colossal heads,The Olmecs carve colossal heads at San Lorenzo,,name-only text already holds the detail
+t7-la-venta,7,An Olmec ceremonial centre rises in the swamps,The Olmec centre of La Venta rises,The Olmec ceremonial centre of La Venta rises in the swamps,vivid detail
+t7-ohaeawai,7,A Māori pā defeats a British assault,The Battle of Ōhaeawai (Flagstaff War),The Battle of Ōhaeawai: a Māori pā defeats a British assault,distinctive outcome
+t7-boulcott,7,A dawn attack on a farm stockade,The Battle of Boulcott’s Farm (Hutt Valley campaign),The Battle of Boulcott’s Farm: a dawn attack on a stockade,vivid act
+t7-shaggy-ridge,7,A knife-edge ridge in New Guinea,The Battle of Shaggy Ridge (Finisterre Range campaign),,original's detail is a location ('in New Guinea')
+t7-sattelberg,7,Australians take a mountain mission,The Battle of Sattelberg (Huon Peninsula campaign),The Battle of Sattelberg: Australians take a mountain mission,distinctive detail
+t7-eniwetok,7,An atoll falls in a week,The Battle of Eniwetok (Marshall Islands campaign),The Battle of Eniwetok: an atoll falls in a week,distinctive outcome
+t7-makin,7,Marines raid a Pacific atoll,The Makin Island raid (Carlson’s Raiders),,name-only text already holds the detail
+t7-lake-mungo,7,The oldest known burials in Australia,Mungo Lady and Mungo Man are buried,,original's detail rests on 'in Australia' (country)
+t7-taputapuatea,7,The great marae of Polynesian voyagers,The marae of Taputapuātea is built,"Taputapuātea, the great marae of Polynesian voyagers, is built",distinctive people

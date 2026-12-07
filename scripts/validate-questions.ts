@@ -7,6 +7,10 @@
  * Checks:
  *   - schema and types of every field, ids are kebab-case and unique
  *   - no duplicate events (ignoring case/punctuation) or near-identical spots
+ *   - event text a player can identify: it doesn't start with a quotation
+ *     mark, and it has a proper noun (a capitalised word after the first);
+ *     exceptions are listed, each with a reason, in
+ *     data/event-text-allowlist.json (see scripts/lib/event-text.ts)
  *   - lat/lng in range
  *   - each point is on land, or within 50 km of a coast, using the same
  *     Natural Earth data the game draws (detail tiles where available),
@@ -41,12 +45,15 @@ import { addDays, daysBetween, londonDateKey, LAUNCH_DATE } from '../src/game/da
 import { scheduleEnd, type Schedule } from '../src/game/schedule.ts';
 import { TIERS, type Question } from '../src/game/types.ts';
 import { summaryUrl } from '../src/game/wikipedia.ts';
+import { EVENT_TEXT_CHECKS, type EventTextAllowlist, type EventTextCheck } from './lib/event-text.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const QUESTIONS = process.argv[2] ? resolve(process.argv[2]) : resolve(ROOT, 'src/data/questions.json');
+const BANK = resolve(ROOT, 'src/data/questions.json');
+const QUESTIONS = process.argv[2] ? resolve(process.argv[2]) : BANK;
 const GLOBE = resolve(ROOT, 'src/data/globe.topo.json');
 const COUNTRIES = resolve(ROOT, 'src/data/countries.topo.json');
 const SCHEDULE = resolve(ROOT, 'src/data/schedule.json');
+const EVENT_ALLOWLIST = resolve(ROOT, 'data/event-text-allowlist.json');
 /** Warn when the schedule runs out within this many days; fail within SCHEDULE_FAIL_DAYS. */
 const SCHEDULE_WARN_DAYS = 90;
 const SCHEDULE_FAIL_DAYS = 14;
@@ -189,6 +196,9 @@ const topicIds = existsSync(READING_TOPICS)
   : null;
 const seenIds = new Map<string, number>();
 const seenEvents = new Map<string, string>();
+/** Questions whose event text may fail a check, each with its reason. */
+const eventAllowlist = JSON.parse(readFileSync(EVENT_ALLOWLIST, 'utf8')) as EventTextAllowlist;
+const eventChecks = Object.keys(EVENT_TEXT_CHECKS) as EventTextCheck[];
 
 questions.forEach((q, index) => {
   const id = isStr(q?.id) ? q.id : `#${index}`;
@@ -208,6 +218,11 @@ questions.forEach((q, index) => {
     const key = normEvent(q.event);
     if (seenEvents.has(key)) err(id, `duplicate event (same as ${seenEvents.get(key)})`);
     seenEvents.set(key, id);
+    for (const check of eventChecks) {
+      if (EVENT_TEXT_CHECKS[check].fails(q.event) && !eventAllowlist[check]?.[q.id]) {
+        err(id, `${EVENT_TEXT_CHECKS[check].message} (or list it under "${check}" in data/event-text-allowlist.json with a reason)`);
+      }
+    }
   }
 
   if (!TIERS.includes(q.tier)) err(id, `tier must be an integer 1–7 (got ${JSON.stringify(q.tier)})`);
@@ -256,6 +271,26 @@ questions.forEach((q, index) => {
     for (const t of q.topics) if (topicIds && !topicIds.has(t)) err(id, `unknown topic "${t}" (see data/reading/topics.json)`);
   }
 });
+
+// The event-text allowlist: a one-line reason each and, for the bank itself, known ids and no entry left over.
+const ALLOWLIST_NAME = 'event-text-allowlist';
+let allowlisted = 0;
+for (const [check, entries] of Object.entries(eventAllowlist)) {
+  if (!eventChecks.includes(check as EventTextCheck)) {
+    err(ALLOWLIST_NAME, `unknown check "${check}" (known: ${eventChecks.join(', ')})`);
+    continue;
+  }
+  for (const [qid, reason] of Object.entries(entries ?? {})) {
+    allowlisted++;
+    const q = questions.find((x) => x?.id === qid);
+    if (!isStr(reason) || /\n/.test(reason)) err(ALLOWLIST_NAME, `${check}.${qid} needs a one-line reason`);
+    if (QUESTIONS !== BANK) continue;
+    if (!q) err(ALLOWLIST_NAME, `${check}.${qid}: no question has this id`);
+    else if (isStr(q.event) && !EVENT_TEXT_CHECKS[check as EventTextCheck].fails(q.event)) {
+      warn(ALLOWLIST_NAME, `${check}.${qid} isn't needed any more ("${q.event}" passes); remove it`);
+    }
+  }
+}
 
 // Near-identical locations usually mean a copy-paste slip.
 for (let i = 0; i < questions.length; i++) {
@@ -354,6 +389,7 @@ table('Region', region);
 table('Era', (q) => era(q.year));
 console.log(`\nAt sea: ${atSea} (${farOut} more than ${COAST_KM} km from a coast); no same-country floor`);
 console.log(`Schedule: ${schedule.days.length} days, ${schedule.start} to ${scheduleEnd(schedule)}`);
+console.log(`Event text: ${allowlisted} allowed exception(s) to the checks, in data/event-text-allowlist.json`);
 if (overridden.length) console.log(`Country given by hand (island too small for the outlines): ${overridden.join(', ')}`);
 // "Read more" holds back an article shared with a question still to play that day.
 const bySource = new Map<string, string[]>();
