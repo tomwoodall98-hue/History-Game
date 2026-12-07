@@ -60,6 +60,7 @@ npm run dev          # http://localhost:5173
 | `npm run simulate:scoring` | Expected scores for good, average and poor players (see below) |
 | `npm run build:geodata`    | Rebuild the globe's map data from Natural Earth (rarely needed) |
 | `npm run build:countries`  | Rebuild the scoring-only country outlines (rarely needed)      |
+| `npm run build:mountains`  | Re-place the mountain ranges' peaks (then run build:decorations) |
 | `npm run build:decorations` | Re-place the map decorations (after changing their data)      |
 | `npm run schedule:extend`  | Append days to the frozen puzzle schedule                      |
 
@@ -618,8 +619,12 @@ src/map/fastOrtho.ts          the fast orthographic projector used for drawing
 src/map/globeMath.ts          tap vs drag, screen → lng/lat, rotation, view fitting
 src/map/ornaments.ts          compass rose, cartouche, guess mark, wax seal
 src/map/texture.ts            parchment grain, fibres, foxing and stains (SVG filters)
+scripts/build-mountains.ts    Natural Earth ranges + hand-drawn ones → src/data/mountains.json
 scripts/build-decorations.ts  Natural Earth regions + data/decorations/ → src/data/decorations.json
+scripts/lib/sphere.ts         point-in-polygon and distance indexes the two builds share
 src/map/glyphs.ts             hand-sketched decoration glyphs and their sprite atlas
+src/map/mountains.ts          mountain peak levels of detail and file format
+src/map/mountainLayer.ts      draws the mountain ranges on the globe
 src/map/decorations.ts        decoration placement rules and file format
 src/map/decorLayer.ts         draws the decorations on the globe
 ```
@@ -664,26 +669,50 @@ src/map/decorLayer.ts         draws the decorations on the globe
   `glyphs.html` (built, but never linked from the game) is a specimen sheet of
   every glyph: `npm run dev` and open `/glyphs.html`, or add `/glyphs.html` to
   a deploy preview's address.
-  - *Placement* is worked out once, at build time, by
-    `scripts/build-decorations.ts` and committed. Mountains and deserts come
-    from Natural Earth's 1:50m geography regions (the "Range/mtn" and "Desert"
-    classes). Natural Earth has no forests, so `data/decorations/forests.json`
-    holds rough hand-drawn outlines of the major present-day ones, and
+  - *Mountains* are a layer of their own, drawn the Victorian way: each range
+    is a row of overlapping profile peaks ("molehills") along its spine, with
+    smaller, fainter peaks filling out its width. `scripts/build-mountains.ts`
+    works out each range's spine (a simplified medial axis, from a distance
+    transform of the range's outline less sea and lakes, with branches into
+    long side arms) and places peaks along it in seven levels of detail, from
+    a few principal summits (at least four to a major range, so even the
+    Pyrenees read as a chain on a whole globe) down to one every 0.3°, with
+    filler peaks across the range from the third level. The ranges are
+    Natural Earth's 1:50m "Range/mtn" regions, plus rough hand-drawn outlines
+    in `data/decorations/mountains-hand-drawn.json` of major ranges it leaves
+    out (the Taurus, Hengduan, Transhimalaya, Sulaiman and Japanese Alps).
+    The outlines used and their spines are written to
+    `data/decorations/mountain-ranges.json` for the tests and the other
+    decorations. `npm test` checks every peak is in a range, on land, and that
+    the Alps, Pyrenees, Carpathians, Himalaya, Andes and Rockies read as
+    unbroken chains at the zooms that matter.
+  - *Other decorations* are placed once, at build time, by
+    `scripts/build-decorations.ts` and committed. Deserts come from Natural
+    Earth's 1:50m geography regions (the "Desert" class). Natural Earth has no
+    forests, so `data/decorations/forests.json` holds rough hand-drawn
+    outlines of the major present-day ones, and
     `data/decorations/sea-routes.json` the old sailing routes the ships keep
     to, never within 200 km of a coast. Ripples gather in patches of open
     ocean. Glyphs are scattered by deterministic Poisson-disc sampling on the
     sphere in seven levels of detail, each twice as dense as the last, so no
-    two glyphs shown together ever overlap. `npm test` checks every glyph is
-    on land or at sea as it should be.
+    two glyphs shown together ever overlap; forests and deserts keep off the
+    mountain ranges. Small deserts are topped up to three glyphs at the level
+    shown once their continent fills the screen, a little closer together
+    within the desert. `npm test` checks every glyph is on land or at sea as
+    it should be.
   - *Drawing.* Every glyph is baked once into a sprite atlas at load, then
     drawn as one image through the projection's local east and north axes at
     its point: it points north and foreshortens towards the rim, printed on
     the sphere. A level of detail fades in once its spacing on screen leaves
-    room for its glyphs. They sit under the rivers, coastlines, markers and
+    room for its glyphs (for mountain peaks, once they are about half a
+    glyph apart, so they overlap). Mountains are drawn over the other
+    decorations, back to front (north to south), so each peak's foot covers
+    the one behind. They all sit under the rivers, coastlines, markers and
     route, and never take a tap. While the globe moves, fading levels are
-    left out; with the CPU slowed 4× on a phone they add about 1 ms to a
-    moving frame. Their placements (41 KB gzipped) are fetched after the
-    globe is up, and not at all while they are turned off.
+    left out; with the CPU slowed 4× on a phone they add a few ms to a
+    moving frame. Their placements (35 KB gzipped, and 73 KB for the
+    mountains) are fetched after the globe is up, and not at all while they
+    are turned off.
 - **No text on the globe.** The only lettering is the title in the cartouche.
 
 ## Accessibility

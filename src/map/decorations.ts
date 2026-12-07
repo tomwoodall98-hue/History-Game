@@ -1,6 +1,7 @@
 /**
  * Map decorations: where the hand-sketched glyphs (glyphs.ts) sit on the
- * globe. Placement is worked out at build time by
+ * globe, all but the mountains (which have a layer of their own:
+ * mountains.ts). Placement is worked out at build time by
  * scripts/build-decorations.ts and committed as src/data/decorations.json;
  * this module holds the rules both sides share and decodes the file.
  *
@@ -16,18 +17,20 @@
  */
 import type { GlyphKind } from './glyphs';
 
+/** The glyph kinds placed here: every kind but the mountains. */
+export type DecorationKind = Exclude<GlyphKind, 'mountain'>;
+
 /** Glyph kinds in the order the data file numbers them. */
-export const DECORATION_KINDS: readonly GlyphKind[] = ['mountain', 'desert', 'conifer', 'broadleaf', 'palm', 'ripple', 'ship', 'serpent', 'whale'];
+export const DECORATION_KINDS: readonly DecorationKind[] = ['desert', 'conifer', 'broadleaf', 'palm', 'ripple', 'ship', 'serpent', 'whale'];
 
 /** Kinds drawn on land; every other kind is drawn at sea. */
-export const LAND_KINDS: ReadonlySet<GlyphKind> = new Set<GlyphKind>(['mountain', 'desert', 'conifer', 'broadleaf', 'palm']);
+export const LAND_KINDS: ReadonlySet<DecorationKind> = new Set<DecorationKind>(['desert', 'conifer', 'broadleaf', 'palm']);
 
 /** Spacing of each level, in degrees of arc (8° is about 890 km): each is √2 closer than the last, twice as dense. */
 export const LEVEL_DEG: readonly number[] = [8, 5.66, 4, 2.83, 2, 1.41, 1];
 
 /** How much room each kind keeps around itself, as a multiple of its level's spacing (roughly its width). */
-export const SPACING: Readonly<Record<GlyphKind, number>> = {
-  mountain: 1.25,
+export const SPACING: Readonly<Record<DecorationKind, number>> = {
   desert: 1.1,
   conifer: 0.85,
   broadleaf: 0.9,
@@ -41,15 +44,29 @@ export const SPACING: Readonly<Record<GlyphKind, number>> = {
 /** Ships keep at least this far from any coast, km. */
 export const SHIP_COAST_KM = 200;
 
-/** The minimum distance (degrees) two glyphs keep apart. */
-export function minSeparationDeg(a: GlyphKind, levelA: number, b: GlyphKind, levelB: number): number {
-  return LEVEL_DEG[Math.max(levelA, levelB)] * ((SPACING[a] + SPACING[b]) / 2);
+/**
+ * Small deserts would otherwise show only a glyph or two, or none, until the
+ * view is zoomed well past their continent: they are topped up to
+ * DESERT_MIN_SHOWN glyphs at DESERT_TOPUP_LEVEL (in full once a continent
+ * fills a desktop screen), and two desert glyphs within one desert may then
+ * stand this much closer than their spacing (overlapping a little).
+ */
+export const DESERT_TOPUP_LEVEL = 3;
+export const DESERT_MIN_SHOWN = 3;
+export const DESERT_INNER_SPACING = 0.65;
+
+/**
+ * The minimum distance (degrees) two glyphs keep apart; `sameDesert` for two
+ * desert glyphs in one desert, which may be closer (DESERT_INNER_SPACING).
+ */
+export function minSeparationDeg(a: DecorationKind, levelA: number, b: DecorationKind, levelB: number, sameDesert = false): number {
+  return LEVEL_DEG[Math.max(levelA, levelB)] * ((SPACING[a] + SPACING[b]) / 2) * (sameDesert ? DESERT_INNER_SPACING : 1);
 }
 
 export interface Decoration {
   lat: number;
   lng: number;
-  kind: GlyphKind;
+  kind: DecorationKind;
   variant: number;
   level: number;
   /** Size relative to the glyph's natural size. */
@@ -89,7 +106,7 @@ export function encodeDecorations(list: Decoration[], about: string): Decoration
 }
 
 export function decodeDecorations(file: DecorationFile): Decoration[] {
-  const kinds = file.kinds as GlyphKind[];
+  const kinds = file.kinds as DecorationKind[];
   return file.lat.map((lat, i) => ({
     lat: lat / 100,
     lng: file.lng[i] / 100,

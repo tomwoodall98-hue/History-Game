@@ -28,15 +28,15 @@ const SIZE_EXPONENT = 0.6;
 const MIN_SIZE = 0.6;
 const MAX_SIZE = 1.15;
 /** A level fades in as its spacing grows from 1× to this many times what it needs. */
-const FADE_SPAN = 1.3;
+export const FADE_SPAN = 1.3;
 /** Depth below which a glyph is not drawn, and above which it is fully inked. */
 const DEPTH_CULL = 0.06;
 const DEPTH_FULL = 0.25;
 /** Overall strength of the decoration ink, so it sits beneath the coastlines. */
-const INK_ALPHA = 0.92;
+export const INK_ALPHA = 0.92;
 
 const RAD = Math.PI / 180;
-const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 export interface Lod {
   /** Size of the glyphs relative to their natural size. */
@@ -62,54 +62,88 @@ export function levelOfDetail(R: number): Lod {
   return { size, alpha };
 }
 
-interface Item {
-  glyph: GlyphSpec;
-  id: string;
-  level: number;
-  scale: number;
-  /** The point, its local east and its local north, as unit vectors. */
+/** A point on the sphere with its local east and north, as unit vectors. */
+export interface Anchor {
   p: [number, number, number];
   e: [number, number, number];
   n: [number, number, number];
 }
 
+export function anchorAt(latDeg: number, lngDeg: number): Anchor {
+  // Keep clear of the poles, where east is undefined.
+  const lat = Math.max(-89.5, Math.min(89.5, latDeg)) * RAD;
+  const lng = lngDeg * RAD;
+  const cl = Math.cos(lng);
+  const sl = Math.sin(lng);
+  const cp = Math.cos(lat);
+  const sp = Math.sin(lat);
+  return { p: [cp * cl, cp * sl, sp], e: [-sl, cl, 0], n: [-sp * cl, -sp * sl, cp] };
+}
+
+/**
+ * Sets the context's transform so that a glyph drawn about the origin, `s`
+ * device px per nominal px, is printed on the sphere at `it`: its top to the
+ * north, foreshortened towards the rim like the land around it. Returns the
+ * point's depth (1 facing the viewer), or 0 if it is culled: on the far side,
+ * too near the rim, or off screen by more than `margin` px.
+ */
+export function placeOnGlobe(ctx: CanvasRenderingContext2D, it: Anchor, s: number, v: FastView, dpr: number, width: number, height: number, margin: number): number {
+  const { cl, sl, cp, sp, R, cx, cy } = v;
+  // Rotate into view (as fastOrtho.projectInto) and test the depth first.
+  const [px, py, pz] = it.p;
+  const x = px * cl - py * sl;
+  const y = px * sl + py * cl;
+  const depth = x * cp - pz * sp;
+  if (depth <= DEPTH_CULL) return 0;
+  const X = cx + R * y;
+  const Y = cy - R * (pz * cp + x * sp);
+  if (X < -margin || X > width + margin || Y < -margin || Y > height + margin) return 0;
+  // Screen vectors of one unit east and one unit south at this point.
+  const [ex, ey, ez] = it.e;
+  const [nx, ny, nz] = it.n;
+  const exr = ex * cl - ey * sl;
+  const eyr = ex * sl + ey * cl;
+  const nxr = nx * cl - ny * sl;
+  const nyr = nx * sl + ny * cl;
+  ctx.setTransform(R * eyr * s, -R * (ez * cp + exr * sp) * s, -R * nyr * s, R * (nz * cp + nxr * sp) * s, X * dpr, Y * dpr);
+  return depth;
+}
+
+/** How strongly a glyph at `depth` is inked: fading out just before the rim. */
+export const depthFade = (depth: number) => smooth((depth - DEPTH_CULL) / (DEPTH_FULL - DEPTH_CULL));
+
+/** Draws an atlas cell with the glyph's anchor at the origin of the current transform. */
+export function stampCell(ctx: CanvasRenderingContext2D, atlas: GlyphAtlas, cell: AtlasCell, g: GlyphSpec): void {
+  ctx.drawImage(atlas.canvas, cell.sx, cell.sy, cell.sw, cell.sh, -(g.ax + ATLAS_PAD), -(g.ay + ATLAS_PAD), cell.sw / atlas.scale, cell.sh / atlas.scale);
+}
+
+let atlas: GlyphAtlas | null = null;
+/** The glyph atlas, baked on first use at the resolution the canvas needs; shared by every layer. */
+export function atlasFor(dpr: number): GlyphAtlas {
+  const scale = Math.min(4, Math.ceil(dpr * MAX_SIZE * 1.3 * 4) / 4);
+  if (!atlas || atlas.scale !== scale) atlas = buildGlyphAtlas(scale);
+  return atlas;
+}
+
+interface Item extends Anchor {
+  glyph: GlyphSpec;
+  id: string;
+  level: number;
+  scale: number;
+}
+
 export class DecorLayer {
   private readonly items: Item[];
-  private atlas: GlyphAtlas | null = null;
 
   constructor(list: Decoration[]) {
     const byId = new Map(GLYPHS.map((g) => [glyphId(g), g]));
     this.items = list.flatMap((d) => {
       const glyph = byId.get(glyphId(d));
       if (!glyph) return [];
-      // Keep clear of the poles, where east is undefined.
-      const lat = Math.max(-89.5, Math.min(89.5, d.lat)) * RAD;
-      const lng = d.lng * RAD;
-      const cl = Math.cos(lng);
-      const sl = Math.sin(lng);
-      const cp = Math.cos(lat);
-      const sp = Math.sin(lat);
-      return [
-        {
-          glyph,
-          id: glyphId(d),
-          level: d.level,
-          scale: d.scale,
-          p: [cp * cl, cp * sl, sp],
-          e: [-sl, cl, 0],
-          n: [-sp * cl, -sp * sl, cp],
-        },
-      ];
+      return [{ glyph, id: glyphId(d), level: d.level, scale: d.scale, ...anchorAt(d.lat, d.lng) }];
     });
     // Coarse levels first, so each level of detail is a prefix.
     this.items.sort((a, b) => a.level - b.level);
-  }
-
-  /** The atlas, baked on first use at the resolution the canvas needs. */
-  private atlasFor(dpr: number): GlyphAtlas {
-    const scale = Math.min(4, Math.ceil(dpr * MAX_SIZE * 1.1 * 4) / 4);
-    if (!this.atlas || this.atlas.scale !== scale) this.atlas = buildGlyphAtlas(scale);
-    return this.atlas;
   }
 
   /**
@@ -118,41 +152,18 @@ export class DecorLayer {
    */
   draw(ctx: CanvasRenderingContext2D, v: FastView, dpr: number, width: number, height: number, moving: boolean): void {
     const lod = levelOfDetail(v.R);
-    const atlas = this.atlasFor(dpr);
+    const atlas = atlasFor(dpr);
     const k = lod.size / v.R;
     const margin = 48 * lod.size;
-    const { cl, sl, cp, sp, R, cx, cy } = v;
     ctx.save();
     for (const it of this.items) {
       const levelAlpha = lod.alpha[it.level];
       if (levelAlpha <= 0) break; // sorted by level: nothing further is drawn either
       if (moving && levelAlpha < 1) break;
-      // Rotate into view (as fastOrtho.projectInto) and test the depth first.
-      const [px, py, pz] = it.p;
-      const x = px * cl - py * sl;
-      const y = px * sl + py * cl;
-      const depth = x * cp - pz * sp;
-      if (depth <= DEPTH_CULL) continue;
-      const X = cx + R * y;
-      const Y = cy - R * (pz * cp + x * sp);
-      if (X < -margin || X > width + margin || Y < -margin || Y > height + margin) continue;
-      // Screen vectors of one unit east and one unit south at this point.
-      const [ex, ey, ez] = it.e;
-      const [nx, ny, nz] = it.n;
-      const exr = ex * cl - ey * sl;
-      const eyr = ex * sl + ey * cl;
-      const nxr = nx * cl - ny * sl;
-      const nyr = nx * sl + ny * cl;
-      const s = k * it.scale * dpr;
-      const a = R * eyr * s;
-      const b = -R * (ez * cp + exr * sp) * s;
-      const c = -R * nyr * s;
-      const d = R * (nz * cp + nxr * sp) * s;
-      const cell = atlas.cells.get(it.id) as AtlasCell;
-      const g = it.glyph;
-      ctx.globalAlpha = INK_ALPHA * (moving ? 1 : levelAlpha * smooth((depth - DEPTH_CULL) / (DEPTH_FULL - DEPTH_CULL)));
-      ctx.setTransform(a, b, c, d, X * dpr, Y * dpr);
-      ctx.drawImage(atlas.canvas, cell.sx, cell.sy, cell.sw, cell.sh, -(g.ax + ATLAS_PAD), -(g.ay + ATLAS_PAD), cell.sw / atlas.scale, cell.sh / atlas.scale);
+      const depth = placeOnGlobe(ctx, it, k * it.scale * dpr, v, dpr, width, height, margin);
+      if (!depth) continue;
+      ctx.globalAlpha = INK_ALPHA * (moving ? 1 : levelAlpha * depthFade(depth));
+      stampCell(ctx, atlas, atlas.cells.get(it.id) as AtlasCell, it.glyph);
     }
     ctx.restore();
   }

@@ -107,7 +107,9 @@ test('no two glyphs shown together are closer than their spacing', () => {
       const a = glyphs[i];
       const b = glyphs[j];
       const deg = (Math.acos(Math.min(1, dot)) * 180) / Math.PI;
-      if (deg < minSeparationDeg(a.kind, a.level, b.kind, b.level) - 0.01) tooClose.push(`${a.kind} ${a.lng},${a.lat} – ${b.kind} ${b.lng},${b.lat}`);
+      // Two desert glyphs may stand a little closer within a small desert (the build allows it only within one desert).
+      const deserts = a.kind === 'desert' && b.kind === 'desert';
+      if (deg < minSeparationDeg(a.kind, a.level, b.kind, b.level, deserts) - 0.01) tooClose.push(`${a.kind} ${a.lng},${a.lat} – ${b.kind} ${b.lng},${b.lat}`);
     }
   }
   // Ships and sea monsters keep wider berths than 8°: check them against everything.
