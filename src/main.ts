@@ -18,7 +18,7 @@ import { App } from './ui/App';
 import type { Question, Puzzle, Clock } from './game/types';
 import { londonDateKey, nextLondonMidnight } from './game/daily';
 import { canonicalQuery, resolveRoute } from './game/route';
-import { dailyPuzzle, type Schedule } from './game/schedule';
+import { dailyPuzzle, scheduledIds, type Schedule } from './game/schedule';
 import { LocalStore } from './game/storage';
 import { CountryIndex, type CountryLookup } from './game/countries';
 import { createStatsService, statsConfig } from './game/statsApi';
@@ -168,7 +168,9 @@ Promise.all([basePromise, questionsPromise])
     showDecorations(store.getDecorations());
     requestAnimationFrame(() => map.element.classList.add('ready'));
     document.getElementById('loading')?.classList.add('done');
-    const app = new App(root, map, puzzle, store, clock, loadCountries, statsService, summaries, reading);
+    // "Your Almanac" reads past games against the whole bank and the schedule.
+    const bank = { questions, scheduledIds: (day: string) => scheduledIds(scheduleData as Schedule, day) };
+    const app = new App(root, map, puzzle, store, clock, loadCountries, statsService, summaries, reading, bank);
     app.start();
     void loadCountries();
     // Handy for debugging in the console.

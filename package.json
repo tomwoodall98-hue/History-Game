@@ -15,6 +15,7 @@
     "build:countries": "tsx scripts/build-countries.ts",
     "build:mountains": "tsx scripts/build-mountains.ts",
     "build:decorations": "tsx scripts/build-decorations.ts",
+    "build:regions": "tsx scripts/build-regions.ts",
     "schedule:extend": "tsx scripts/extend-schedule.ts",
     "check:places": "tsx scripts/check-places.ts",
     "check:sources": "tsx scripts/check-sources.ts",

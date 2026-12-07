@@ -220,6 +220,10 @@ export class GlobeView {
   private crosshairEl!: SVGGElement;
   private reviewG!: SVGGElement;
   private review: { guess: LngLat | null; answer: LngLat; g: SVGGElement }[] = [];
+  /** The Almanac's map of past guesses: small dots, each tappable. */
+  private dotsG!: SVGGElement;
+  private dots: { p: LngLat; el: SVGCircleElement }[] = [];
+  private dotHandler: ((index: number) => void) | null = null;
 
   constructor(
     private readonly container: HTMLElement,
@@ -694,6 +698,7 @@ export class GlobeView {
   private buildOverlay(): void {
     const ov = this.overlay;
     this.reviewG = el('g', { class: 'review' }, ov);
+    this.dotsG = el('g', { class: 'dots' }, ov);
     this.routeShadowEl = el('path', { class: 'route-shadow', fill: 'none' }, ov);
     this.routeEl = el('path', { class: 'route', fill: 'none' }, ov);
     this.sealEl = el('g', { class: 'marker seal', visibility: 'hidden' }, ov);
@@ -719,6 +724,16 @@ export class GlobeView {
       route.setAttribute('d', rd);
       this.placeMarker(gm as SVGGElement, r.guess);
       this.placeMarker(sm as SVGGElement, r.answer);
+    }
+    for (const d of this.dots) {
+      const xy = isFacing(this.rotation, d.p, 0.004) ? this.projection(d.p) : null;
+      if (!xy) {
+        d.el.setAttribute('visibility', 'hidden');
+        continue;
+      }
+      d.el.setAttribute('visibility', 'visible');
+      d.el.setAttribute('cx', xy[0].toFixed(1));
+      d.el.setAttribute('cy', xy[1].toFixed(1));
     }
     this.crosshairEl.setAttribute('transform', `translate(${this.fit.cx},${this.fit.cy})`);
   }
@@ -945,6 +960,11 @@ export class GlobeView {
   }
 
   private pick(point: [number, number]): void {
+    if (this.dotHandler) {
+      const i = this.dotAt(point);
+      if (i != null) this.dotHandler(i);
+      return;
+    }
     if (!this.pickEnabled || !this.pickHandler) return;
     this.applyProjection();
     const ll = screenToLngLat(this.projection, point);
@@ -1079,6 +1099,51 @@ export class GlobeView {
     this.review = [];
     this.reviewG.replaceChildren();
     this.invalidate();
+  }
+
+  /**
+   * Plots small dots (the Almanac's past guesses), each in its grade's ink;
+   * a tap on or near one calls `onTap` with its index. Marking is off while
+   * they are shown.
+   */
+  showDots(dots: { p: LngLat; grade: string }[], onTap: (index: number) => void): void {
+    this.dotsG.replaceChildren();
+    this.dots = dots.map((d) => ({ p: d.p, el: el('circle', { class: `dot grade-${d.grade}`, r: 3.4 }, this.dotsG) }));
+    this.dotHandler = onTap;
+    this.invalidate();
+  }
+
+  /** Rings one dot (null: none). */
+  selectDot(index: number | null): void {
+    this.dots.forEach((d, i) => d.el.classList.toggle('on', i === index));
+    const on = index == null ? null : this.dots[index];
+    if (on) this.dotsG.append(on.el); // drawn above its neighbours
+  }
+
+  clearDots(): void {
+    this.dots = [];
+    this.dotHandler = null;
+    this.dotsG.replaceChildren();
+    this.invalidate();
+  }
+
+  /** The visible dot nearest a screen point, within a fingertip; null if none. */
+  private dotAt(point: [number, number]): number | null {
+    this.applyProjection();
+    const reach = 16;
+    let best: number | null = null;
+    let bestD = reach * reach;
+    this.dots.forEach((d, i) => {
+      if (!isFacing(this.rotation, d.p, 0.004)) return;
+      const xy = this.projection(d.p);
+      if (!xy) return;
+      const dd = (xy[0] - point[0]) ** 2 + (xy[1] - point[1]) ** 2;
+      if (dd <= bestD) {
+        bestD = dd;
+        best = i;
+      }
+    });
+    return best;
   }
 
   private pop(node: SVGGElement): void {

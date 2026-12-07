@@ -409,7 +409,9 @@ button {
 [data-phase='start'] .masthead,
 [data-phase='results'] .masthead,
 [data-phase='ledger'] .masthead,
-[data-phase='honours'] .masthead {
+[data-phase='honours'] .masthead,
+[data-phase='almanac'] .masthead,
+[data-phase='almanac-map'] .masthead {
   visibility: hidden;
 }
 
@@ -1047,7 +1049,8 @@ button {
 @media (max-width: 1000px) {
   [data-phase='guess'] .compass,
   [data-phase='reveal'] .compass,
-  [data-phase='review'] .compass {
+  [data-phase='review'] .compass,
+  [data-phase='almanac-map'] .compass {
     display: none;
   }
 }
@@ -1101,7 +1104,8 @@ button {
   }
   [data-phase='guess'] .compass,
   [data-phase='reveal'] .compass,
-  [data-phase='review'] .compass {
+  [data-phase='review'] .compass,
+  [data-phase='almanac-map'] .compass {
     display: none;
   }
   .zoom-controls {
@@ -2277,14 +2281,19 @@ a.ledger-row:focus-visible {
 }
 
 /* Under the masthead's cartouche while the map is in play. */
-.masthead .claim-link {
-  pointer-events: auto;
+.masthead-links {
   /* Out of flow, so the masthead (and the stamp on its corner) keep their place. */
   position: absolute;
   top: calc(100% + 4px);
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
   white-space: nowrap;
+}
+
+.masthead .masthead-link {
+  pointer-events: auto;
   padding: 2px 10px 3px;
   font-family: var(--font-body);
   font-style: italic;
@@ -2298,11 +2307,11 @@ a.ledger-row:focus-visible {
   cursor: pointer;
 }
 
-.masthead .claim-link:hover {
+.masthead .masthead-link:hover {
   background: var(--paper-slip);
 }
 
-.masthead .claim-link:focus-visible {
+.masthead .masthead-link:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 2px;
 }
@@ -2443,6 +2452,388 @@ a.ledger-row:focus-visible {
 }
 
 /* Clear of the Archive / Practice / Review stamp at the cartouche's corner. */
-.masthead .archive-stamp ~ .claim-link {
+.masthead .archive-stamp ~ .masthead-links {
   top: calc(100% + 22px);
+}
+
+/* ------------------------------------------------------- your almanac --- */
+/*
+ * The player's own record: a ledger page of figures, two engraved plates
+ * and ruled tables with hatched bars, in the same hand as the day's stats.
+ */
+
+.almanac {
+  text-align: left;
+}
+
+.almanac-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 6px;
+  border: 1px solid rgba(51, 34, 15, 0.55);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.almanac-option {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 14px 5px;
+  min-height: 36px;
+  font-family: var(--font-caps);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.almanac-option + .almanac-option {
+  border-left: 1px solid rgba(51, 34, 15, 0.55);
+}
+
+.almanac-option[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+.almanac-option:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -3px;
+}
+
+.almanac-status,
+.almanac-note,
+.almanac-empty {
+  margin: 4px auto 10px;
+  max-width: 46ch;
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.almanac-empty {
+  font-size: 17px;
+  margin: 18px auto;
+}
+
+/* The headline figures: three to a row, ruled like a ledger's totals. */
+.almanac-headline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 6px 0 4px;
+  border-top: 1px solid rgba(51, 34, 15, 0.45);
+  border-bottom: 3px double rgba(51, 34, 15, 0.45);
+}
+
+.almanac-headline div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 7px 2px 6px;
+  text-align: center;
+}
+
+.almanac-headline div:nth-child(n + 4) {
+  border-top: 1px dotted rgba(51, 34, 15, 0.35);
+}
+
+.almanac-headline div:not(:nth-child(3n + 1)) {
+  border-left: 1px dotted rgba(51, 34, 15, 0.35);
+}
+
+.almanac-headline dt {
+  font-family: var(--font-caps);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.almanac-headline dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 25px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.almanac-headline small {
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink-faint);
+}
+
+.almanac-section {
+  margin: 14px 0 0;
+}
+
+.almanac-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-family: var(--font-caps);
+  font-weight: normal;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--red);
+}
+
+/* A fine rule running on from each heading, as in a printed almanac. */
+.almanac-heading::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(51, 34, 15, 0.35);
+}
+
+.almanac .stats-plate {
+  max-width: 440px;
+}
+
+/* Strongest and weakest: a red-ruled notice. */
+.callouts {
+  padding: 6px 12px;
+  border: 1px solid rgba(138, 42, 27, 0.55);
+  box-shadow: inset 0 0 0 2px var(--paper-slip), inset 0 0 0 3px rgba(138, 42, 27, 0.3);
+  background: rgba(255, 250, 240, 0.45);
+}
+
+.callout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 8px;
+  margin: 4px 0;
+}
+
+.callout + .callout {
+  padding-top: 4px;
+  border-top: 1px dotted rgba(51, 34, 15, 0.3);
+}
+
+.callout-label {
+  grid-column: 1 / -1;
+  font-family: var(--font-caps);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.callout-name {
+  font-weight: normal;
+  font-size: 20px;
+}
+
+.callout-strongest .callout-name {
+  color: var(--red);
+}
+
+.callout-figure {
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.callout-wait {
+  display: block;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* The breakdowns: a ruled table with a hatched bar to each row. */
+.almanac-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-left: 3px double rgba(138, 42, 27, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.almanac-table thead th {
+  padding: 0 6px 2px;
+  white-space: nowrap;
+  font-family: var(--font-caps);
+  font-weight: normal;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  text-align: right;
+  border-bottom: 1px solid rgba(51, 34, 15, 0.45);
+}
+
+.almanac-table thead td {
+  border-bottom: 1px solid rgba(51, 34, 15, 0.45);
+}
+
+.almanac-table tbody th,
+.almanac-table tbody td {
+  padding: 4px 6px 3px;
+  border-bottom: 1px solid rgba(51, 34, 15, 0.18);
+}
+
+.almanac-table tbody th {
+  width: 8.2em;
+  font-weight: normal;
+  font-size: 16px;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.almanac-table tbody th small {
+  display: block;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.almanac-table .num {
+  width: 3.4em;
+  text-align: right;
+  font-size: 16px;
+}
+
+.almanac-table .rounds {
+  width: 3em;
+  color: var(--ink-soft);
+}
+
+.almanac-table tr.none th,
+.almanac-table tr.none .num {
+  color: var(--ink-faint);
+}
+
+.bar-cell {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* An engraved bar: single hatching on a ruled ground, closed by a full line. */
+.bar {
+  display: block;
+  height: 11px;
+  min-width: 1px;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 0.9px, transparent 0.9px 3.2px);
+}
+
+.almanac-table tr.none .bar {
+  border: 0;
+}
+
+.almanac-map-button {
+  display: block;
+  margin: 4px auto 6px;
+}
+
+.panel-almanac > .ink-button.primary {
+  margin-top: 16px;
+}
+
+/* The map of past guesses: small inked dots in the share squares' colours. */
+.globe .dots .dot {
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  fill-opacity: 0.92;
+}
+
+.dot.grade-great,
+.dot-swatch.grade-great::before {
+  fill: #4e7a3a;
+  background: #4e7a3a;
+}
+
+.dot.grade-good,
+.dot-swatch.grade-good::before {
+  fill: #c39a2e;
+  background: #c39a2e;
+}
+
+.dot.grade-fair,
+.dot-swatch.grade-fair::before {
+  fill: #c06a2a;
+  background: #c06a2a;
+}
+
+.dot.grade-poor,
+.dot-swatch.grade-poor::before {
+  fill: #8a2a1b;
+  background: #8a2a1b;
+}
+
+.globe .dots .dot.on {
+  stroke: var(--red);
+  stroke-width: 2.4;
+}
+
+.dot-key {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.dot-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.dot-swatch::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0.9px solid var(--ink);
+}
+
+.slip-marks .slip-header {
+  flex-wrap: wrap;
+}
+
+.mark-kicker {
+  margin: 0;
+  font-family: var(--font-caps);
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .almanac-option {
+    padding: 4px 10px 5px;
+    font-size: 14px;
+  }
+  .almanac-headline dd {
+    font-size: 22px;
+  }
+  .almanac-table tbody th {
+    width: 7.4em;
+    font-size: 15px;
+  }
+  .almanac-table .num {
+    font-size: 15px;
+    width: 3em;
+  }
+  .almanac-table .rounds {
+    width: 2.6em;
+  }
+  .dot-key {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+  .slip-marks .step-close {
+    margin-left: auto;
+  }
 }

@@ -16,6 +16,8 @@
  *     Natural Earth data the game draws (detail tiles where available),
  *     unless the question is marked `atSea`; an `atSea` point shouldn't be
  *     on land
+ *   - every question has its region (continent, or "sea"), and it is the
+ *     one `npm run build:regions` works out (scripts/lib/regions.ts)
  *   - flags land events that fall in no country of the scoring outlines
  *     (they would get no same-country floor); `country` names one for islands
  *     too small for the outlines
@@ -45,6 +47,8 @@ import { addDays, daysBetween, londonDateKey, LAUNCH_DATE } from '../src/game/da
 import { scheduleEnd, type Schedule } from '../src/game/schedule.ts';
 import { TIERS, type Question } from '../src/game/types.ts';
 import { summaryUrl } from '../src/game/wikipedia.ts';
+import { parseContinentFile, questionRegion } from './lib/regions.ts';
+import { ERA_LABELS, REGION_LABELS, eraOf, isRegion } from '../src/game/regions.ts';
 import { EVENT_TEXT_CHECKS, type EventTextAllowlist, type EventTextCheck } from './lib/event-text.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,6 +57,7 @@ const QUESTIONS = process.argv[2] ? resolve(process.argv[2]) : BANK;
 const GLOBE = resolve(ROOT, 'src/data/globe.topo.json');
 const COUNTRIES = resolve(ROOT, 'src/data/countries.topo.json');
 const SCHEDULE = resolve(ROOT, 'src/data/schedule.json');
+const CONTINENTS = resolve(ROOT, 'data/continents.json');
 const EVENT_ALLOWLIST = resolve(ROOT, 'data/event-text-allowlist.json');
 /** Warn when the schedule runs out within this many days; fail within SCHEDULE_FAIL_DAYS. */
 const SCHEDULE_WARN_DAYS = 90;
@@ -188,7 +193,7 @@ function sentences(text: string): number {
   return (cleaned.match(/[.!?]['"’”)]*(?=\s+[A-Z'"‘“(]|\s*$)/g) ?? []).length;
 }
 
-const KEYS = ['id', 'event', 'dateDisplay', 'year', 'tier', 'lat', 'lng', 'k', 'bullseyeKm', 'atSea', 'country', 'note', 'source', 'topics'];
+const KEYS = ['id', 'event', 'dateDisplay', 'year', 'tier', 'lat', 'lng', 'k', 'bullseyeKm', 'atSea', 'country', 'region', 'note', 'source', 'topics'];
 /** "Further reading" topics (data/reading/topics.json). */
 const READING_TOPICS = resolve(ROOT, 'data/reading/topics.json');
 const topicIds = existsSync(READING_TOPICS)
@@ -333,6 +338,23 @@ for (const q of questions) {
   }
 }
 
+// Regions, for the Almanac's breakdown: present, and what build:regions would say.
+const continents = parseContinentFile(JSON.parse(readFileSync(CONTINENTS, 'utf8'))).continents;
+for (const q of questions) {
+  if (!isNum(q.lat) || !isNum(q.lng) || Math.abs(q.lat) > 90 || Math.abs(q.lng) > 180) continue;
+  if (q.region === undefined) {
+    err(q.id, 'has no region; run npm run build:regions');
+    continue;
+  }
+  if (!isRegion(q.region)) {
+    err(q.id, `region ${JSON.stringify(q.region)} is not one of the regions in src/game/regions.ts`);
+    continue;
+  }
+  const r = questionRegion(q, countries, continents);
+  if ('error' in r) err(q.id, `region: ${r.error}`);
+  else if (r.region !== q.region) err(q.id, `region is ${q.region} but works out as ${r.region}; run npm run build:regions`);
+}
+
 // The schedule: past puzzles are frozen, so every id in it must stay in the bank.
 const schedule = JSON.parse(readFileSync(SCHEDULE, 'utf8')) as Schedule;
 const byId = new Map(questions.map((q) => [q.id, q]));
@@ -364,17 +386,8 @@ if (Math.max(...counts) > Math.ceil(Math.min(...counts) * 1.25)) {
 
 // --------------------------------------------------------------- report ---
 
-const era = (y: number) => (y < 500 ? 'ancient' : y < 1500 ? 'medieval' : y < 1800 ? 'early modern' : y < 1900 ? '1800s' : '1900s');
-const region = (q: Question) => {
-  const { lat, lng } = q;
-  if (lat < -60) return 'Antarctic';
-  if (lng < -25) return lat > 13 ? 'N. America' : 'C./S. America';
-  if (lng > 110 && lat < -10) return 'Oceania';
-  if (lng > 130 || (lng > 110 && lat < 0)) return 'Pacific';
-  if (lat > 35 && lng < 45) return 'Europe';
-  if (lat < 33 && lng < 52 && !(lat > 12 && lng > 34)) return 'Africa';
-  return 'Asia';
-};
+const region = (q: Question) => (isRegion(q.region) ? REGION_LABELS[q.region] : '?');
+const era = (q: Question) => ERA_LABELS[eraOf(q.year)];
 const table = (label: string, keyOf: (q: Question) => string) => {
   const cols = [...new Set(questions.map(keyOf))].sort();
   console.log(`\n${label.padEnd(14)}${TIERS.map((t) => `T${t}`.padStart(5)).join('')}  total`);
@@ -386,7 +399,7 @@ const table = (label: string, keyOf: (q: Question) => string) => {
 
 console.log(`Chronomap question bank: ${questions.length} questions`);
 table('Region', region);
-table('Era', (q) => era(q.year));
+table('Era', era);
 console.log(`\nAt sea: ${atSea} (${farOut} more than ${COAST_KM} km from a coast); no same-country floor`);
 console.log(`Schedule: ${schedule.days.length} days, ${schedule.start} to ${scheduleEnd(schedule)}`);
 console.log(`Event text: ${allowlisted} allowed exception(s) to the checks, in data/event-text-allowlist.json`);
