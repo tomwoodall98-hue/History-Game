@@ -10,9 +10,11 @@ import {
   emojiFor,
   formatDistance,
   formatNumber,
-  shareText,
   type Units,
 } from '../game/scoring';
+import { cardData, cardDescription, shareMessage, type CardData, type CardKind } from '../game/scoreCard';
+import { renderCard, type CardRenderer, type RenderedCard } from './scoreCard';
+import { ShareCard, ShareSheet } from './share';
 import type { CountryLookup } from '../game/countries';
 import type { StatsService } from '../game/statsApi';
 import { betterThan, hardestQuestion, isEarlyDays, topPercent, type DayStats } from '../game/stats';
@@ -32,7 +34,7 @@ import { claimForm } from './claimForm';
 import { projectedRank, projectionText, type Leaderboard } from '../game/leaderboard';
 import { claimPromptDue, MAX_SNOOZES, SNOOZE_DAYS } from '../game/claimPrompt';
 import { routeQuery } from '../game/route';
-import { h, roman, countUp, copyText } from './dom';
+import { h, roman, countUp } from './dom';
 import { WhatsNew } from './whatsNew';
 import { noticeDue, parseNotice, type Notice, type NoticeAction } from '../game/whatsNew';
 import {
@@ -78,6 +80,8 @@ export interface AppExtras {
    * banner says scores aren't saved. The services are read-only too.
    */
   preview?: boolean;
+  /** Draws score cards; left out for the real canvas, null for none (the message is shared alone). */
+  cards?: CardRenderer | null;
 }
 
 const PIPS = 7;
@@ -191,6 +195,15 @@ export class App {
   private readonly whatsNew: WhatsNew | null;
   /** Not the production site: never submits, and says so. */
   private readonly preview: boolean;
+  /** Draws a score card. */
+  private readonly drawCard: CardRenderer;
+  /** The end screen's card, drawn once for what it shows and reused until that changes. */
+  private card: { key: string; promise: Promise<RenderedCard | null> } | null = null;
+  /** The card and its buttons on the results screen, while it is open. */
+  private shareCard: ShareCard | null = null;
+  private cardTimer = 0;
+  /** A past day's card, from "Share" in the list of past puzzles. */
+  private shareSheet: ShareSheet | null = null;
 
   constructor(
     private readonly root: HTMLElement,
@@ -213,6 +226,7 @@ export class App {
     // Leagues sit on the roll, so they need the stats service too.
     this.leagues = statsService ? (extras.leagues ?? null) : null;
     this.preview = extras.preview === true;
+    this.drawCard = extras.cards === undefined ? renderCard : (extras.cards ?? (() => Promise.resolve(null)));
     this.joinCode = this.leagues ? (extras.joinCode ?? null) : null;
     this.summaries = summaries;
     this.reading = reading;
@@ -331,6 +345,7 @@ export class App {
       case 'almanac':
         return this.bank != null;
       case 'archive':
+      case 'play-today':
         return true;
     }
   }
@@ -351,6 +366,13 @@ export class App {
         break;
       case 'archive':
         this.showLedger(back);
+        break;
+      case 'play-today':
+        // Today's daily: its card is at the top of the results once it's finished.
+        if (this.puzzle.archive || this.mode !== 'play') location.assign(dayHref());
+        else if (this.game.finished) this.showResults(false);
+        else if (this.phase === 'start') this.begin();
+        else back();
         break;
     }
   }
@@ -833,25 +855,19 @@ export class App {
       { class: playing ? 'ink-button subtle' : 'ink-button primary', type: 'button', onclick: () => this.showStep(0) },
       todayDaily ? 'Review today’s puzzle' : mode === 'review' ? 'Step through again' : 'Review question by question',
     );
-    let shareRow: HTMLElement | null = null;
-    if (playing) {
-      // Practice and reviews are never shared: they aren't results.
-      const shareBtn = h('button', { class: 'ink-button primary', type: 'button' }, 'Share result');
-      const shareStatus = h('span', { class: 'share-status', role: 'status' });
-      shareBtn.addEventListener('click', async () => {
-        const url = location.href.split('#')[0].split('?')[0];
-        const top = this.dayStats ? topPercent(this.dayStats) : null;
-        const text = shareText(this.puzzle.number, scores, url, archive, top, hintsTaken);
-        const ok = await copyText(text);
-        shareStatus.textContent = ok ? 'Copied to clipboard' : 'Could not copy. Please copy it by hand.';
-        if (!ok) shareStatus.append(h('pre', { class: 'share-fallback' }, text));
-        window.setTimeout(() => (shareStatus.textContent = ''), 4000);
-      });
-      shareRow = h('div', { class: 'share-row' }, shareBtn, shareStatus);
-      this.primary = shareBtn;
-    } else {
-      this.primary = step;
-    }
+    // The score card: the end screen's centrepiece; in a review, a smaller one to share the day again.
+    const reviewing = mode === 'review';
+    const data = this.cardDataNow();
+    const shareCard = new ShareCard({
+      size: reviewing ? 'compact' : 'hero',
+      animate,
+      shareLabel: reviewing ? 'Share' : 'Share your result',
+      message: () => shareMessage(this.cardDataNow(), location.href),
+      describe: () => cardDescription(this.cardDataNow()),
+    });
+    shareCard.setCard(this.cardFor(data));
+    this.shareCard = shareCard;
+    this.primary = reviewing ? step : shareCard.shareButton;
 
     this.averageCells = [];
     const table = h(
@@ -900,6 +916,7 @@ export class App {
     );
     this.panel.replaceChildren(
       ...nodes(
+        reviewing ? null : shareCard.element,
         stampLabel ? h('p', { class: 'start-stamp' }, archiveStamp(stampLabel)) : null,
         h('p', { class: 'results-kicker' }, `Puzzle No. ${this.puzzle.number} · ${this.puzzle.dateLabel}`),
         h('h2', { class: 'results-title' }, practice ? 'Practice: not scored' : 'Your Atlas'),
@@ -916,11 +933,11 @@ export class App {
               ` ${hintsTaken} of ${HINTS_PER_GAME} hints used`,
             )
           : null,
+        reviewing ? shareCard.element : null,
         this.standingsSlot,
         this.claimSlot,
         table,
         this.statsSlot,
-        shareRow,
         todayDaily
           ? [
               h(
@@ -974,6 +991,83 @@ export class App {
     return this.game.rounds.map((r, i) => ({ guess: r.guess, answer: [this.question(i).lng, this.question(i).lat] as LngLat }));
   }
 
+  // ---------------------------------------------------------- score card ---
+
+  /** A daily game played on the day, an archive game, or a practice replay; a review shows the original. */
+  private cardKind(): CardKind {
+    if (this.mode === 'practice') return 'practice';
+    if (this.mode === 'review') return this.original?.via === 'archive' ? 'archive' : 'daily';
+    return this.puzzle.archive ? 'archive' : 'daily';
+  }
+
+  /** What this game's card shows, as things stand: the percentile and leagues arrive after the finish. */
+  private cardDataNow(): CardData {
+    const stats = this.statsState === 'ready' ? this.dayStats : null;
+    return cardData({
+      puzzle: this.puzzle.number,
+      dateKey: this.puzzle.dateKey,
+      kind: this.cardKind(),
+      today: this.puzzle.dateKey === this.clock.todayKey(),
+      rounds: this.game.rounds,
+      topPercent: stats ? topPercent(stats) : null,
+      standings: this.standings,
+      username: this.username ?? null,
+    });
+  }
+
+  /** The card for this data: drawn once, then the same image until what it shows changes. */
+  private cardFor(data: CardData): Promise<RenderedCard | null> {
+    const key = JSON.stringify(data);
+    if (this.card?.key === key) return this.card.promise;
+    const previous = this.card?.promise;
+    const promise = this.drawCard(data);
+    this.card = { key, promise };
+    // The old image goes once the new one is up.
+    if (previous) void promise.then(() => previous.then((c) => c && window.setTimeout(() => URL.revokeObjectURL(c.url), 2000)));
+    return promise;
+  }
+
+  /** The percentile, a league place or the player's name came in: redraw the card if it now says more. */
+  private refreshCard(): void {
+    if (!this.shareCard?.element.isConnected) return;
+    window.clearTimeout(this.cardTimer);
+    // Stats and standings usually land together: one redraw for both.
+    this.cardTimer = window.setTimeout(() => {
+      const card = this.shareCard;
+      if (!card?.element.isConnected) return;
+      const data = this.cardDataNow();
+      if (this.card?.key !== JSON.stringify(data)) card.setCard(this.cardFor(data));
+    }, 150);
+  }
+
+  /** "Share" for a finished past day, from the list of past puzzles: its card in a sheet of its own. */
+  private openShareSheet(dateKey: string): void {
+    const played = this.store.playedGame(dateKey);
+    if (!played || this.shareSheet) return;
+    const data = cardData({
+      puzzle: played.puzzle,
+      dateKey,
+      kind: played.via === 'archive' ? 'archive' : 'daily',
+      today: dateKey === this.clock.todayKey(),
+      rounds: played.rounds ?? played.scores.map((score) => ({ score })),
+      username: this.username ?? null,
+    });
+    const drawn = this.drawCard(data);
+    const card = new ShareCard({
+      size: 'compact',
+      animate: false,
+      shareLabel: 'Share',
+      message: () => shareMessage(data, location.href),
+      describe: () => cardDescription(data),
+    });
+    card.setCard(drawn);
+    this.shareSheet = new ShareSheet(this.root, `Share No. ${played.puzzle}`, card, () => {
+      this.shareSheet = null;
+      void drawn.then((c) => c && window.setTimeout(() => URL.revokeObjectURL(c.url), 30_000));
+    });
+    this.shareSheet.open();
+  }
+
   // -------------------------------------------------------- claim prompt ---
 
   /** Fetches the player's name, to know whether to offer one. Never throws. */
@@ -989,6 +1083,7 @@ export class App {
     this.claimLink.hidden = name !== null;
     for (const el of this.root.querySelectorAll<HTMLElement>('.claim-open')) el.hidden = name !== null;
     this.renderClaimPrompt();
+    this.refreshCard();
     if (this.whatsNew?.isOpen) this.whatsNew.refresh();
   }
 
@@ -1185,6 +1280,7 @@ export class App {
   }
 
   private renderStandings(): void {
+    this.refreshCard();
     const slot = this.standingsSlot;
     if (!slot?.isConnected) return;
     const lines = this.standings ? standingLines(this.standings) : [];
@@ -1273,6 +1369,7 @@ export class App {
   }
 
   private renderStats(): void {
+    this.refreshCard();
     const slot = this.statsSlot;
     if (!slot?.isConnected) return;
     const stats = this.statsState === 'ready' ? this.dayStats : null;
@@ -1733,6 +1830,11 @@ export class App {
         { class: 'ledger-actions' },
         h('a', { class: 'ledger-action', href: dayHref(dateKey, 'review'), 'aria-label': `Review ${label}, ${date}` }, 'Review'),
         h('a', { class: 'ledger-action', href: dayHref(dateKey, 'practice'), 'aria-label': `Replay ${label}, ${date}, as practice (not scored)` }, 'Replay'),
+        h(
+          'button',
+          { class: 'ledger-action ledger-share', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `Share your result for ${label}, ${date}`, onclick: () => this.openShareSheet(dateKey) },
+          'Share',
+        ),
       );
       return h('div', { class: 'ledger-row done', role: 'group', 'aria-label': `${label}, ${date}: ${spoken}` }, cells, actions);
     }
@@ -1776,7 +1878,7 @@ export class App {
   private onKey(e: KeyboardEvent): void {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     // The open entry and the notice handle their own keys (Escape closes them).
-    if (this.gazetteer.isOpen || this.whatsNew?.isOpen) return;
+    if (this.gazetteer.isOpen || this.whatsNew?.isOpen || this.shareSheet?.isOpen) return;
     const target = e.target as HTMLElement | null;
     const tag = target?.tagName;
     const onControl = tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';

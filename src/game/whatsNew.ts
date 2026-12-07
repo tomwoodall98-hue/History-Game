@@ -17,7 +17,7 @@
  */
 
 /** Where an item's button goes. Each is a screen the App can open. */
-export const NOTICE_ACTIONS = ['start-league', 'almanac', 'claim-username', 'archive'] as const;
+export const NOTICE_ACTIONS = ['start-league', 'almanac', 'claim-username', 'archive', 'play-today'] as const;
 export type NoticeAction = (typeof NOTICE_ACTIONS)[number];
 
 /** When an item shows. Items without one always show (if their action is available). */

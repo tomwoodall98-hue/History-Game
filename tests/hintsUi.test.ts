@@ -254,9 +254,9 @@ test('a daily game with hints: costs shown, the budget kept, the circle drawn, a
   // The share line.
   let copied = '';
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => void (copied = t) }, configurable: true });
-  button(root, 'Share result')!.click();
+  button(root, 'Copy text')!.click();
   await settle();
-  assert.match(copied, /^Chronomap #\d+ — 6,250\/7,000 💡×3 🟧🟨🟩🟩🟩🟩🟩/);
+  assert.match(copied, /^Chronomap #\d+ — 6,250\/7,000 💡×3 🟧🟨🟩🟩🟩🟩🟩\nCan you beat me\? /u);
 
   // What was submitted: the reduced scores, and the hints per round.
   assert.equal(submitted.length, 1);
