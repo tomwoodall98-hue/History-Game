@@ -1,6 +1,8 @@
 /**
- * Places the hand-sketched map decorations: works out where every mountain,
- * desert, forest, sea ripple, ship and sea monster glyph sits on the globe.
+ * Places the hand-sketched map decorations: works out where every desert,
+ * forest, sea ripple, ship and sea monster glyph sits on the globe. (The
+ * mountain ranges have a build of their own, scripts/build-mountains.ts: run
+ * it first, as this one keeps other land glyphs off the ranges it outlines.)
  *
  *   npm run build:decorations
  *
@@ -14,8 +16,12 @@
  *   - src/data/globe.topo.json: the globe's own land and lakes, so glyphs
  *     agree with the map as drawn.
  *   - Natural Earth 1:50m geography region polygons (v5.1.2, downloaded once
- *     into .cache/natural-earth/): the "Range/mtn" class for mountains and
- *     the "Desert" class for deserts (less two mislabelled regions).
+ *     into .cache/natural-earth/): the "Desert" class for deserts (less two
+ *     mislabelled regions).
+ *   - data/decorations/mountain-ranges.json: the mountain ranges, written by
+ *     build:mountains. No other land glyph is placed in a range, and each
+ *     keeps its footprint clear of the ranges as it does of the coast (the
+ *     mountains are also drawn over the other decorations).
  *   - data/decorations/forests.json: rough hand-drawn outlines of the major
  *     present-day forests (Natural Earth has none).
  *   - data/decorations/sea-routes.json: hand-drawn sailing routes for ships.
@@ -30,34 +36,43 @@
  * placed first along the routes, at least 200 km from any coast; the two
  * sea monsters are fixed in the remotest ocean.
  */
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import type { Feature, FeatureCollection, LineString, MultiPolygon, Polygon, Position } from 'geojson';
+import { writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import type { FeatureCollection, LineString, MultiPolygon, Polygon } from 'geojson';
 import { geoDistance, geoInterpolate } from 'd3-geo';
-import { feature } from 'topojson-client';
-import type { Topology } from 'topojson-specification';
 import { mulberry32 } from '../src/game/schedule.ts';
-import { GLYPHS, type GlyphKind } from '../src/map/glyphs.ts';
-import { LEVEL_DEG, SHIP_COAST_KM, SPACING, encodeDecorations, minSeparationDeg, type Decoration } from '../src/map/decorations.ts';
+import { GLYPHS } from '../src/map/glyphs.ts';
+import { DESERT_MIN_SHOWN, DESERT_TOPUP_LEVEL, LEVEL_DEG, SHIP_COAST_KM, SPACING, encodeDecorations, minSeparationDeg, type Decoration, type DecorationKind } from '../src/map/decorations.ts';
+import {
+  KM_PER_DEG,
+  R_KM,
+  ROOT,
+  RingIndex,
+  ShoreIndex,
+  SphereBuckets,
+  angleDeg,
+  globeRings,
+  hit,
+  inRegion,
+  jitteredGrid,
+  naturalEarthRegions,
+  readJson,
+  region,
+  ringsOf,
+  round2,
+  shuffle,
+  unit,
+  type Vec3,
+} from './lib/sphere.ts';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CACHE = resolve(ROOT, '.cache/natural-earth');
 const OUT = resolve(ROOT, 'src/data/decorations.json');
-const REGIONS = 'ne_50m_geography_regions_polys';
-const NE_URL = `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/${REGIONS}.geojson`;
-
-const R_KM = 6371;
-const KM_PER_DEG = (Math.PI / 180) * R_KM;
 const SEED = 1884; // the year the Greenwich meridian was agreed
 
 /** Natural Earth "Desert" regions that are not deserts. */
 const NOT_DESERTS = new Set(['PUNJAB', 'CAATINGAS']);
 
 /** Half the drawn size of each kind, relative to a 24 px mountain: how far its ink reaches from its anchor. */
-const FOOTPRINT: Record<GlyphKind, number> = {
-  mountain: 1,
+const FOOTPRINT: Record<DecorationKind, number> = {
   desert: 1,
   conifer: 0.8,
   broadleaf: 0.8,
@@ -68,8 +83,7 @@ const FOOTPRINT: Record<GlyphKind, number> = {
   whale: 1.3,
 };
 /** Distance from the coast (or a lake shore) each kind always keeps, km. */
-const MIN_COAST_KM: Record<GlyphKind, number> = {
-  mountain: 30,
+const MIN_COAST_KM: Record<DecorationKind, number> = {
   desert: 30,
   conifer: 30,
   broadleaf: 30,
@@ -79,6 +93,10 @@ const MIN_COAST_KM: Record<GlyphKind, number> = {
   serpent: 900,
   whale: 900,
 };
+/** Distance from a mountain range each land glyph always keeps, km. */
+const MIN_RANGE_KM = 25;
+/** A desert's glyphs, for the top-up of small deserts, include those of any desert this close to it, km. */
+const DESERT_NEAR_KM = 100;
 /** Ripples stay out of the ice-bound polar seas. */
 const RIPPLE_MAX_LAT = 66;
 /**
@@ -90,163 +108,10 @@ const RIPPLE_FIELD_MIN = 0;
 /** Ships sail only at the coarsest levels: they are occasional. */
 const SHIP_LEVELS = 3;
 /** Fixed easter eggs: a serpent at the oceanic pole of inaccessibility, a whale in the far southern Indian Ocean. */
-const MONSTERS: { kind: GlyphKind; lng: number; lat: number; level: number }[] = [
+const MONSTERS: { kind: DecorationKind; lng: number; lat: number; level: number }[] = [
   { kind: 'serpent', lng: -123.4, lat: -48.9, level: 1 },
   { kind: 'whale', lng: 95, lat: -42, level: 1 },
 ];
-
-type Ring = Position[];
-
-const round2 = (v: number) => Math.round(v * 100) / 100;
-
-// ------------------------------------------------------------- geometry ---
-
-/**
- * Point-in-polygon over many rings by the even-odd rule in plain lng/lat,
- * as the validator and the globe's fill treat land. Edges are bucketed by
- * latitude band so a test only looks at the edges near the point.
- */
-class RingIndex {
-  private readonly bands = new Map<number, number[]>();
-  private readonly edges: number[] = [];
-  private static readonly BAND = 0.25;
-
-  constructor(rings: Ring[]) {
-    for (const ring of rings) {
-      for (let i = 0; i < ring.length - 1; i++) {
-        const [x0, y0] = ring[i];
-        const [x1, y1] = ring[i + 1];
-        if (y0 === y1) continue;
-        const e = this.edges.length / 4;
-        this.edges.push(x0, y0, x1, y1);
-        const b0 = Math.floor(Math.min(y0, y1) / RingIndex.BAND);
-        const b1 = Math.floor(Math.max(y0, y1) / RingIndex.BAND);
-        for (let b = b0; b <= b1; b++) {
-          const list = this.bands.get(b);
-          if (list) list.push(e);
-          else this.bands.set(b, [e]);
-        }
-      }
-    }
-  }
-
-  contains(lng: number, lat: number): boolean {
-    const list = this.bands.get(Math.floor(lat / RingIndex.BAND));
-    if (!list) return false;
-    let inside = false;
-    const E = this.edges;
-    for (const e of list) {
-      const x0 = E[e * 4];
-      const y0 = E[e * 4 + 1];
-      const x1 = E[e * 4 + 2];
-      const y1 = E[e * 4 + 3];
-      if (y0 > lat !== y1 > lat && lng < x0 + ((lat - y0) * (x1 - x0)) / (y1 - y0)) inside = !inside;
-    }
-    return inside;
-  }
-}
-
-/** A region polygon with its bounding box, tested on its own (regions may overlap). */
-interface Region {
-  name: string;
-  bbox: [number, number, number, number];
-  index: RingIndex;
-  glyphs?: Partial<Record<GlyphKind, number>>;
-}
-
-function ringsOf(geometry: Polygon | MultiPolygon): Ring[] {
-  return geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat();
-}
-
-function region(f: Feature<Polygon | MultiPolygon>, name: string, glyphs?: Region['glyphs']): Region {
-  const rings = ringsOf(f.geometry);
-  let w = Infinity;
-  let s = Infinity;
-  let e = -Infinity;
-  let n = -Infinity;
-  for (const r of rings)
-    for (const [x, y] of r) {
-      w = Math.min(w, x);
-      e = Math.max(e, x);
-      s = Math.min(s, y);
-      n = Math.max(n, y);
-    }
-  return { name, bbox: [w, s, e, n], index: new RingIndex(rings), glyphs };
-}
-
-const hit = (regions: Region[], lng: number, lat: number) =>
-  regions.find((r) => lng >= r.bbox[0] && lng <= r.bbox[2] && lat >= r.bbox[1] && lat <= r.bbox[3] && r.index.contains(lng, lat));
-
-function unit(lng: number, lat: number): [number, number, number] {
-  const l = (lng * Math.PI) / 180;
-  const p = (lat * Math.PI) / 180;
-  return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
-}
-
-/**
- * The land's edge (coasts and lake shores) as points every few km, bucketed
- * by 1° cell, for "how far to the nearest shore?" queries.
- */
-class ShoreIndex {
-  private readonly cells = new Map<number, number[]>();
-  count = 0;
-
-  constructor(rings: Ring[], stepKm = 8) {
-    for (const ring of rings) {
-      for (let i = 0; i < ring.length - 1; i++) {
-        const a = ring[i];
-        const b = ring[i + 1];
-        // Natural Earth cuts land along the antimeridian and the South Pole: not real shores.
-        if (Math.abs(a[0]) > 179.99 && Math.abs(b[0]) > 179.99 && Math.sign(a[0]) === Math.sign(b[0])) continue;
-        if (a[1] < -89.9 && b[1] < -89.9) continue;
-        const km = geoDistance(a as [number, number], b as [number, number]) * R_KM;
-        const n = Math.max(1, Math.ceil(km / stepKm));
-        const lerp = geoInterpolate(a as [number, number], b as [number, number]);
-        for (let k = 0; k < n; k++) this.add(lerp(k / n) as [number, number]);
-      }
-    }
-  }
-
-  private add([lng, lat]: [number, number]): void {
-    const key = this.key(Math.floor(lat), Math.floor(lng));
-    const [x, y, z] = unit(lng, lat);
-    const list = this.cells.get(key);
-    if (list) list.push(x, y, z);
-    else this.cells.set(key, [x, y, z]);
-    this.count++;
-  }
-
-  private key(row: number, col: number): number {
-    return (row + 90) * 360 + (((col + 180) % 360) + 360) % 360;
-  }
-
-  /** Distance to the nearest shore point, km, or Infinity if none is within `limitKm`. */
-  distanceKm(lng: number, lat: number, limitKm: number): number {
-    const [x, y, z] = unit(lng, lat);
-    const dLat = limitKm / KM_PER_DEG + 1;
-    const r0 = Math.max(-90, Math.floor(lat - dLat));
-    const r1 = Math.min(89, Math.floor(lat + dLat));
-    const maxAbs = Math.min(89.9, Math.max(Math.abs(r0), Math.abs(r1 + 1)));
-    const dLng = limitKm / (KM_PER_DEG * Math.cos((maxAbs * Math.PI) / 180)) + 1;
-    const span = dLng >= 180 ? 180 : Math.ceil(dLng);
-    const c0 = Math.floor(lng) - span;
-    const c1 = span === 180 ? c0 + 359 : Math.floor(lng) + span;
-    let best = -2;
-    for (let r = r0; r <= r1; r++) {
-      for (let c = c0; c <= c1; c++) {
-        const list = this.cells.get(this.key(r, c));
-        if (!list) continue;
-        for (let i = 0; i < list.length; i += 3) {
-          const d = x * list[i] + y * list[i + 1] + z * list[i + 2];
-          if (d > best) best = d;
-        }
-      }
-    }
-    if (best < -1) return Infinity;
-    const km = Math.acos(Math.min(1, best)) * R_KM;
-    return km <= limitKm ? km : Infinity;
-  }
-}
 
 /** A smooth deterministic field on the sphere in about [-1, 1]: a sum of plane waves in random directions. */
 function smoothField(seed: number, waves = 7): (lng: number, lat: number) => number {
@@ -267,106 +132,25 @@ function smoothField(seed: number, waves = 7): (lng: number, lat: number) => num
 
 const rippleField = smoothField(SEED + 1);
 
-/** Accepted glyphs, bucketed in 3D cells on the unit sphere for neighbour queries. */
-class Placed {
-  readonly all: (Decoration & { v: [number, number, number] })[] = [];
-  private cells = new Map<string, number[]>();
-  private size = 1;
-
-  /** Re-bucket with cells at least `maxDeg` of arc across. */
-  rebucket(maxDeg: number): void {
-    this.size = 2 * Math.sin((Math.min(180, maxDeg) * Math.PI) / 360) || 1;
-    this.cells = new Map();
-    for (let i = 0; i < this.all.length; i++) this.bucket(i);
-  }
-
-  private keyOf(v: [number, number, number], dx = 0, dy = 0, dz = 0): string {
-    return `${Math.floor(v[0] / this.size) + dx},${Math.floor(v[1] / this.size) + dy},${Math.floor(v[2] / this.size) + dz}`;
-  }
-
-  private bucket(i: number): void {
-    const k = this.keyOf(this.all[i].v);
-    const list = this.cells.get(k);
-    if (list) list.push(i);
-    else this.cells.set(k, [i]);
-  }
-
-  add(d: Decoration): void {
-    this.all.push({ ...d, v: unit(d.lng, d.lat) });
-    this.bucket(this.all.length - 1);
-  }
-
-  /** Is `kind` at `level` far enough from every glyph already placed? */
-  fits(lng: number, lat: number, kind: GlyphKind, level: number): boolean {
+/** Accepted glyphs, bucketed for neighbour queries. */
+class Placed extends SphereBuckets<Decoration & { v: Vec3 }> {
+  /**
+   * Is `kind` at `level` far enough from every glyph already placed (but
+   * `except`)? `sameDesert` picks the desert glyphs in its own desert.
+   */
+  fits(lng: number, lat: number, kind: DecorationKind, level: number, sameDesert?: (o: Decoration) => boolean, except?: Decoration): boolean {
     const v = unit(lng, lat);
-    for (let dx = -1; dx <= 1; dx++)
-      for (let dy = -1; dy <= 1; dy++)
-        for (let dz = -1; dz <= 1; dz++) {
-          const list = this.cells.get(this.keyOf(v, dx, dy, dz));
-          if (!list) continue;
-          for (const i of list) {
-            const o = this.all[i];
-            const need = (minSeparationDeg(kind, level, o.kind, o.level) * Math.PI) / 180;
-            const dot = v[0] * o.v[0] + v[1] * o.v[1] + v[2] * o.v[2];
-            if (Math.acos(Math.min(1, dot)) < need) return false;
-          }
-        }
+    for (const o of this.near(v)) if (o !== except && angleDeg(v, o.v) < minSeparationDeg(kind, level, o.kind, o.level, sameDesert?.(o))) return false;
     return true;
   }
 }
 
-// ----------------------------------------------------------------- data ---
-
-async function regionsSource(): Promise<FeatureCollection<Polygon | MultiPolygon>> {
-  const path = resolve(CACHE, `${REGIONS}.geojson`);
-  if (!existsSync(path)) {
-    console.log(`Downloading ${NE_URL}`);
-    const res = await fetch(NE_URL);
-    if (!res.ok) throw new Error(`${NE_URL}: ${res.status}`);
-    await mkdir(CACHE, { recursive: true });
-    await writeFile(path, await res.text());
-  }
-  return JSON.parse(await readFile(path, 'utf8'));
-}
-
-async function readJson<T>(rel: string): Promise<T> {
-  return JSON.parse(await readFile(resolve(ROOT, rel), 'utf8')) as T;
-}
-
-/** Shuffle in place with a seeded generator. */
-function shuffle<T>(xs: T[], rnd: () => number): T[] {
-  for (let i = xs.length - 1; i > 0; i--) {
-    const j = Math.floor(rnd() * (i + 1));
-    [xs[i], xs[j]] = [xs[j], xs[i]];
-  }
-  return xs;
-}
-
-/** A jittered grid of points roughly `step` degrees apart, of equal area across the sphere. */
-function jitteredGrid(step: number, rnd: () => number): [number, number][] {
-  const out: [number, number][] = [];
-  for (let lat0 = -90; lat0 < 90; lat0 += step) {
-    const mid = lat0 + step / 2;
-    const cols = Math.max(1, Math.round(360 / (step / Math.max(0.05, Math.cos((mid * Math.PI) / 180)))));
-    const w = 360 / cols;
-    for (let c = 0; c < cols; c++) {
-      const lng = -180 + (c + rnd()) * w;
-      // Uniform in area within the row: sample sin(lat) uniformly.
-      const s0 = Math.sin((lat0 * Math.PI) / 180);
-      const s1 = Math.sin((Math.min(90, lat0 + step) * Math.PI) / 180);
-      const lat = (Math.asin(s0 + (s1 - s0) * rnd()) * 180) / Math.PI;
-      out.push([round2(lng), round2(lat)]);
-    }
-  }
-  return out;
-}
-
-function variantCount(kind: GlyphKind): number {
+function variantCount(kind: DecorationKind): number {
   return GLYPHS.filter((g) => g.kind === kind).length;
 }
 
-function pickWeighted(weights: Partial<Record<GlyphKind, number>>, rnd: () => number): GlyphKind {
-  const entries = Object.entries(weights) as [GlyphKind, number][];
+function pickWeighted(weights: Partial<Record<DecorationKind, number>>, rnd: () => number): DecorationKind {
+  const entries = Object.entries(weights) as [DecorationKind, number][];
   const total = entries.reduce((s, [, w]) => s + w, 0);
   let r = rnd() * total;
   for (const [k, w] of entries) {
@@ -379,23 +163,21 @@ function pickWeighted(weights: Partial<Record<GlyphKind, number>>, rnd: () => nu
 // ----------------------------------------------------------------- main ---
 
 async function main(): Promise<void> {
-  const topo = await readJson<Topology>('src/data/globe.topo.json');
-  const polys = (name: string): Ring[] =>
-    (feature(topo as never, topo.objects[name] as never) as unknown as FeatureCollection<Polygon | MultiPolygon>).features.flatMap((f) => ringsOf(f.geometry));
-  const landRings = polys('land');
-  const lakeRings = polys('lakes');
-  const land = new RingIndex(landRings);
-  const lakes = new RingIndex(lakeRings);
-  const shores = new ShoreIndex([...landRings, ...lakeRings]);
+  const globe = await globeRings();
+  const land = new RingIndex(globe.land);
+  const lakes = new RingIndex(globe.lakes);
+  const shores = new ShoreIndex([...globe.land, ...globe.lakes]);
   console.log(`Shore points: ${shores.count.toLocaleString()}`);
 
-  const ne = await regionsSource();
-  const mountains = ne.features.filter((f) => f.properties?.FEATURECLA === 'Range/mtn').map((f) => region(f, String(f.properties?.NAME)));
+  const ne = await naturalEarthRegions();
+  const rangesFc = await readJson<FeatureCollection<Polygon | MultiPolygon, { name: string }>>('data/decorations/mountain-ranges.json');
+  const mountains = rangesFc.features.map((f) => region(f.geometry, f.properties.name, null));
+  const rangeEdges = new ShoreIndex(rangesFc.features.flatMap((f) => ringsOf(f.geometry)));
   const deserts = ne.features
     .filter((f) => f.properties?.FEATURECLA === 'Desert' && !NOT_DESERTS.has(String(f.properties?.NAME)))
-    .map((f) => region(f, String(f.properties?.NAME)));
-  const forestsFc = await readJson<FeatureCollection<Polygon, { name: string; glyphs: Partial<Record<GlyphKind, number>> }>>('data/decorations/forests.json');
-  const forests = forestsFc.features.map((f) => region(f, f.properties.name, f.properties.glyphs));
+    .map((f) => region(f.geometry, String(f.properties?.NAME), null));
+  const forestsFc = await readJson<FeatureCollection<Polygon, { name: string; glyphs: Partial<Record<DecorationKind, number>> }>>('data/decorations/forests.json');
+  const forests = forestsFc.features.map((f) => region(f.geometry, f.properties.name, f.properties.glyphs));
   const routes = await readJson<FeatureCollection<LineString, { name: string }>>('data/decorations/sea-routes.json');
   console.log(`Regions: ${mountains.length} mountain ranges, ${deserts.length} deserts, ${forests.length} forests; ${routes.features.length} sea routes`);
 
@@ -403,14 +185,19 @@ async function main(): Promise<void> {
   const placed = new Placed();
   const counts = new Map<string, number>();
   const keep = (d: Decoration) => {
-    placed.add(d);
+    placed.add({ ...d, v: unit(d.lng, d.lat) });
     counts.set(`${d.level} ${d.kind}`, (counts.get(`${d.level} ${d.kind}`) ?? 0) + 1);
   };
-  const coastNeed = (kind: GlyphKind, level: number) => Math.max(MIN_COAST_KM[kind], 0.45 * LEVEL_DEG[level] * KM_PER_DEG * FOOTPRINT[kind]);
-  const clearOfShore = (lng: number, lat: number, kind: GlyphKind, level: number) => {
+  /** How far a glyph's ink reaches from its anchor at the zoom where its level first appears, km. */
+  const footprintKm = (kind: DecorationKind, level: number) => 0.45 * LEVEL_DEG[level] * KM_PER_DEG * FOOTPRINT[kind];
+  const coastNeed = (kind: DecorationKind, level: number) => Math.max(MIN_COAST_KM[kind], footprintKm(kind, level));
+  const clearOfShore = (lng: number, lat: number, kind: DecorationKind, level: number) => {
     const need = coastNeed(kind, level);
     return shores.distanceKm(lng, lat, need) === Infinity;
   };
+  /** Land glyphs keep their footprint clear of the mountain ranges, as of the coast. */
+  const clearOfRanges = (lng: number, lat: number, kind: DecorationKind, level: number) =>
+    rangeEdges.distanceKm(lng, lat, Math.max(MIN_RANGE_KM, footprintKm(kind, level))) === Infinity;
   const scale = (lo = 0.88, hi = 1.08) => round2(lo + (hi - lo) * rnd());
 
   // Sea monsters first: fixed spots, checked rather than searched for.
@@ -450,15 +237,14 @@ async function main(): Promise<void> {
     }
 
     for (const [lng, lat] of shuffle(jitteredGrid(LEVEL_DEG[level] / 2, rnd), rnd)) {
-      let kind: GlyphKind | null = null;
+      let kind: DecorationKind | null = null;
       if (land.contains(lng, lat)) {
-        if (lakes.contains(lng, lat)) continue;
-        if (hit(mountains, lng, lat)) kind = 'mountain';
-        else if (hit(deserts, lng, lat)) kind = 'desert';
+        if (lakes.contains(lng, lat) || hit(mountains, lng, lat)) continue;
+        if (hit(deserts, lng, lat)) kind = 'desert';
         else {
           const forest = hit(forests, lng, lat);
-          if (!forest?.glyphs) continue;
-          const weights = { ...forest.glyphs };
+          if (!forest) continue;
+          const weights = { ...forest.props };
           // Palms crowd the coasts and thin out inland.
           if (weights.palm) weights.palm *= shores.distanceKm(lng, lat, 400) === Infinity ? 0.4 : 2.5;
           kind = pickWeighted(weights, rnd);
@@ -467,9 +253,51 @@ async function main(): Promise<void> {
         kind = 'ripple';
       }
       if (!kind || !placed.fits(lng, lat, kind, level) || !clearOfShore(lng, lat, kind, level)) continue;
+      if (kind !== 'ripple' && !clearOfRanges(lng, lat, kind, level)) continue;
       keep({ lng, lat, kind, variant: Math.floor(rnd() * variantCount(kind)), level, scale: kind === 'ripple' ? scale(0.85, 1.1) : scale() });
     }
   }
+
+  // Small deserts: top each up to a few glyphs at the level shown once its
+  // continent fills the screen, closer together within the desert than the
+  // spacing would allow. First by showing some of its finer-level glyphs
+  // sooner, then, if need be, with new glyphs a fixed distance (not the
+  // glyph's footprint) from the coast and the mountains. A desert counts the
+  // glyphs of any desert around it too, so the named ergs within the Sahara
+  // are left as they are.
+  placed.rebucket(LEVEL_DEG[0] * Math.max(...Object.values(SPACING)));
+  const topUps: string[] = [];
+  for (const d of deserts) {
+    const edge = new ShoreIndex(d.rings, 5);
+    const near = (g: Decoration) => inRegion(d, g.lng, g.lat) || edge.distanceKm(g.lng, g.lat, DESERT_NEAR_KM) !== Infinity;
+    const same = (o: Decoration) => o.kind === 'desert' && inRegion(d, o.lng, o.lat);
+    let shown = placed.all.filter((g) => g.kind === 'desert' && g.level <= DESERT_TOPUP_LEVEL && near(g)).length;
+    if (shown >= DESERT_MIN_SHOWN) continue;
+    let promoted = 0;
+    let added = 0;
+    const finer = shuffle(
+      placed.all.filter((g) => same(g) && g.level > DESERT_TOPUP_LEVEL),
+      rnd,
+    ).sort((a, b) => a.level - b.level);
+    for (const g of finer) {
+      if (shown >= DESERT_MIN_SHOWN) break;
+      if (!placed.fits(g.lng, g.lat, 'desert', DESERT_TOPUP_LEVEL, same, g)) continue;
+      g.level = DESERT_TOPUP_LEVEL;
+      shown++;
+      promoted++;
+    }
+    for (const [lng, lat] of shuffle(jitteredGrid(0.2, rnd, d.bbox), rnd)) {
+      if (shown >= DESERT_MIN_SHOWN) break;
+      if (!inRegion(d, lng, lat) || !land.contains(lng, lat) || lakes.contains(lng, lat) || hit(mountains, lng, lat)) continue;
+      if (shores.distanceKm(lng, lat, MIN_COAST_KM.desert) !== Infinity || rangeEdges.distanceKm(lng, lat, MIN_RANGE_KM) !== Infinity) continue;
+      if (!placed.fits(lng, lat, 'desert', DESERT_TOPUP_LEVEL, same)) continue;
+      keep({ lng, lat, kind: 'desert', variant: Math.floor(rnd() * variantCount('desert')), level: DESERT_TOPUP_LEVEL, scale: scale() });
+      shown++;
+      added++;
+    }
+    topUps.push(`${d.name} ${promoted} shown sooner, ${added} added${shown < DESERT_MIN_SHOWN ? ` (only ${shown} fit)` : ''}`);
+  }
+  console.log(`Small deserts topped up: ${topUps.join('; ') || 'none'}`);
 
   const list: Decoration[] = placed.all.map(({ v: _v, ...d }) => d);
   const about =

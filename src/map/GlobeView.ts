@@ -11,7 +11,7 @@
  *   - The brass meridian ring and the wooden horizon ring and stand are drawn
  *     around the globe; they scale with zoom but never rotate.
  *   - Hand-sketched decorations (mountains, deserts, forests, ripples, ships;
- *     decorLayer.ts) are printed on the land and sea, under the rivers,
+ *     decorLayer.ts, mountainLayer.ts) are printed on the land and sea, under the rivers,
  *     coastlines and everything in the overlay.
  *
  * Gestures, screen-to-globe conversion and view fitting are in globeMath.ts.
@@ -23,6 +23,8 @@ import type { Feature, FeatureCollection, MultiLineString } from 'geojson';
 import { guessMarkerMarkup, sealMarkerMarkup } from './ornaments';
 import { DecorLayer } from './decorLayer';
 import type { Decoration } from './decorations';
+import { MountainLayer } from './mountainLayer';
+import type { Peak } from './mountains';
 import { mulberry32 } from '../game/schedule';
 import { fastView, prepare, preparePolygons, traceLines, tracePolygons, type Prepared, type PreparedPolygon } from './fastOrtho';
 import { CELL_COLS, CELL_DEG, CELL_ROWS, cellBounds, cellId, type GlobeBase } from './globeData';
@@ -178,6 +180,7 @@ export class GlobeView {
   private readonly seams = prepare(goreSeams());
   private readonly cracks = prepare(craquelure());
   private decor: DecorLayer | null = null;
+  private mountains: MountainLayer | null = null;
   private decorOn = true;
 
   private width = 0;
@@ -259,6 +262,12 @@ export class GlobeView {
   /** The decorations to print on the globe (null for none yet). */
   setDecorations(list: Decoration[] | null): void {
     this.decor = list ? new DecorLayer(list) : null;
+    this.invalidate();
+  }
+
+  /** The mountain peaks to print on the globe, in drawing order (null for none yet). */
+  setMountains(list: Peak[] | null): void {
+    this.mountains = list ? new MountainLayer(list) : null;
     this.invalidate();
   }
 
@@ -434,8 +443,10 @@ export class GlobeView {
     traceLines(ctx, this.seams, v);
     ctx.stroke();
 
-    // Mountains, deserts, forests, ripples and ships, printed on the gores.
+    // Deserts, forests, ripples and ships, printed on the gores; then the
+    // mountain ranges over them, so nothing sits on top of a chain.
     if (this.decor && this.decorOn) this.decor.draw(ctx, v, this.dpr, this.width, this.height, this.moving);
+    if (this.mountains && this.decorOn) this.mountains.draw(ctx, v, this.dpr, this.width, this.height, this.moving);
 
     if (full) {
       ctx.strokeStyle = PALETTE.river;

@@ -7,9 +7,11 @@ import countriesUrl from './data/countries.topo.json?url';
 import questionsUrl from './data/questions.json?url';
 import readingUrl from './data/reading.json?url';
 import decorationsUrl from './data/decorations.json?url';
+import mountainsUrl from './data/mountains.json?url';
 import scheduleData from './data/schedule.json';
 import { GlobeView } from './map/GlobeView';
 import { decodeDecorations, type DecorationFile } from './map/decorations';
+import { decodeMountains, type MountainFile } from './map/mountains';
 import type { GlobeBase } from './map/globeData';
 import { applyPaperTexture } from './map/texture';
 import { App } from './ui/App';
@@ -74,16 +76,20 @@ const store = new LocalStore(() => londonDateKey());
 const route = resolveRoute(location.search, todayKey, (day) => store.playedGame(day) != null);
 
 // Map decorations (mountains, deserts, forests, ripples, ships): on unless
-// the player turned them off. Their placements are a file of their own,
-// fetched once the globe is up, and only while they are wanted.
+// the player turned them off. Their placements are files of their own (the
+// mountain ranges apart from the rest), fetched once the globe is up, and
+// only while they are wanted.
 const decorButton = zoomControls.querySelector<HTMLButtonElement>('[data-toggle="decorations"]')!;
 let decorations: Promise<void> | null = null;
 function showDecorations(on: boolean): void {
   decorButton.setAttribute('aria-pressed', String(on));
   map.setDecorationsVisible(on);
   if (on && !decorations) {
-    decorations = getJson<DecorationFile>(decorationsUrl, 'Map decorations')
-      .then((file) => map.setDecorations(decodeDecorations(file)))
+    decorations = Promise.all([
+      getJson<DecorationFile>(decorationsUrl, 'Map decorations').then((file) => map.setDecorations(decodeDecorations(file))),
+      getJson<MountainFile>(mountainsUrl, 'Mountain ranges').then((file) => map.setMountains(decodeMountains(file))),
+    ])
+      .then(() => undefined)
       .catch((err) => {
         console.warn(err);
         decorations = null;

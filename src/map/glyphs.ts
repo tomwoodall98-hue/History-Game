@@ -43,6 +43,8 @@ export const SKETCH = {
   mountainWash: '#a8865c',
   desertWash: '#c79d4e',
   seaWash: '#8fa9a0',
+  /** A paler ink for the filler peaks that fill out a mountain range's width. */
+  faintInk: '#8d6d4b',
 };
 
 type Pt = [number, number];
@@ -823,6 +825,9 @@ export const GLYPHS: readonly GlyphSpec[] = [
 
 export const glyphId = (g: Pick<GlyphSpec, 'kind' | 'variant'>): string => `${g.kind}-${g.variant}`;
 
+/** The atlas cell of a mountain glyph drawn in the faint ink (filler peaks). */
+export const faintId = (g: Pick<GlyphSpec, 'kind' | 'variant'>): string => `${glyphId(g)}-faint`;
+
 /** A stable seed per glyph, so its wobble is the same on every load. */
 function seedOf(g: GlyphSpec): number {
   let h = 2166136261;
@@ -834,10 +839,10 @@ function seedOf(g: GlyphSpec): number {
  * Draws a glyph with its top-left corner at the current origin of `ctx`,
  * at `scale` device pixels per nominal pixel.
  */
-export function drawGlyph(ctx: CanvasRenderingContext2D, g: GlyphSpec, scale: number): void {
+export function drawGlyph(ctx: CanvasRenderingContext2D, g: GlyphSpec, scale: number, ink: string = SKETCH.ink): void {
   ctx.save();
   ctx.scale(scale, scale);
-  const pen = new Pen(ctx, seedOf(g));
+  const pen = new Pen(ctx, seedOf(g), ink);
   if (g.wash) {
     const washPen = new Pen(ctx, seedOf(g) ^ 0x5eed);
     const [cx, cy, rx, ry] = g.washAt ?? [0.5, 0.6, 0.5, 0.42];
@@ -867,12 +872,15 @@ export interface GlyphAtlas {
 const PAD = 1.5;
 
 /**
- * Bakes every glyph into one
- * canvas, packed in shelves. Drawing a glyph on the globe is then a single
- * drawImage from this sheet.
+ * Bakes every glyph into one canvas, packed in shelves, and each mountain a
+ * second time in the faint ink (faintId). Drawing a glyph on the globe is
+ * then a single drawImage from this sheet.
  */
 export function buildGlyphAtlas(scale: number, doc: Document = document): GlyphAtlas {
-  const entries = GLYPHS.map((g) => ({ id: glyphId(g), g }));
+  const entries = [
+    ...GLYPHS.map((g) => ({ id: glyphId(g), g, ink: SKETCH.ink })),
+    ...GLYPHS.filter((g) => g.kind === 'mountain').map((g) => ({ id: faintId(g), g, ink: SKETCH.faintInk })),
+  ];
   const maxW = 160; // shelf width, nominal px
   const cells = new Map<string, AtlasCell>();
   let x = 0;
@@ -902,7 +910,7 @@ export function buildGlyphAtlas(scale: number, doc: Document = document): GlyphA
   for (const { e, x: px, y: py } of placed) {
     ctx.save();
     ctx.translate(Math.round((px + PAD) * scale), Math.round((py + PAD) * scale));
-    drawGlyph(ctx, e.g, scale);
+    drawGlyph(ctx, e.g, scale, e.ink);
     ctx.restore();
     cells.set(e.id, {
       sx: Math.round(px * scale),
