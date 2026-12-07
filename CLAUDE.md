@@ -32,3 +32,22 @@ To announce new features:
 
 Other UI tests pass `{ notice: null }` to the App so the notice never covers
 what they test.
+
+## Preview safety (applies to every feature)
+
+Only the production site (GitHub Pages: `PRODUCTION_HOST` in
+`src/game/site.ts`, decided from `location.hostname` at runtime) may write to
+Supabase. Everywhere else (Netlify deploy previews, localhost) is a preview:
+it never submits results, claims usernames or creates/joins/manages leagues,
+and shows the banner "Preview: scores are not saved to leaderboards".
+Read-only calls (stats, leaderboards) are fine.
+
+- The guard is the Supabase caller (`createCaller` in `src/game/statsApi.ts`,
+  `readOnly`): in a preview it sends only paths in `READ_ONLY_PATHS`
+  (`site.ts`) and refuses everything else without a request. A new Supabase
+  call is therefore blocked in previews by default; add it to
+  `READ_ONLY_PATHS` only if its SQL function is `stable` (a test checks).
+- Any new write must go through that caller, never a raw `fetch`, and the
+  App should also skip it when `preview` is set (as `submitIfDue` does).
+- Changes to the live database go in `supabase/migrations/` and must be
+  backwards-compatible (run before merging); keep the setup scripts in step.

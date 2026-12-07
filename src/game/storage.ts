@@ -7,6 +7,7 @@ import type { SavedGame, Stats, Persistence, PastDay, SubmissionState, RoundResu
 import type { Units } from './scoring';
 import { addDays, daysBetween } from './daily';
 import { NEVER_SNOOZED, parseClaimPrompt, snoozeClaim } from './claimPrompt';
+import { isHintLevel } from './hints';
 
 /**
  * The key keeps its original name; the format inside it carries its own
@@ -97,7 +98,8 @@ function isRound(v: unknown): v is RoundResult {
     Number.isFinite(r.distanceKm) &&
     r.distanceKm >= 0 &&
     typeof r.score === 'number' &&
-    (r.countryFloor === undefined || typeof r.countryFloor === 'number')
+    (r.countryFloor === undefined || typeof r.countryFloor === 'number') &&
+    (r.hints === undefined || isHintLevel(r.hints))
   );
 }
 
@@ -111,6 +113,7 @@ function compactRound(r: RoundResult): RoundResult {
     distanceKm: round(r.distanceKm, 1),
     score: r.score,
     ...(r.countryFloor ? { countryFloor: r.countryFloor } : {}),
+    ...(r.hints ? { hints: r.hints } : {}),
   };
 }
 
@@ -129,7 +132,10 @@ function isSavedGame(v: unknown): v is SavedGame {
     typeof g.puzzle === 'number' &&
     Array.isArray(g.questionIds) &&
     Array.isArray(g.rounds) &&
-    typeof g.finished === 'boolean'
+    typeof g.finished === 'boolean' &&
+    (g.pendingHints === undefined || isHintLevel(g.pendingHints)) &&
+    // A round's hints are what it scored with: a malformed count can't be trusted.
+    g.rounds.every((r) => !r || r.hints === undefined || isHintLevel(r.hints))
   );
 }
 

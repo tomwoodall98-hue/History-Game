@@ -35,6 +35,22 @@ import { routeQuery } from '../game/route';
 import { h, roman, countUp, copyText } from './dom';
 import { WhatsNew } from './whatsNew';
 import { noticeDue, parseNotice, type Notice, type NoticeAction } from '../game/whatsNew';
+import {
+  HINTS_PER_GAME,
+  HINTS_PER_ROUND,
+  HINT_CIRCLE_TEXT,
+  circleOutline,
+  continentHintText,
+  hintButtonLabel,
+  hintCircle,
+  hintCost,
+  hintedScore,
+  hintsLeft,
+  nextHint,
+  takeHint,
+  type HintLevel,
+} from '../game/hints';
+import { PREVIEW_BANNER } from '../game/site';
 import whatsNewData from '../data/whatsNew.json';
 
 /** The notice in src/data/whatsNew.json; null (and a warning) if the file doesn't check out. */
@@ -57,13 +73,26 @@ export interface AppExtras {
   notice?: Notice | null;
   /** The code a join link (?join=CODE) opened the page with. */
   joinCode?: string | null;
+  /**
+   * Not the production site (see game/site.ts): nothing is submitted, and a
+   * banner says scores aren't saved. The services are read-only too.
+   */
+  preview?: boolean;
 }
 
 const PIPS = 7;
 /** Longest wait for the country outlines before scoring on distance alone. */
 const COUNTRIES_WAIT_MS = 8000;
 
-const floorNote = (floor: number) => `Right country, so at least ${formatNumber(floor)} points.`;
+const floorNote = (floor: number, hints = 0) =>
+  `Right country, so at least ${formatNumber(floor)} points${hints ? ` before ${hints === 1 ? 'the hint' : 'the hints'}` : ''}.`;
+
+/** The light-bulbs for a round's hints. */
+const bulbs = (hints: number) => '💡'.repeat(hints);
+
+/** "Hint used: continent (−25%)", "Hints used: continent and region (−50%)". */
+const hintsUsedText = (hints: number) =>
+  `${hints === 1 ? 'Hint' : 'Hints'} used: ${hints >= 2 ? 'continent and region' : 'continent'} (${hintCost(Math.min(hints, 2) as HintLevel)})`;
 
 /** Link to a day (played, reviewed or practised), or (with no day) back to today's puzzle. */
 const dayHref = (dateKey?: string, mode?: PuzzleMode) => `${location.pathname}${routeQuery(dateKey, mode)}`;
@@ -160,6 +189,8 @@ export class App {
   private submission: Promise<void> | null = null;
   /** "What's new", if there is a notice. */
   private readonly whatsNew: WhatsNew | null;
+  /** Not the production site: never submits, and says so. */
+  private readonly preview: boolean;
 
   constructor(
     private readonly root: HTMLElement,
@@ -181,6 +212,7 @@ export class App {
   ) {
     // Leagues sit on the roll, so they need the stats service too.
     this.leagues = statsService ? (extras.leagues ?? null) : null;
+    this.preview = extras.preview === true;
     this.joinCode = this.leagues ? (extras.joinCode ?? null) : null;
     this.summaries = summaries;
     this.reading = reading;
@@ -243,6 +275,7 @@ export class App {
     this.panelVeil = h('div', { class: 'panel-veil', hidden: true }, this.panel);
     this.live = h('div', { class: 'sr-only', 'aria-live': 'polite', 'aria-atomic': 'true' });
     root.append(this.compass, this.header, this.slip, this.panelVeil, this.live);
+    if (this.preview) root.append(h('p', { class: 'preview-banner', role: 'note' }, PREVIEW_BANNER));
     // After the page itself, like the gazetteer: it sits above everything.
     if (this.whatsNew) root.append(this.whatsNew.element);
     this.readMore = new ReadMore(puzzle.questions, () => this.game.rounds, summaries, reading);
@@ -268,7 +301,7 @@ export class App {
     }
     if (this.mode === 'review') this.showStep(0);
     else if (this.game.finished) this.showResults(false);
-    else if (this.game.rounds.length > 0 || this.game.pendingGuess) this.beginRound();
+    else if (this.game.rounds.length > 0 || this.game.pendingGuess || this.game.pendingHints) this.beginRound();
     else this.showStart();
     this.showNoticeIfDue();
   }
@@ -522,6 +555,7 @@ export class App {
         { class: 'slip-body' },
         h('h2', { class: 'event', id: 'event-title' }, q.event),
         h('p', { class: 'event-date' }, q.dateDisplay),
+        this.hintPanel(i),
       ),
       h('div', { class: 'slip-actions' }, hint, confirm),
     );
@@ -530,7 +564,9 @@ export class App {
     this.map.setPickEnabled(true);
     if (this.game.pendingGuess) this.onPick(this.game.pendingGuess);
     this.updateInsets();
-    this.map.resetView(i === 0 ? 0 : 700);
+    // Coming back to a round with the region hint taken: the circle again, in view.
+    if ((this.game.pendingHints ?? 0) >= 2) this.showHintCircle(i, i === 0 ? 0 : 700);
+    else this.map.resetView(i === 0 ? 0 : 700);
     this.announce(`Round ${i + 1} of ${ROUNDS}. ${q.event}, ${q.dateDisplay}. Place your mark on the map.`);
     // Keyboard players land on the map, ready to pan and press Space.
     if (this.keyboardMode) requestAnimationFrame(() => this.map.element.focus({ preventScroll: true }));
@@ -559,6 +595,78 @@ export class App {
     );
   }
 
+  // -------------------------------------------------------------- hints ---
+
+  /**
+   * The round's hints, under the event while it is in play: what has been
+   * revealed so far, the button for the next (with its cost) and how many
+   * the game has left.
+   */
+  private hintPanel(i: number): HTMLElement {
+    const q = this.question(i);
+    const taken = this.game.pendingHints ?? 0;
+    const next = nextHint(this.game, ROUNDS);
+    const left = hintsLeft(this.game);
+    const line = (text: string, cls = '') =>
+      h('p', { class: `hint-text${cls}` }, h('span', { class: 'hint-bulb', 'aria-hidden': 'true' }, '💡'), ' ', text);
+    const button =
+      taken < HINTS_PER_ROUND
+        ? h(
+            'button',
+            {
+              class: 'ink-button subtle small hint-button',
+              type: 'button',
+              disabled: next == null,
+              title: next == null ? 'No hints left in this game' : null,
+              onclick: () => this.useHint(),
+            },
+            hintButtonLabel((taken + 1) as 1 | 2),
+          )
+        : null;
+    return h(
+      'div',
+      { class: 'hints' },
+      taken >= 1 ? line(continentHintText(q)) : null,
+      taken >= 2 ? line(HINT_CIRCLE_TEXT, ' hint-circle-text') : null,
+      h('p', { class: 'hint-bar' }, button, h('span', { class: 'hints-left' }, `Hints left: ${left}`)),
+    );
+  }
+
+  /** Takes the next hint for the round in play: it is saved at once, so a reload can't take it back. */
+  private useHint(): void {
+    if (this.phase !== 'guess' || this.confirming) return;
+    const i = this.roundIndex;
+    const level = takeHint(this.game, ROUNDS);
+    if (level == null) return;
+    this.save();
+    const q = this.question(i);
+    const panel = this.hintPanel(i);
+    this.slip.querySelector('.hints')?.replaceWith(panel);
+    if (level === 2) this.showHintCircle(i, 800);
+    this.announce(
+      level === 1
+        ? `Hint: ${continentHintText(q)}. This round now scores three quarters of its points.`
+        : `Hint: a circle is shaded on the globe. ${HINT_CIRCLE_TEXT} This round now scores half its points.`,
+    );
+    // Keep the keyboard where it was: on the next hint, or on the map once there are no more.
+    const nextButton = panel.querySelector<HTMLButtonElement>('.hint-button:not([disabled])');
+    if (nextButton) nextButton.focus({ preventScroll: true });
+    else if (this.keyboardMode) this.map.element.focus({ preventScroll: true });
+  }
+
+  /** Shades the round's circle and turns the globe to it. */
+  private showHintCircle(i: number, duration: number): void {
+    const circle = hintCircle(this.question(i));
+    this.map.setHintCircle(circle);
+    void this.map.fitPoints(circleOutline(circle, 12), duration, 12);
+  }
+
+  /** "💡 Hint used: continent (−25%)" on the reveal and review; null with no hints. */
+  private hintNote(hints: number | undefined): HTMLElement | null {
+    if (!hints) return null;
+    return h('p', { class: 'hint-note' }, h('span', { class: 'hint-bulb', 'aria-hidden': 'true' }, bulbs(hints)), ' ', hintsUsedText(hints));
+  }
+
   private onPick(p: LngLat): void {
     if (this.phase !== 'guess') return;
     this.map.setGuess(p);
@@ -578,6 +686,7 @@ export class App {
     this.confirming = true;
     this.map.setPickEnabled(false);
     if (this.primary) this.primary.disabled = true;
+    for (const b of this.slip.querySelectorAll<HTMLButtonElement>('.hint-button')) b.disabled = true;
     const countries = await Promise.race([
       this.countries(),
       new Promise<null>((resolve) => window.setTimeout(() => resolve(null), COUNTRIES_WAIT_MS)),
@@ -586,8 +695,18 @@ export class App {
     const i = this.roundIndex;
     const q = this.question(i);
     const { distanceKm, score, countryFloor } = scoreGuess(q, guess, countries);
-    this.game.rounds.push({ questionId: q.id, guess, distanceKm, score, ...(countryFloor ? { countryFloor } : {}) });
+    // Hints are settled as the mark is confirmed: the round keeps them, and the next starts with none.
+    const hints = this.game.pendingHints ?? 0;
+    this.game.rounds.push({
+      questionId: q.id,
+      guess,
+      distanceKm,
+      score: hintedScore(score, hints),
+      ...(countryFloor ? { countryFloor } : {}),
+      ...(hints ? { hints } : {}),
+    });
     this.game.pendingGuess = null;
+    delete this.game.pendingHints;
     if (this.game.rounds.length >= ROUNDS) this.game.finished = true;
     this.save();
     this.showReveal(i, true);
@@ -625,7 +744,8 @@ export class App {
           h('span', { class: 'distance' }, distance, ' away'),
           this.unitToggle(() => (distance.textContent = formatDistance(r.distanceKm, this.units))),
         ),
-        r.countryFloor ? h('p', { class: 'floor-note' }, floorNote(r.countryFloor)) : null,
+        this.hintNote(r.hints),
+        r.countryFloor ? h('p', { class: 'floor-note' }, floorNote(r.countryFloor, r.hints)) : null,
         h('p', { class: 'note' }, q.note),
       ),
       h(
@@ -637,6 +757,8 @@ export class App {
     );
     this.slip.hidden = false;
     this.updateInsets();
+    // The circle stays on the reveal, so the answer can be seen inside it.
+    this.map.setHintCircle((r.hints ?? 0) >= 2 ? hintCircle(q) : null);
     // The guess is locked in, so the entry can be fetched while the reveal plays.
     this.readMore.prefetch(i);
     const token = ++this.revealToken;
@@ -651,7 +773,7 @@ export class App {
       void this.map.showAnswer(answer, r.guess, false);
     }
     this.announce(
-      `${formatNumber(r.score)} points. Your mark was ${formatDistance(r.distanceKm, this.units)} from the answer. ${r.countryFloor ? `${floorNote(r.countryFloor)} ` : ''}${q.note}`,
+      `${formatNumber(r.score)} points. Your mark was ${formatDistance(r.distanceKm, this.units)} from the answer. ${r.hints ? `${hintsUsedText(r.hints)}. ` : ''}${r.countryFloor ? `${floorNote(r.countryFloor, r.hints)} ` : ''}${q.note}`,
     );
     requestAnimationFrame(() => next.focus({ preventScroll: true }));
   }
@@ -696,6 +818,7 @@ export class App {
     this.map.clearMarkers();
     const rounds = this.game.rounds;
     const scores = rounds.map((r) => r.score);
+    const hintsTaken = rounds.reduce((n, r) => n + (r.hints ?? 0), 0);
     this.map.showReview(this.reviewItems());
 
     const mode = this.mode;
@@ -718,7 +841,7 @@ export class App {
       shareBtn.addEventListener('click', async () => {
         const url = location.href.split('#')[0].split('?')[0];
         const top = this.dayStats ? topPercent(this.dayStats) : null;
-        const text = shareText(this.puzzle.number, scores, url, archive, top);
+        const text = shareText(this.puzzle.number, scores, url, archive, top, hintsTaken);
         const ok = await copyText(text);
         shareStatus.textContent = ok ? 'Copied to clipboard' : 'Could not copy. Please copy it by hand.';
         if (!ok) shareStatus.append(h('pre', { class: 'share-fallback' }, text));
@@ -737,7 +860,8 @@ export class App {
       ...rounds.map((r, i) => {
         const q = this.question(i);
         const dist = knownDistance(r) ? formatDistance(r.distanceKm, this.units) : null;
-        const label = `Round ${i + 1}: ${q.event}, ${formatNumber(r.score)} points${dist ? `, ${dist} away` : ''}`;
+        const hintsLabel = r.hints ? `, with ${r.hints === 1 ? 'a hint' : `${r.hints} hints`}` : '';
+        const label = `Round ${i + 1}: ${q.event}, ${formatNumber(r.score)} points${dist ? `, ${dist} away` : ''}${hintsLabel}`;
         const average = h('span', { class: 'b-avg', 'aria-hidden': 'true' });
         const row = h(
           'button',
@@ -745,7 +869,12 @@ export class App {
           h('span', { class: 'b-num' }, roman(i + 1)),
           h('span', { class: 'b-title' }, q.event),
           h('span', { class: 'b-dist' }, dist ?? '—'),
-          h('span', { class: 'b-score' }, formatNumber(r.score)),
+          h(
+            'span',
+            { class: 'b-score' },
+            r.hints ? h('span', { class: 'b-hints', title: hintsUsedText(r.hints) }, bulbs(r.hints)) : null,
+            formatNumber(r.score),
+          ),
           h('span', { class: 'b-emoji', 'aria-hidden': 'true' }, emojiFor(r.score)),
         );
         this.averageCells.push({ cell: average, row, label });
@@ -779,6 +908,14 @@ export class App {
           ? h('p', { class: 'practice-compare' }, `Original: ${formatNumber(original)} · Practice: ${formatNumber(this.total)}`)
           : null,
         h('p', { class: 'emoji-row', 'aria-hidden': 'true' }, scores.map(emojiFor).join('')),
+        hintsTaken
+          ? h(
+              'p',
+              { class: 'results-hints' },
+              h('span', { class: 'hint-bulb', 'aria-hidden': 'true' }, '💡'),
+              ` ${hintsTaken} of ${HINTS_PER_GAME} hints used`,
+            )
+          : null,
         this.standingsSlot,
         this.claimSlot,
         table,
@@ -1121,7 +1258,7 @@ export class App {
    */
   private async submitIfDue(): Promise<void> {
     const service = this.statsService;
-    if (!service || this.submitTried || this.mode !== 'play' || this.puzzle.archive || !this.game.finished || this.game.rounds.length !== ROUNDS) return;
+    if (!service || this.preview || this.submitTried || this.mode !== 'play' || this.puzzle.archive || !this.game.finished || this.game.rounds.length !== ROUNDS) return;
     const date = this.game.dateKey;
     if (date !== this.clock.todayKey()) return; // the database takes only today's results
     const state = this.store.submission(date);
@@ -1130,7 +1267,8 @@ export class App {
     if (!playerId) return;
     this.submitTried = true;
     const rounds = this.game.rounds.map((r) => r.score);
-    const ok = await service.submit({ playerId, date, total: rounds.reduce((a, b) => a + b, 0), rounds });
+    const hints = this.game.rounds.map((r) => r.hints ?? 0);
+    const ok = await service.submit({ playerId, date, total: rounds.reduce((a, b) => a + b, 0), rounds, hints });
     this.store.recordSubmission(date, ok);
   }
 
@@ -1235,6 +1373,7 @@ export class App {
     );
     this.slip.hidden = false;
     this.updateInsets();
+    this.map.setHintCircle(null);
     this.map.highlightReview(null);
     requestAnimationFrame(() => back.focus({ preventScroll: true }));
   }
@@ -1303,7 +1442,8 @@ export class App {
             : null,
         ),
         known ? null : h('p', { class: 'missing-note' }, missing),
-        r.countryFloor ? h('p', { class: 'floor-note' }, floorNote(r.countryFloor)) : null,
+        this.hintNote(r.hints),
+        r.countryFloor ? h('p', { class: 'floor-note' }, floorNote(r.countryFloor, r.hints)) : null,
         h('p', { class: 'note' }, q.note),
       ),
       h(
@@ -1317,8 +1457,9 @@ export class App {
     this.slip.hidden = false;
     this.updateInsets();
     this.map.highlightReview(i);
+    this.map.setHintCircle((r.hints ?? 0) >= 2 ? hintCircle(q) : null);
     this.announce(
-      `Question ${i + 1} of ${n}. ${q.event}, ${q.dateDisplay}. ${formatNumber(r.score)} points${known ? `, ${formatDistance(r.distanceKm, this.units)} away` : `. ${missing}`}. ${q.note}`,
+      `Question ${i + 1} of ${n}. ${q.event}, ${q.dateDisplay}. ${formatNumber(r.score)} points${known ? `, ${formatDistance(r.distanceKm, this.units)} away` : `. ${missing}`}. ${r.hints ? `${hintsUsedText(r.hints)}. ` : ''}${q.note}`,
     );
     requestAnimationFrame(() => next.focus({ preventScroll: true }));
   }
@@ -1600,6 +1741,7 @@ export class App {
 
   private closeReview(): void {
     this.slip.hidden = true;
+    this.map.setHintCircle(null);
     this.map.highlightReview(null);
     this.showResults(false);
   }

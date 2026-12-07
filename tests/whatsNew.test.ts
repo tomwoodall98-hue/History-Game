@@ -20,6 +20,7 @@ import type { LeagueSummary } from '../src/game/leagues.ts';
 import { MAX_LEAGUES_PER_PLAYER, MAX_LEAGUE_MEMBERS } from '../src/game/leagues.ts';
 import { noticeDue, parseNotice, visibleItems, type Notice, type NoticeAction } from '../src/game/whatsNew.ts';
 import { LocalStore, parseStored } from '../src/game/storage.ts';
+import { HINTS_PER_GAME, hintButtonLabel } from '../src/game/hints.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const bank = JSON.parse(readFileSync(resolve(ROOT, 'src/data/questions.json'), 'utf8')) as Question[];
@@ -50,15 +51,16 @@ class MemoryStorage {
 
 // ---------------------------------------------------------- the data ---
 
-test('the data file is a valid notice: the December 2026 leagues announcement', () => {
+test('the data file is a valid notice: the December 2026 hints announcement', () => {
   const n = parseNotice(raw);
-  assert.equal(n.version, '2026-12-leagues');
-  assert.equal(n.showUntil, '2026-12-14');
+  assert.equal(n.version, '2026-12-hints');
+  assert.equal(n.showUntil, '2026-12-21', '14 days after hints were released on 7 December');
   assert.equal(n.heading, 'Notice to Explorers');
-  assert.equal(n.intro, 'A few new instruments have been added to the expedition kit.');
+  assert.equal(n.intro, 'Hints are the newest instrument in the expedition kit, for the hardest rounds. The others below arrived lately too.');
   assert.deepEqual(
     n.items.map((i) => [i.title, i.action?.label, i.action?.target, i.showIf]),
     [
+      ['Hints', undefined, undefined, undefined],
       ['Friend leagues', 'Start a league', 'start-league', undefined],
       ['Your Almanac', 'Open my Almanac', 'almanac', undefined],
       ['Usernames and leaderboards', 'Claim a username', 'claim-username', 'no-username'],
@@ -66,6 +68,17 @@ test('the data file is a valid notice: the December 2026 leagues announcement', 
     ],
   );
   for (const item of n.items) assert.ok(item.howTo.length > 20, `${item.id} says how`);
+  // The hints item: the costs, the budget, and the real button labels (as App.ts and hints.ts make them).
+  const hints = n.items[0];
+  assert.match(hints.description, /quarter of the round’s points/);
+  assert.match(hints.description, /halves them/);
+  assert.match(hints.description, /three hints a game/);
+  assert.match(hints.description, /up to two a round/);
+  assert.ok(hints.howTo.includes(`“${hintButtonLabel(1)}”`), 'the continent button, cost and all');
+  assert.ok(hints.howTo.includes(`“${hintButtonLabel(2)}”`), 'the region button');
+  assert.match(hints.howTo, /“Hints left”/);
+  assert.match(hints.howTo, /“Confirm”/);
+  assert.equal(HINTS_PER_GAME, 3, 'the notice says three');
 });
 
 test('a malformed notice is refused, naming the problem', () => {
@@ -79,7 +92,7 @@ test('a malformed notice is refused, naming the problem', () => {
   bad((n) => (n.showUntil = '14 December'), /showUntil/);
   bad((n) => (n.items = []), /items/);
   bad((n) => ((n.items as Record<string, unknown>[])[0].howTo = ''), /howTo/);
-  bad((n) => ((n.items as Record<string, unknown>[])[1].id = 'leagues'), /duplicate/);
+  bad((n) => ((n.items as Record<string, unknown>[])[1].id = 'hints'), /duplicate/);
   bad((n) => ((n.items as Record<string, unknown>[])[0].action = { label: 'Go', target: 'moon' }), /target/);
   bad((n) => ((n.items as Record<string, unknown>[])[0].showIf = 'tuesdays'), /showIf/);
   assert.throws(() => parseNotice(null));
@@ -94,18 +107,18 @@ test('it opens by itself only for returning players, until it expires or is clos
   assert.equal(due({}), true);
   assert.equal(due({ returning: false }), false, 'never for first-time players');
   assert.equal(due({ dismissed: true }), false, 'never again once closed');
-  assert.equal(due({ todayKey: '2026-12-14' }), true, 'up to and including showUntil');
-  assert.equal(due({ todayKey: '2026-12-15' }), false, 'not after it');
+  assert.equal(due({ todayKey: '2026-12-21' }), true, 'up to and including showUntil');
+  assert.equal(due({ todayKey: '2026-12-22' }), false, 'not after it');
   assert.equal(due({ todayKey: '2027-01-01' }), false);
 });
 
 test('the username item shows only for a player known to have no name; unavailable features are left out', () => {
   const ids = (username: string | null | undefined, missing: NoticeAction[] = []) =>
     visibleItems(notice, { username, available: (t) => !missing.includes(t) }).map((i) => i.id);
-  assert.deepEqual(ids(null), ['leagues', 'almanac', 'usernames', 'archive']);
-  assert.deepEqual(ids('Ada'), ['leagues', 'almanac', 'archive'], 'hidden for a player with a name');
-  assert.deepEqual(ids(undefined), ['leagues', 'almanac', 'archive'], 'and while the name isn’t known yet');
-  assert.deepEqual(ids(null, ['start-league', 'claim-username']), ['almanac', 'archive'], 'no server: no leagues or names');
+  assert.deepEqual(ids(null), ['hints', 'leagues', 'almanac', 'usernames', 'archive']);
+  assert.deepEqual(ids('Ada'), ['hints', 'leagues', 'almanac', 'archive'], 'hidden for a player with a name');
+  assert.deepEqual(ids(undefined), ['hints', 'leagues', 'almanac', 'archive'], 'and while the name isn’t known yet');
+  assert.deepEqual(ids(null, ['start-league', 'claim-username']), ['hints', 'almanac', 'archive'], 'no server: no leagues or names');
 });
 
 test('dismissals are kept per version on the device, and survive bad data', () => {
@@ -152,6 +165,7 @@ class FakeMap {
   getGuess() {
     return null;
   }
+  setHintCircle() {}
   clearMarkers() {}
   clearReview() {}
   resetView() {}
@@ -283,14 +297,14 @@ test('a first-time player never sees it by itself, but the link opens it', async
   assert.equal(text(dialog.querySelector('.wn-title')), 'Notice to Explorers');
   buttonIn(dialog, 'Got it')!.click();
   assert.equal(dialog.open, false);
-  assert.equal(store.noticeDismissed('2026-12-leagues'), true);
+  assert.equal(store.noticeDismissed('2026-12-hints'), true);
 });
 
 test('a returning player sees it over the start screen, once: Got it dismisses it for good on this device', async () => {
   const first = await newApp({ returning: true });
   assert.equal(first.root.dataset.phase, 'start', 'the start screen is behind it, ready to play');
   assert.equal(first.dialog.open, true);
-  assert.equal(text(first.dialog.querySelector('.wn-intro')), 'A few new instruments have been added to the expedition kit.');
+  assert.equal(text(first.dialog.querySelector('.wn-intro')), notice.intro);
   for (const item of first.dialog.querySelectorAll('.wn-item')) {
     assert.match(text(item.querySelector('.wn-howto')), /^How to: /, 'every item says how');
   }
@@ -303,10 +317,10 @@ test('a returning player sees it over the start screen, once: Got it dismisses i
   assert.equal(again.dialog.open, true, 'but it can be reopened any time');
 });
 
-test('it stops opening by itself after 14 December 2026, though the link still works', async () => {
-  const lastDay = await newApp({ returning: true, day: '2026-12-14' });
-  assert.equal(lastDay.dialog.open, true, 'still shown on the 14th');
-  const expired = await newApp({ returning: true, day: '2026-12-15' });
+test('it stops opening by itself after 21 December 2026, though the link still works', async () => {
+  const lastDay = await newApp({ returning: true, day: '2026-12-21' });
+  assert.equal(lastDay.dialog.open, true, 'still shown on the 21st');
+  const expired = await newApp({ returning: true, day: '2026-12-22' });
   assert.equal(expired.dialog.open, false, 'expired');
   buttonIn(expired.root.querySelector('.panel')!, 'What’s new')!.click();
   assert.equal(expired.dialog.open, true);
@@ -316,13 +330,13 @@ test('the close button, Escape and a tap outside each close it, and count as dis
   const x = await newApp({ returning: true });
   x.dialog.querySelector<HTMLButtonElement>('.wn-x')!.click();
   assert.equal(x.dialog.open, false);
-  assert.equal(x.store.noticeDismissed('2026-12-leagues'), true);
+  assert.equal(x.store.noticeDismissed('2026-12-hints'), true);
 
   const esc = await newApp({ returning: true });
   // Escape on a modal dialog fires `cancel`.
   esc.dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
   assert.equal(esc.dialog.open, false);
-  assert.equal(esc.store.noticeDismissed('2026-12-leagues'), true);
+  assert.equal(esc.store.noticeDismissed('2026-12-hints'), true);
   assert.equal(esc.root.dataset.phase, 'start', 'and the start screen is as it was');
 
   const tap = await newApp({ returning: true });
@@ -334,16 +348,16 @@ test('the close button, Escape and a tap outside each close it, and count as dis
   tap.dialog.dispatchEvent(new Event('pointerdown', { bubbles: true }));
   tap.dialog.dispatchEvent(new Event('click', { bubbles: true }));
   assert.equal(tap.dialog.open, false);
-  assert.equal(tap.store.noticeDismissed('2026-12-leagues'), true);
+  assert.equal(tap.store.noticeDismissed('2026-12-hints'), true);
 });
 
 test('the username item is hidden for a player with a username, and shown for one without', async () => {
   const named = await newApp({ returning: true, username: 'Ada' });
-  assert.deepEqual(itemTitles(named.dialog), ['Friend leagues', 'Your Almanac', 'Review and replay']);
+  assert.deepEqual(itemTitles(named.dialog), ['Hints', 'Friend leagues', 'Your Almanac', 'Review and replay']);
   const unnamed = await newApp({ returning: true, username: null });
-  assert.deepEqual(itemTitles(unnamed.dialog), ['Friend leagues', 'Your Almanac', 'Usernames and leaderboards', 'Review and replay']);
+  assert.deepEqual(itemTitles(unnamed.dialog), ['Hints', 'Friend leagues', 'Your Almanac', 'Usernames and leaderboards', 'Review and replay']);
   const offline = await newApp({ returning: true, server: false });
-  assert.deepEqual(itemTitles(offline.dialog), ['Your Almanac', 'Review and replay'], 'without the server: no names, no leagues');
+  assert.deepEqual(itemTitles(offline.dialog), ['Hints', 'Your Almanac', 'Review and replay'], 'without the server: no names, no leagues');
 });
 
 test('each button closes the notice and goes straight to its feature', async () => {
@@ -351,7 +365,7 @@ test('each button closes the notice and goes straight to its feature', async () 
   buttonIn(almanac.dialog, 'Open my Almanac')!.click();
   assert.equal(almanac.dialog.open, false);
   assert.equal(almanac.root.dataset.phase, 'almanac');
-  assert.equal(almanac.store.noticeDismissed('2026-12-leagues'), true);
+  assert.equal(almanac.store.noticeDismissed('2026-12-hints'), true);
 
   const archive = await newApp({ returning: true, username: 'Ada' });
   buttonIn(archive.dialog, 'Open the Archive')!.click();
@@ -398,7 +412,7 @@ test('"Start a league" opens the form to found one; with no name, the name comes
 test('a new announcement shows again to players who dismissed the last one', async () => {
   const first = await newApp({ returning: true });
   buttonIn(first.dialog, 'Got it')!.click();
-  const next: Notice = { ...notice, version: '2027-01-next', showUntil: '2027-01-31', items: [notice.items[1]] };
+  const next: Notice = { ...notice, version: '2027-01-next', showUntil: '2027-01-31', items: [notice.items.find((i) => i.id === 'almanac')!] };
   const later = await newApp({ storage: first.storage, notice: next });
   assert.equal(later.dialog.open, true);
   assert.deepEqual(itemTitles(later.dialog), ['Your Almanac']);

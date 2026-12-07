@@ -58,6 +58,7 @@ npm run dev          # http://localhost:5173
 | `npm run reading:verify`   | Check the Further reading books on Open Library, then build them (network) |
 | `npm run reading:build`    | Rebuild the Further reading list from earlier checks (no network) |
 | `npm run simulate:scoring` | Expected scores for good, average and poor players (see below) |
+| `npm run simulate:hints`   | Calibrate the region hint's circle and compare hint strategies (see [Hints](#hints)) |
 | `npm run build:geodata`    | Rebuild the globe's map data from Natural Earth (rarely needed) |
 | `npm run build:countries`  | Rebuild the scoring-only country outlines (rarely needed)      |
 | `npm run build:regions`    | Work out each question's region for Your Almanac (after adding questions) |
@@ -118,6 +119,11 @@ pixels (or uses two fingers, or stops a spinning globe) never places a mark,
 so only a deliberate tap or click does. On the reveal, the globe turns (and
 zooms out if need be) until your mark and the answer are both in view, then
 draws the great-circle route between them.
+
+**Hints.** Stuck on a round? Take a hint, at a price (see [Hints](#hints)):
+**Hint: continent (−25%)** names the continent, and then **Hint: region
+(−50%)** shades a circle on the globe with the answer somewhere inside it.
+Each game has three to spend; "Hints left" shows how many remain.
 
 **Keyboard:** Tab to the globe, then the arrow keys turn it, `+`/`−` zoom,
 Space marks the centre crosshair and Enter confirms or continues. `Esc` closes
@@ -266,6 +272,56 @@ expeditions also get 1.25 × the tier's k.
 
 Share squares: 🟩 ≥ 900, 🟨 ≥ 600, 🟧 ≥ 300, 🟥 below 300.
 
+### Hints
+
+Hints soften the hardest rounds, and cost points. A game has **3 hints**
+(`HINTS_PER_GAME`) to spend across its rounds however the player likes, shown
+as "Hints left: 2" under the event. Each round offers up to two, in order,
+only until the mark is confirmed:
+
+| Button                    | Reveals                                                                 | Round score |
+| ------------------------- | ----------------------------------------------------------------------- | ----------- |
+| Hint: continent (−25%)    | the continent (the question's `region`); for an event at sea, the sea or ocean | × 0.75 |
+| Hint: region (−50%)       | a hatched circle on the globe: "The answer lies somewhere in this circle, not necessarily at its centre." | × 0.5 in all |
+
+The region hint replaces the 0.75, it doesn't stack, and uses a second hint
+from the budget. The multiplier applies to the round's score after the
+same-country floor, rounded to the nearest point. Hints taken are saved the
+moment they're taken, so a reload can't take them back. They work the same in
+archive games and practice replays (each replay has a fresh three).
+
+**Seas.** Questions at sea have `region: "sea"`, so the hint names the water
+instead ([`src/game/seas.ts`](src/game/seas.ts)): one of a few seas by rough
+box (the Mediterranean, Baltic, North and Black Seas, the English Channel,
+the Caribbean, the Korea Strait…), or else the ocean. A test checks every
+event at sea in the bank.
+
+**The circle.** It is the same for every player: its centre is placed from
+the answer by a generator seeded with the question's id. The answer lies
+uniformly at random across the circle's area (R·√u from the centre, not R·u,
+so answers don't cluster near the middle) in a random direction. Its radius
+depends on the tier (`HINT_RADIUS_KM`), chosen so that a mark at the centre
+of the circle scores **325 on average after the 0.5**, over every answer
+position, with the real scoring and the same-country floor:
+
+| Tier | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| ---- | - | - | - | - | - | - | - |
+| R (km) | 1,001 | 1,122 | 1,239 | 1,369 | 1,483 | 1,614 | 1,722 |
+
+`npm run simulate:hints -- --calibrate` works these out afresh (after any
+change to the scoring or the bank's balance), and a test fails if the radii
+stop hitting the target. Without `--calibrate` it prints, per tier, the
+average and 10th–90th percentile for a centre-of-circle mark with both hints,
+a centre-of-continent mark with the continent hint, a random mark in the
+right continent with no hints, and a confident unhinted mark for reference.
+
+**Where hints show.** The reveal, the review and the end-screen breakdown
+mark each hinted round (💡, 💡💡); the end screen counts them ("💡 3 of 3
+hints used"); the share line adds them after the total (`Chronomap #42 —
+5,830/7,000 💡×2 🟩…`). Totals simply include the reduced round scores, so
+leaderboards and stats stay comparable. Hints per round are kept with each
+round on the device and sent with the result; Your Almanac counts them.
+
 `npm run simulate:scoring` plays the whole bank with simulated good, average
 and poor players (and random clicks) and prints the expected score per
 question, per tier and per game, next to the formula this one replaced
@@ -330,10 +386,12 @@ again each time the results are opened. The share line adds "· Top X%" for
 scores in the top half once there are 5 or more players. Archive games are
 compared with that day's players but never counted.
 
-**What is sent.** Only when today's daily puzzle is finished, and only:
+**What is sent.** Only when today's daily puzzle is finished, on the
+production site (never from a [preview](#previews)), and only:
 - the date;
 - the total;
 - the seven round scores;
+- the hints taken in each round;
 - a random player ID made once and kept in `localStorage`.
 
 Nothing else is sent or stored: no accounts or cookies, and no names unless
@@ -346,7 +404,8 @@ doesn't store it. Archive games never submit.
 Supabase SQL Editor; it is safe to re-run.
 - **One result per player per day**, enforced by a unique constraint.
 - **Check constraints:** a total of 0–7000, seven rounds of 0–1000 each, and
-  rounds that sum to the total.
+  rounds that sum to the total; hints, if sent, seven of 0–2 each, at most 3
+  in all (null for results sent without them).
 - **Row Level Security:** the public role may insert today's result (Europe/London)
   and nothing else. Nobody can read, change or delete raw rows through the API,
   so player IDs never leave the database.
@@ -561,6 +620,9 @@ never count. It shows:
   Medieval 500–1499, Early modern 1500–1799, 19th and 20th century) and region
   (continent, or At sea): average points a round and rounds played.
 - **Strongest and weakest** region and era, among those with at least 5 rounds.
+- **Hints:** how many the player has used, the average game with and
+  without hints, and the average round by hints taken (none, continent,
+  continent and region).
 - **Your guesses:** the globe with every recorded mark as a small dot in its
   score's colour. Tap a dot (or step through them) to see the event, the
   answer and Read more. Games saved before guesses were kept, and games known
@@ -786,6 +848,41 @@ cache headers.
 **Anywhere else.** Run `npm run build` and upload `dist/` to any static host.
 Serve `assets/` with long-lived caching. Detail tiles in `geo/globe/` are
 requested with a version query string.
+
+### Previews
+
+Only the production site writes to the shared database. Which site it is,
+is decided from the hostname at runtime: `PRODUCTION_HOST` in
+[`src/game/site.ts`](src/game/site.ts), `tomwoodall98-hue.github.io`
+(change it there if the game moves to another domain). Anywhere else (Netlify
+deploy previews, `npm run dev`, `npm run preview`) is a preview:
+
+- results are never submitted, and usernames can't be claimed nor leagues
+  founded, joined, left or managed;
+- read-only calls (stats, leaderboards, a player's own results, leagues) still
+  work;
+- a small fixed banner says "Preview: scores are not saved to leaderboards".
+
+Writes are stopped in one place, the Supabase caller in `statsApi.ts`: in a
+preview it only sends the functions listed in `READ_ONLY_PATHS` (each one
+`stable` in the SQL, which a test checks) and refuses everything else without
+a request, so a new feature's writes are safe in previews by default.
+
+## Supabase migrations
+
+Changes to a live database are in [`supabase/migrations/`](supabase/migrations),
+to run once in the SQL Editor; the setup scripts are kept in step, so a fresh
+setup needs only those.
+
+- [`2026-12-hints.sql`](supabase/migrations/2026-12-hints.sql): a nullable
+  `hints smallint[]` column on `daily_results` (with its own check, and the
+  insert grant for anon), and `my_results()` returning it. It is
+  backwards-compatible: run it **before** merging the hints code, and the
+  live site keeps working (its inserts leave the column null, the existing
+  checks are untouched, and it ignores the extra key from `my_results()`).
+  The game copes the other way round too: if the server refuses the column,
+  the result is sent again without it. `tests/hintsSql.test.ts` runs it in
+  PGlite on a copy of the live schema.
 
 ## How the globe works
 

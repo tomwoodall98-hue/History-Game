@@ -22,7 +22,8 @@
     "reading:verify": "tsx scripts/verify-reading.ts",
     "reading:build": "tsx scripts/verify-reading.ts --offline",
     "check": "npm run typecheck && npm test && npm run validate",
-    "simulate:scoring": "tsx scripts/simulate-scoring.ts"
+    "simulate:scoring": "tsx scripts/simulate-scoring.ts",
+    "simulate:hints": "tsx scripts/simulate-hints.ts"
   },
   "dependencies": {
     "@fontsource/im-fell-english": "5.3.0",

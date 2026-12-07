@@ -52,6 +52,7 @@ class FakeMap {
   getGuess() {
     return null;
   }
+  setHintCircle() {}
   clearMarkers() {}
   clearReview() {}
   resetView() {}

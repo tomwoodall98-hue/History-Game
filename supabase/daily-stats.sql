@@ -5,7 +5,8 @@
 -- policy and function.
 --
 -- What it sets up:
---   * daily_results: one row per anonymous player per puzzle day.
+--   * daily_results: one row per anonymous player per puzzle day, with
+--     the hints taken in each round.
 --   * Row Level Security: the public (anon) role may INSERT today's result
 --     and nothing else. Nobody can read raw rows through the API, so player
 --     ids never leave the database.
@@ -46,15 +47,37 @@ create table if not exists public.daily_results (
 comment on table public.daily_results is
   'Chronomap daily results, anonymous. Insert-only for anon; never readable through the API.';
 
+-- Hints taken in each round (added December 2026; see
+-- migrations/2026-12-hints.sql). Nullable: results sent without them, and
+-- every row from before, leave it null. Round scores already have any hint
+-- taken off, so the checks above hold either way.
+alter table public.daily_results add column if not exists hints smallint[];
+
+comment on column public.daily_results.hints is
+  'Hints taken in each round, Q1 … Q7 (0–2 each, at most 3 in all); null for results sent without them.';
+
+alter table public.daily_results drop constraint if exists daily_results_hints_valid;
+alter table public.daily_results add constraint daily_results_hints_valid check (
+  hints is null or (
+    array_ndims(hints) = 1
+    and array_lower(hints, 1) = 1
+    and cardinality(hints) = 7
+    and array_position(hints, null) is null
+    and 0 <= all (hints)
+    and 2 >= all (hints)
+    and hints[1] + hints[2] + hints[3] + hints[4] + hints[5] + hints[6] + hints[7] <= 3
+  )
+);
+
 -- ---------------------------------------------------------------- access ---
 
 alter table public.daily_results enable row level security;
 
 -- Supabase grants every new table to anon and authenticated by default.
--- Take that back, then allow anon to fill in the four data columns only
+-- Take that back, then allow anon to fill in the five data columns only
 -- (id and created_at are always set by the database).
 revoke all on table public.daily_results from anon, authenticated;
-grant insert (player_id, puzzle_date, total, rounds) on table public.daily_results to anon;
+grant insert (player_id, puzzle_date, total, rounds, hints) on table public.daily_results to anon;
 
 -- Results only for today's puzzle in Europe/London. (A policy rather than a
 -- CHECK constraint: a constraint calling now() would reject old rows on a
