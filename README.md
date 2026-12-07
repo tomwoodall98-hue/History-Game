@@ -55,6 +55,7 @@ npm run dev          # http://localhost:5173
 | `npm run check`            | Type-check + tests + validate, as CI does                      |
 | `npm run check:places`     | Show the nearest towns / ancient sites to each question        |
 | `npm run check:sources`    | Check every source gives a usable Wikipedia summary (network)  |
+| `npm run check:coords`     | Compare every question's coordinates with its Wikipedia article's, into `reports/` (network) |
 | `npm run reading:verify`   | Check the Further reading books on Open Library, then build them (network) |
 | `npm run reading:build`    | Rebuild the Further reading list from earlier checks (no network) |
 | `npm run simulate:scoring` | Expected scores for good, average and poor players (see below) |
@@ -867,6 +868,15 @@ flags the likely problems (see below).
    Plain redirects are reported; `--fix` points them at their target. It
    also flags articles placed far from your coordinates and articles without
    a free picture. It needs the network, so it isn't part of `npm run check`.
+6. Optionally, run `npm run check:coords` to compare every question's lat/lng
+   with its article's own coordinates. It writes `reports/coords.csv` (furthest
+   apart first; over 50 km is "review" with a one-line guess at why, 10–50 km
+   "check", 10 km or less "ok"), `reports/coords-unchecked.csv` (articles with
+   no coordinates, titles that didn't resolve) and `reports/coords-summary.md`.
+   It changes no question: corrections are proposed by hand in
+   `reports/coords-proposed-fixes.csv` and applied once approved. If your
+   machine can't reach Wikipedia, run the "Check coordinates" workflow from the
+   Actions tab; it commits the reports to the branch and uploads them.
 
 ### What `npm run validate` checks
 

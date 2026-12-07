@@ -1,0 +1,455 @@
+id,tier,event,our_lat,our_lng,article_title,problem
+t1-alaska-purchase,1,Russia hands Alaska to the United States,57.0531,-135.33,Alaska Purchase,no coordinates
+t1-alexandria-founded,1,Alexander the Great founds Alexandria,31.2001,29.9187,History of Alexandria,no coordinates
+t1-amundsen-south-pole,1,Roald Amundsen reaches the South Pole,-89.99,0,Amundsen's South Pole expedition,no coordinates
+t1-anne-frank,1,Anne Frank’s family goes into hiding,52.3752,4.884,Anne Frank,no coordinates
+t1-apollo-11,1,Apollo 11 lifts off for the Moon,28.6083,-80.6041,Apollo 11,no coordinates
+t1-athens-olympics,1,The first modern Olympic Games open,37.9683,23.7411,1896 Summer Olympics,no coordinates
+t1-ayutthaya,1,Ayutthaya falls to the Burmese,14.3532,100.5689,Burmese–Siamese War (1765–1767),no coordinates
+t1-berlin-airlift,1,The Berlin Airlift,52.4731,13.4039,Berlin Blockade,no coordinates
+t1-berlin-wall,1,The fall of the Berlin Wall,52.5163,13.3777,Fall of the Berlin Wall,no coordinates
+t1-bikini-atoll,1,Atomic bombs are tested at Bikini Atoll,11.5833,165.3833,Operation Crossroads,no coordinates
+t1-blondin-niagara,1,Blondin crosses Niagara on a tightrope,43.092,-79.068,Charles Blondin,no coordinates
+t1-bodh-gaya,1,Siddhartha Gautama attains enlightenment,24.6959,84.9911,The Buddha,no coordinates
+t1-cape-town-founded,1,Jan van Riebeeck founds Cape Town,-33.9258,18.4232,Dutch Cape Colony,no coordinates
+t1-castro-havana,1,Fidel Castro enters Havana in triumph,23.133,-82.383,Cuban Revolution,no coordinates
+t1-che-guevara,1,Che Guevara is captured in Bolivia,-18.7969,-64.2056,Che Guevara,no coordinates
+t1-colosseum,1,The Colosseum is inaugurated,41.8902,12.4922,Inaugural games of the Colosseum,no coordinates
+t1-coronation-elizabeth,1,Elizabeth II is crowned,51.4993,-0.1273,Coronation of Elizabeth II,no coordinates
+t1-coronation-napoleon,1,Napoleon crowns himself emperor,48.853,2.3499,Coronation of Napoleon,no coordinates
+t1-cortes-veracruz,1,Hernán Cortés lands in Mexico,19.2,-96.13,Spanish conquest of the Aztec Empire,no coordinates
+t1-crucifixion,1,Jesus is crucified,31.7784,35.2296,Crucifixion of Jesus,no coordinates
+t1-declaration-independence,1,The Declaration of Independence is adopted,39.9489,-75.15,United States Declaration of Independence,no coordinates
+t1-dias-cape,1,Bartolomeu Dias rounds the Cape of Good Hope,-34.3568,18.474,Bartolomeu Dias,no coordinates
+t1-everest,1,Hillary and Tenzing reach the summit of Everest,27.9881,86.925,1953 British Mount Everest expedition,no coordinates
+t1-execution-louis-xvi,1,Louis XVI is guillotined,48.8656,2.3212,Execution of Louis XVI,no coordinates
+t1-founding-of-rome,1,Romulus founds Rome,41.8894,12.4875,Founding of Rome,no coordinates
+t1-grito-dolores,1,Father Hidalgo’s cry for Mexican independence,21.1561,-100.9342,Grito de Dolores,no coordinates
+t1-gutenberg,1,Gutenberg prints his Bible,49.9993,8.2736,Gutenberg Bible,no coordinates
+t1-halifax-explosion,1,The Halifax Explosion,44.6694,-63.6125,Halifax Explosion,no coordinates
+t1-hastings,1,The Battle of Hastings,50.912,0.487,Battle of Hastings,no coordinates
+t1-hiroshima,1,The atomic bombing of Hiroshima,34.3955,132.4536,Atomic bombings of Hiroshima and Nagasaki,no coordinates
+t1-hong-kong-handover,1,Britain hands Hong Kong back to China,22.283,114.1735,Handover of Hong Kong,no coordinates
+t1-kimberley-diamonds,1,The diamond rush at Kimberley begins,-28.7383,24.7581,Mineral Revolution,no coordinates
+t1-klondike,1,The Klondike gold rush,64.0601,-139.432,Klondike Gold Rush,no coordinates
+t1-lincoln,1,President Abraham Lincoln is shot,38.8967,-77.0257,Assassination of Abraham Lincoln,no coordinates
+t1-lindbergh,1,Charles Lindbergh lands in Paris,48.9694,2.4414,Spirit of St. Louis,no coordinates
+t1-lourdes,1,Bernadette Soubirous sees the Virgin at Lourdes,43.0975,-0.0581,Our Lady of Lourdes,no coordinates
+t1-mandela-inauguration,1,Nelson Mandela becomes South Africa’s president,-25.7403,28.2119,Presidency of Nelson Mandela,no coordinates
+t1-mandela-release,1,Nelson Mandela walks free,-33.8409,18.9989,Nelson Mandela,no coordinates
+t1-maracanazo,1,Uruguay silence the Maracanã,-22.9122,-43.2302,Uruguay v Brazil (1950 FIFA World Cup),no coordinates
+t1-matterhorn,1,The first ascent of the Matterhorn,45.9763,7.6586,First ascent of the Matterhorn,no coordinates
+t1-melbourne-olympics,1,The Melbourne Olympics open,-37.82,144.9834,1956 Summer Olympics,no coordinates
+t1-mexico-olympics,1,The Mexico City Olympics open,19.3318,-99.1924,1968 Summer Olympics,no coordinates
+t1-montgomery-bus-boycott,1,Rosa Parks refuses to give up her bus seat,32.3777,-86.3086,Montgomery bus boycott,no coordinates
+t1-munich-agreement,1,The Munich Agreement,48.1452,11.5655,Munich Agreement,no coordinates
+t1-napoleon-moscow,1,Napoleon’s army enters Moscow,55.752,37.6175,French invasion of Russia,no coordinates
+t1-olympia,1,The first Olympic Games are recorded at Olympia,37.6384,21.6297,Ancient Olympic Games,no coordinates
+t1-palmyra,1,The Temple of Bel is dedicated at Palmyra,34.5476,38.2741,Temple of Bel,no coordinates
+t1-paul-revere,1,Paul Revere’s midnight ride,42.3663,-71.0544,Paul Revere's midnight ride,no coordinates
+t1-penicillin,1,Alexander Fleming discovers penicillin,51.5173,-0.1745,History of penicillin,no coordinates
+t1-people-power,1,The People Power Revolution,14.5878,121.0567,People Power Revolution,no coordinates
+t1-potsdam,1,The Potsdam Conference,52.4192,13.0708,Potsdam Conference,no coordinates
+t1-rugby-1995,1,Mandela hands over the Rugby World Cup,-26.1977,28.0608,1995 Rugby World Cup final,no coordinates
+t1-seoul-olympics,1,The Seoul Olympics open,37.5157,127.073,1988 Summer Olympics,no coordinates
+t1-spanish-armada,1,The English fleet scatters the Spanish Armada,51.05,2.1,Spanish Armada,no coordinates
+t1-st-petersburg,1,Peter the Great founds St Petersburg,59.95,30.3167,History of Saint Petersburg,no coordinates
+t1-tikal,1,Temple I is built at Tikal,17.222,-89.6237,Tikal Temple I,no coordinates
+t1-tokyo-olympics,1,"The Tokyo Olympics open, the first Games in Asia",35.6779,139.7145,1964 Summer Olympics,no coordinates
+t1-tryst-with-destiny,1,Nehru’s “Tryst with Destiny” speech,28.6172,77.2081,Tryst with Destiny,no coordinates
+t1-versailles-treaty,1,The Treaty of Versailles is signed,48.8049,2.1203,Treaty of Versailles,no coordinates
+t1-wall-street-crash,1,The Wall Street Crash,40.7069,-74.0113,Wall Street crash of 1929,no coordinates
+t1-watergate,1,Burglars are caught at the Watergate,38.8995,-77.0548,Watergate scandal,no coordinates
+t1-westerplatte,1,The Second World War begins at Westerplatte,54.4067,18.6697,Battle of Westerplatte,no coordinates
+t1-winter-palace,1,The Bolsheviks storm the Winter Palace,59.9398,30.3146,October Revolution,no coordinates
+t1-witwatersrand,1,Gold is found on the Witwatersrand,-26.2041,28.0473,Witwatersrand Gold Rush,no coordinates
+t1-world-cup-1930,1,The first World Cup final,-34.8945,-56.1528,1930 FIFA World Cup final,no coordinates
+t1-world-cup-1966,1,England wins the World Cup,51.556,-0.2795,1966 FIFA World Cup final,no coordinates
+t1-zanzibar-war,1,The Anglo-Zanzibar War: the shortest war in history,-6.1622,39.1882,Anglo-Zanzibar War,no coordinates
+t2-aqaba-1917,2,Lawrence of Arabia takes Aqaba,29.5267,35.0078,Battle of Aqaba,no coordinates
+t2-avignon-papacy,2,The popes move to Avignon,43.9508,4.8075,Avignon Papacy,no coordinates
+t2-bandung,2,The Bandung Conference,-6.9218,107.6098,Bandung Conference,no coordinates
+t2-bataan,2,The Bataan Death March,14.4333,120.4833,Bataan Death March,no coordinates
+t2-battle-pyramids,2,Napoleon’s Battle of the Pyramids,30.08,31.2,Battle of the Pyramids,no coordinates
+t2-benin-1897,2,British troops sack Benin City,6.335,5.6037,Benin Expedition of 1897,no coordinates
+t2-berlin-1936,2,Jesse Owens wins four Olympic golds,52.5147,13.2395,1936 Summer Olympics,no coordinates
+t2-brasilia,2,Brasília becomes the capital of Brazil,-15.8003,-47.8608,History of Brasília,no coordinates
+t2-cabral,2,Pedro Álvares Cabral reaches Brazil,-16.45,-39.0647,Pedro Álvares Cabral,no coordinates
+t2-carnation-revolution,2,Portugal’s Carnation Revolution,38.712,-9.1407,Carnation Revolution,no coordinates
+t2-casablanca-conference,2,The Casablanca Conference,33.588,-7.66,Casablanca Conference,no coordinates
+t2-charlemagne,2,Charlemagne is crowned emperor,41.9022,12.4539,Charlemagne,no coordinates
+t2-christmas-truce,2,The Christmas truce,50.7333,2.8833,Christmas truce,no coordinates
+t2-concorde,2,Concorde’s first flight,43.6293,1.3638,Concorde,no coordinates
+t2-coventry,2,The Coventry Blitz,52.4081,-1.5106,Coventry Blitz,no coordinates
+t2-defenestration,2,The Defenestration of Prague,50.0903,14.4004,Defenestrations of Prague,no coordinates
+t2-dhaka-1971,2,Pakistan surrenders in Dhaka,23.733,90.398,Pakistani Instrument of Surrender,no coordinates
+t2-dolly,2,Dolly the sheep is born,55.8664,-3.2021,Dolly (sheep),no coordinates
+t2-easter-rising,2,The Easter Rising,53.3496,-6.2603,Easter Rising,no coordinates
+t2-eureka,2,The Eureka Stockade,-37.5622,143.875,Eureka Rebellion,no coordinates
+t2-expo-67,2,Expo 67 opens in Montreal,45.517,-73.532,Expo 67,no coordinates
+t2-four-minute-mile,2,Roger Bannister runs the first four-minute mile,51.7449,-1.2386,Four-minute mile,no coordinates
+t2-franklin,2,The Franklin expedition is lost in the Arctic,68.9,-98.3,Franklin's lost expedition,no coordinates
+t2-galapagos,2,Charles Darwin explores the Galápagos Islands,-0.65,-90.4,Second voyage of HMS Beagle,no coordinates
+t2-galveston,2,The Galveston hurricane,29.3013,-94.7977,1900 Galveston hurricane,no coordinates
+t2-garibaldi-marsala,2,Garibaldi’s Thousand land in Sicily,37.798,12.4342,Expedition of the Thousand,no coordinates
+t2-ghana-independence,2,Ghana becomes independent,5.5447,-0.2056,Ghana Independence Act 1957,no coordinates
+t2-glencoe,2,The Massacre of Glencoe,56.6826,-5.1022,Massacre of Glencoe,no coordinates
+t2-golden-law,2,Brazil abolishes slavery,-22.903,-43.174,Lei Áurea,no coordinates
+t2-greensboro,2,The Greensboro sit-ins,36.0726,-79.791,Greensboro sit-ins,no coordinates
+t2-gunpowder-plot,2,Guy Fawkes is caught beneath Parliament,51.4995,-0.1248,Gunpowder Plot,no coordinates
+t2-gwangju,2,The Gwangju Uprising,35.1468,126.9197,Gwangju Uprising,no coordinates
+t2-hijra,2,The Hijra: Muhammad leaves Mecca for a new home,24.4672,39.6111,Hijrah,no coordinates
+t2-ho-chi-minh,2,Ho Chi Minh declares Vietnam independent,21.0368,105.8342,Declaration of independence of the Democratic Republic of Vietnam,no coordinates
+t2-hue,2,The Battle of Huế,16.4637,107.5909,Battle of Huế,no coordinates
+t2-hundred-days,2,Napoleon escapes from Elba,43.5649,7.0754,Hundred Days,no coordinates
+t2-hungarian-revolution,2,The Hungarian Revolution,47.507,19.0456,Hungarian Revolution of 1956,no coordinates
+t2-indonesia-proclamation,2,Sukarno proclaims Indonesia’s independence,-6.2031,106.8438,Proclamation of Indonesian Independence,no coordinates
+t2-israel-declaration,2,The State of Israel is proclaimed,32.0636,34.7706,Israeli Declaration of Independence,no coordinates
+t2-kairouan,2,The Great Mosque of Kairouan is founded,35.6814,10.1039,Great Mosque of Kairouan,no coordinates
+t2-khomeini-returns,2,Ayatollah Khomeini returns from exile,35.6892,51.3134,Iranian Revolution,no coordinates
+t2-kon-tiki,2,The Kon-Tiki raft reaches Polynesia,-16.03,-142.47,Kon-Tiki expedition,no coordinates
+t2-kuwait-1990,2,Iraq invades Kuwait,29.3759,47.9774,Iraqi invasion of Kuwait,no coordinates
+t2-lewis-clark,2,Lewis and Clark reach the Pacific,46.134,-123.8798,Lewis and Clark Expedition,no coordinates
+t2-lima-founded,2,Pizarro founds Lima,-12.0464,-77.03,History of Lima,no coordinates
+t2-little-rock,2,The Little Rock Nine,34.7364,-92.2983,Little Rock Nine,no coordinates
+t2-lumiere,2,The Lumière brothers show films to a paying audience,48.8707,2.3318,Lumière brothers,no coordinates
+t2-maastricht,2,The Maastricht Treaty is signed,50.8514,5.6909,Maastricht Treaty,no coordinates
+t2-macau-handover,2,Portugal hands Macau back to China,22.1987,113.5439,Handover of Macau,no coordinates
+t2-magellan-strait,2,Magellan finds a way through to the Pacific,-53.4,-70.9,Magellan expedition,no coordinates
+t2-malcolm-x,2,Malcolm X is assassinated,40.8418,-73.9388,Assassination of Malcolm X,no coordinates
+t2-may-revolution,2,Buenos Aires takes self-rule,-34.6083,-58.3712,May Revolution,no coordinates
+t2-merdeka,2,Malaya declares independence,3.1408,101.7003,Malayan Declaration of Independence,no coordinates
+t2-moai,2,The moai of Easter Island are carved,-27.1219,-109.2886,Moai,no coordinates
+t2-nagasaki,2,The atomic bombing of Nagasaki,32.7737,129.8633,Atomic bombings of Hiroshima and Nagasaki,no coordinates
+t2-ned-kelly,2,Ned Kelly’s last stand,-36.4646,146.2241,Ned Kelly,no coordinates
+t2-ninety-five-theses,2,Martin Luther publishes his Ninety-five Theses,51.8664,12.6393,Ninety-five Theses,no coordinates
+t2-otzi,2,Hikers find Ötzi the Iceman,46.779,10.8403,Ötzi,no coordinates
+t2-phnom-penh-1975,2,The Khmer Rouge take Phnom Penh,11.5564,104.9282,Fall of Phnom Penh,no coordinates
+t2-potemkin,2,Mutiny on the battleship Potemkin,46.488,30.7426,Russian battleship Potemkin,no coordinates
+t2-prague-1968,2,Soviet tanks crush the Prague Spring,50.0813,14.428,Warsaw Pact invasion of Czechoslovakia,no coordinates
+t2-raffles-singapore,2,Stamford Raffles founds a British trading post,1.2875,103.8514,1819 Singapore Treaty,no coordinates
+t2-rasputin,2,Rasputin is murdered,59.9294,30.2986,Grigori Rasputin,no coordinates
+t2-reims-surrender,2,Germany surrenders at Reims,49.2522,4.0383,German Instrument of Surrender,no coordinates
+t2-rite-of-spring,2,The Rite of Spring causes a riot,48.8661,2.3022,The Rite of Spring,no coordinates
+t2-rivonia-trial,2,Nelson Mandela is sentenced to life,-25.7463,28.1876,Rivonia Trial,no coordinates
+t2-romanian-revolution,2,Ceaușescu is booed off his balcony,44.4396,26.0963,Romanian revolution,no coordinates
+t2-sack-of-rome-410,2,The Visigoths sack Rome,41.9028,12.4964,Sack of Rome (410),no coordinates
+t2-scopes-trial,2,The Scopes “Monkey Trial”,35.4937,-85.0124,Scopes trial,no coordinates
+t2-seneca-falls,2,The Seneca Falls Convention,42.9106,-76.7966,Seneca Falls Convention,no coordinates
+t2-siege-osaka,2,The siege of Osaka,34.6873,135.5262,Siege of Osaka,no coordinates
+t2-speke-nile,2,Speke finds the source of the Nile,0.4244,33.1856,John Hanning Speke,no coordinates
+t2-st-helena,2,Napoleon dies in exile on St Helena,-15.965,-5.7089,Napoleon,no coordinates
+t2-stockton-darlington,2,The first public steam railway opens,54.5253,-1.5543,Stockton and Darlington Railway,no coordinates
+t2-tarawa,2,The Battle of Tarawa,1.354,172.93,Battle of Tarawa,no coordinates
+t2-tehran-conference,2,The Tehran Conference,35.698,51.415,Tehran Conference,no coordinates
+t2-telephone,2,Bell makes the first telephone call,42.3583,-71.0603,Invention of the telephone,no coordinates
+t2-tibet-1959,2,The Dalai Lama flees Lhasa,29.6533,91.0961,1959 Tibetan uprising,no coordinates
+t2-tobruk,2,The siege of Tobruk,32.0836,23.9764,Siege of Tobruk,no coordinates
+t2-trial-socrates,2,Socrates is condemned to death,37.9747,23.7224,Trial of Socrates,no coordinates
+t2-tutankhamun,2,Howard Carter finds Tutankhamun’s tomb,25.7402,32.6014,Discovery of the tomb of Tutankhamun,no coordinates
+t2-vasco-calicut,2,Vasco da Gama reaches India,11.3833,75.7167,Vasco da Gama,no coordinates
+t2-victoria-falls,2,David Livingstone reaches Victoria Falls,-17.9244,25.8556,David Livingstone,no coordinates
+t2-wimbledon-1877,2,The first Wimbledon championship,51.4214,-0.2091,1877 Wimbledon Championship,no coordinates
+t2-wright-brothers,2,The Wright brothers make the first powered flight,36.014,-75.668,Wright Flyer,no coordinates
+t2-x-rays,2,Röntgen discovers X-rays,49.7915,9.9384,Wilhelm Röntgen,no coordinates
+t3-aberfan,3,The Aberfan disaster,51.695,-3.3483,Aberfan disaster,no coordinates
+t3-alexander-babylon,3,Alexander the Great dies,32.5422,44.4211,Death of Alexander the Great,no coordinates
+t3-anschluss,3,Hitler announces the Anschluss in Vienna,48.2063,16.3653,Anschluss,no coordinates
+t3-batoche,3,The Battle of Batoche,52.7553,-106.1093,Battle of Batoche,no coordinates
+t3-becket,3,Thomas Becket is murdered in his cathedral,51.2798,1.0828,Thomas Becket,no coordinates
+t3-botany-bay,3,James Cook’s Endeavour lands at Botany Bay,-34.004,151.228,First voyage of James Cook,no coordinates
+t3-canberra,3,Canberra is founded as Australia’s capital,-35.2809,149.13,History of Canberra,no coordinates
+t3-canossa,3,Emperor Henry IV kneels at Canossa,44.5761,10.4558,Road to Canossa,no coordinates
+t3-carthage,3,Rome destroys Carthage,36.8531,10.3231,Third Punic War,no coordinates
+t3-charlottetown,3,The Charlottetown Conference,46.235,-63.126,Charlottetown Conference,no coordinates
+t3-chittagong-raid,3,The Chittagong armoury raid,22.3569,91.7832,Chittagong armoury raid,no coordinates
+t3-columbus-landfall,3,Christopher Columbus makes landfall in the Americas,24.04,-74.53,Voyages of Christopher Columbus,no coordinates
+t3-dandi,3,Gandhi’s Salt March reaches the sea,20.889,72.8005,Salt March,no coordinates
+t3-dead-sea-scrolls,3,Bedouin shepherds find the Dead Sea Scrolls,31.7418,35.4594,Dead Sea Scrolls,no coordinates
+t3-delphi,3,Croesus consults the oracle at Delphi,38.4824,22.501,Pythia,no coordinates
+t3-empress-myeongseong,3,Korea’s queen is murdered in her palace,37.5796,126.977,Empress Myeongseong,no coordinates
+t3-fatima,3,Three children see the Virgin at Fátima,39.6317,-8.6731,Our Lady of Fátima,no coordinates
+t3-freetown,3,Black Loyalists from Nova Scotia found Freetown,8.484,-13.2299,Nova Scotian Settlers,no coordinates
+t3-geneva-convention,3,The first Geneva Convention is signed,46.2016,6.1481,First Geneva Convention,no coordinates
+t3-goa-1510,3,The Portuguese conquer Goa,15.5007,73.9116,Portuguese conquest of Goa,no coordinates
+t3-golden-stool,3,The War of the Golden Stool,6.6885,-1.6244,War of the Golden Stool,no coordinates
+t3-granada,3,The last Muslim kingdom in Spain surrenders,37.1761,-3.5881,Granada War,no coordinates
+t3-guayaquil,3,Bolívar meets San Martín at Guayaquil,-2.1962,-79.8862,Guayaquil Conference,no coordinates
+t3-haiti-independence,3,Haiti declares independence,19.4502,-72.689,Haitian Declaration of Independence,no coordinates
+t3-hawaii-overthrow,3,The Hawaiian monarchy is overthrown,21.3069,-157.8583,Overthrow of the Hawaiian Kingdom,no coordinates
+t3-heart-transplant,3,Christiaan Barnard performs the first human heart transplant,-33.9406,18.4639,Louis Washkansky,no coordinates
+t3-hormuz-1622,3,The capture of Hormuz,27.096,56.458,Anglo-Persian capture of Hormuz,no coordinates
+t3-humen-opium,3,Lin Zexu destroys the opium at Humen,22.8102,113.6741,Destruction of opium at Humen,no coordinates
+t3-ipiranga,3,Prince Pedro declares Brazil’s independence,-23.5858,-46.6094,Independence of Brazil,no coordinates
+t3-iwo-jima,3,US Marines raise the flag over Iwo Jima,24.75,141.29,Raising the Flag on Iwo Jima,no coordinates
+t3-joan-of-arc,3,Joan of Arc is burned at the stake,49.4428,1.0886,Trial of Joan of Arc,no coordinates
+t3-kabul-retreat,3,The retreat from Kabul,34.31,70.04,1842 retreat from Kabul,no coordinates
+t3-kazan-1552,3,Ivan the Terrible captures Kazan,55.7987,49.1064,Siege of Kazan,no coordinates
+t3-lahore-resolution,3,The Lahore Resolution,31.5925,74.3095,Lahore Resolution,no coordinates
+t3-las-navas,3,The Battle of Las Navas de Tolosa,38.2833,-3.5833,Battle of Las Navas de Tolosa,no coordinates
+t3-louisiana-purchase,3,France hands over Louisiana,29.9575,-90.0638,Louisiana Purchase,no coordinates
+t3-lumumba,3,Patrice Lumumba’s independence speech,-4.3053,15.2928,Patrice Lumumba,no coordinates
+t3-lutzen-1632,3,Gustavus Adolphus falls at Lützen,51.2473,12.1406,Battle of Lützen (1632),no coordinates
+t3-mamluk-massacre,3,Muhammad Ali massacres the Mamluks,30.0287,31.2599,Muhammad Ali's rise to power,no coordinates
+t3-marne,3,The First Battle of the Marne,48.95,3.3,First Battle of the Marne,no coordinates
+t3-missolonghi,3,The exodus from Missolonghi,38.3683,21.43,Third siege of Missolonghi,no coordinates
+t3-montreal-1976,3,The Montreal Olympics open,45.5579,-73.5515,1976 Summer Olympics,no coordinates
+t3-mungo-park,3,Mungo Park reaches the Niger,13.4317,-6.2157,Mungo Park (explorer),no coordinates
+t3-naseby,3,The Battle of Naseby,52.4096,-0.9739,Battle of Naseby,no coordinates
+t3-north-sea-flood,3,The North Sea flood,51.6,3.9,North Sea flood of 1953,no coordinates
+t3-oklahoma-land-run,3,The Oklahoma Land Run,35.4676,-97.5164,Land Rush of 1889,no coordinates
+t3-ophir-gold,3,Gold is found at Ophir,-33.1667,149.25,Edward Hargraves,no coordinates
+t3-pioneer-column,3,Rhodes’s Pioneer Column founds Salisbury,-17.8292,31.0522,Pioneer Column,no coordinates
+t3-quebec-founded,3,Samuel de Champlain founds a settlement on the St Lawrence,46.8128,-71.2034,History of Quebec City,no coordinates
+t3-quit-india,3,Gandhi launches Quit India,18.96,72.8114,Quit India Movement,no coordinates
+t3-romero,3,Archbishop Óscar Romero is shot at Mass,13.7085,-89.2258,Óscar Romero,no coordinates
+t3-romulus-augustulus,3,The last emperor of the West is deposed,44.4184,12.2035,Romulus Augustulus,no coordinates
+t3-rosetta-stone,3,French soldiers find the Rosetta Stone,31.43,30.4,Rosetta Stone,no coordinates
+t3-sack-panama,3,Henry Morgan sacks Panama,9.0062,-79.4848,Henry Morgan,no coordinates
+t3-samsun-1919,3,Mustafa Kemal lands at Samsun,41.2867,36.33,Turkish War of Independence,no coordinates
+t3-santiago-coup,3,Chile’s presidential palace is bombed in Pinochet’s coup,-33.4429,-70.6539,1973 Chilean coup d'état,no coordinates
+t3-schengen,3,The Schengen Agreement is signed,49.4697,6.3647,Schengen Agreement,no coordinates
+t3-shimonoseki,3,The Treaty of Shimonoseki,33.9575,130.9481,Treaty of Shimonoseki,no coordinates
+t3-solidarity,3,Shipyard strikers win the right to found Solidarity,54.361,18.6497,August Agreements,no coordinates
+t3-st-augustine,3,The Spanish found St. Augustine,29.8921,-81.3132,"History of St. Augustine, Florida",no coordinates
+t3-summer-palace,3,British and French troops burn the Old Summer Palace,40.008,116.298,Second Opium War,no coordinates
+t3-tahiti-transit,3,Cook observes the transit of Venus,-17.4955,-149.4952,1769 transit of Venus observed from Tahiti,no coordinates
+t3-tasman,3,Abel Tasman reaches New Zealand,-40.8,172.85,Abel Tasman,no coordinates
+t3-waitangi,3,The Treaty of Waitangi is signed,-35.2687,174.0805,Treaty of Waitangi,no coordinates
+t3-wilhelm-gustloff,3,The sinking of the Wilhelm Gustloff,55.07,17.41,MV Wilhelm Gustloff,no coordinates
+t3-xian-incident,3,Chiang Kai-shek is kidnapped at Xi’an,34.3632,109.212,Xi'an Incident,no coordinates
+t3-ypres-gas,3,Poison gas at Ypres,50.88,2.89,Second Battle of Ypres,no coordinates
+t4-augsburg-confession,4,The Augsburg Confession is read to the emperor,48.3705,10.8978,Augsburg Confession,no coordinates
+t4-bailen,4,The Battle of Bailén,38.0956,-3.775,Battle of Bailén,no coordinates
+t4-belgrade-1456,4,Hunyadi holds Belgrade,44.8231,20.4495,Siege of Belgrade (1456),no coordinates
+t4-black-death-messina,4,The Black Death reaches Sicily aboard Genoese galleys,38.1938,15.554,Black Death,no coordinates
+t4-borodino,4,The Battle of Borodino,55.515,35.83,Battle of Borodino,no coordinates
+t4-brest-litovsk,4,The Treaty of Brest-Litovsk,52.0833,23.6553,Treaty of Brest-Litovsk,no coordinates
+t4-bretton-woods,4,The Bretton Woods Conference,44.2581,-71.4414,Bretton Woods Conference,no coordinates
+t4-camp-david,4,The Camp David Accords,39.6481,-77.465,Camp David Accords,no coordinates
+t4-cartier-hochelaga,4,Jacques Cartier reaches Hochelaga,45.5017,-73.5673,Jacques Cartier,no coordinates
+t4-celaya,4,The Battle of Celaya,20.5222,-100.8122,Battle of Celaya,no coordinates
+t4-chittorgarh,4,Akbar storms Chittorgarh,24.8879,74.645,Siege of Chittorgarh (1567–1568),no coordinates
+t4-cook-death,4,Captain James Cook is killed,19.4815,-155.9333,Death of James Cook,no coordinates
+t4-coral-sea,4,The Battle of the Coral Sea,-15,155,Battle of the Coral Sea,no coordinates
+t4-council-chalcedon,4,The Council of Chalcedon,40.99,29.028,Council of Chalcedon,no coordinates
+t4-council-ephesus,4,The Council of Ephesus,37.9411,27.3417,Council of Ephesus,no coordinates
+t4-council-nicaea,4,The First Council of Nicaea,40.4291,29.7147,First Council of Nicaea,no coordinates
+t4-council-trent,4,The Council of Trent opens,46.0669,11.1215,Council of Trent,no coordinates
+t4-falklands-surrender,4,"Argentina surrenders, ending the Falklands War",-51.6921,-57.8589,Falklands War,no coordinates
+t4-fort-mchenry,4,The bombardment of Fort McHenry,39.2632,-76.58,Battle of Baltimore,no coordinates
+t4-gate-pa,4,The Battle of Gate Pā,-37.712,176.162,Tauranga campaign,no coordinates
+t4-glyndwr,4,Owain Glyndŵr is crowned Prince of Wales,52.59,-3.853,Owain Glyndŵr,no coordinates
+t4-golconda,4,Aurangzeb takes Golconda,17.3833,78.4011,Siege of Golconda,no coordinates
+t4-guararapes,4,The Battles of Guararapes,-8.17,-34.95,First Battle of Guararapes,no coordinates
+t4-hippo,4,Augustine dies in besieged Hippo,36.8833,7.75,Siege of Hippo Regius,no coordinates
+t4-hudson-bay,4,Henry Hudson is cast adrift,52,-79.5,Henry Hudson,no coordinates
+t4-jena,4,Napoleon crushes Prussia at Jena,50.95,11.5333,Battle of Jena–Auerstedt,no coordinates
+t4-jingkang,4,The Jurchens sack Kaifeng,34.7972,114.3075,Jingkang incident,no coordinates
+t4-junin,4,The Battle of Junín,-11.0333,-76.1167,Battle of Junín,no coordinates
+t4-kyiv-baptism,4,Volodymyr has Kyiv baptised,50.4547,30.5238,Christianization of Kievan Rus',no coordinates
+t4-la-salle,4,La Salle claims Louisiana for France,29.15,-89.25,"René-Robert Cavelier, Sieur de La Salle",no coordinates
+t4-lagos-1851,4,The British bombard Lagos,6.455,3.3941,Reduction of Lagos,no coordinates
+t4-lanse-aux-meadows,4,Norse explorers camp in North America,51.5958,-55.5331,Norse settlement of North America,no coordinates
+t4-legnano,4,The Lombard League defeats Barbarossa,45.594,8.915,Battle of Legnano,no coordinates
+t4-livingstone-stanley,4,Stanley finds Livingstone,-4.9137,29.6786,Henry Morton Stanley,no coordinates
+t4-locarno,4,The Locarno Treaties,46.1709,8.7995,Locarno Treaties,no coordinates
+t4-lundys-lane,4,The Battle of Lundy’s Lane,43.0897,-79.095,Battle of Lundy's Lane,no coordinates
+t4-magna-carta,4,King John seals Magna Carta,51.4446,-0.5654,Magna Carta,no coordinates
+t4-marconi,4,Marconi receives the first transatlantic radio signal,47.5696,-52.6818,Guglielmo Marconi,no coordinates
+t4-market-garden,4,Operation Market Garden fails at the ‘bridge too far’,51.9775,5.9105,Operation Market Garden,no coordinates
+t4-maychew,4,The Battle of Maychew,12.7833,39.5333,Battle of Maychew,no coordinates
+t4-meerut,4,"Sepoys mutiny, sparking the Indian Rebellion",28.99,77.7,Indian Rebellion of 1857,no coordinates
+t4-mendel,4,Gregor Mendel breeds his peas,49.191,16.5925,Gregor Mendel,no coordinates
+t4-nalanda,4,Nalanda becomes a great Buddhist university,25.1357,85.4434,Nalanda mahavihara,no coordinates
+t4-peace-utrecht,4,The Peace of Utrecht,52.0907,5.1214,Peace of Utrecht,no coordinates
+t4-perry-uraga,4,Commodore Perry’s black ships arrive in Japan,35.24,139.72,Perry Expedition,no coordinates
+t4-portobelo,4,Admiral Vernon takes Porto Bello,9.555,-79.655,Battle of Porto Bello (1739),no coordinates
+t4-portsmouth-1905,4,The Treaty of Portsmouth,43.079,-70.75,Treaty of Portsmouth,no coordinates
+t4-ruapekapeka,4,The Battle of Ruapekapeka,-35.65,174.15,Battle of Ruapekapeka,no coordinates
+t4-shimabara,4,The Shimabara Rebellion,32.6336,130.2547,Shimabara Rebellion,no coordinates
+t4-soweto,4,The Soweto uprising,-26.2383,27.9086,Soweto uprising,no coordinates
+t4-tondibi,4,The Battle of Tondibi,16.7,0.15,Battle of Tondibi,no coordinates
+t4-treaty-nanking,4,China signs the treaty ending the First Opium War,32.085,118.74,Treaty of Nanking,no coordinates
+t4-un-charter,4,The United Nations Charter is signed,37.7793,-122.4193,United Nations Conference on International Organization,no coordinates
+t4-valparaiso-1866,4,Spain bombards Valparaíso,-33.0472,-71.6127,Bombardment of Valparaíso,no coordinates
+t4-white-mountain,4,The Battle of White Mountain,50.0786,14.3197,Battle of White Mountain,no coordinates
+t4-wuchang,4,The Wuchang Uprising,30.5464,114.3026,Wuchang Uprising,no coordinates
+t4-zacatecas,4,The taking of Zacatecas,22.7709,-102.5833,Battle of Zacatecas (1914),no coordinates
+t4-zaragoza,4,The siege of Zaragoza,41.6488,-0.8891,Siege of Zaragoza (1809),no coordinates
+t5-addis-ababa,5,Empress Taytu founds Addis Ababa,9.03,38.74,History of Addis Ababa,no coordinates
+t5-antananarivo,5,The French take Antananarivo (Second Madagascar expedition),-18.91,47.53,Second Madagascar expedition,no coordinates
+t5-apia-cyclone,5,The Apia cyclone wrecks six warships,-13.8333,-171.75,1889 Apia cyclone,no coordinates
+t5-arbroath,5,The Scots tell the pope they will never submit,56.5617,-2.586,Declaration of Arbroath,no coordinates
+t5-balboa,5,Vasco Núñez de Balboa sights the Pacific,8.7,-77.9,Vasco Núñez de Balboa,no coordinates
+t5-banda,5,The Dutch conquer the nutmeg islands,-4.525,129.9,Dutch conquest of the Banda Islands,no coordinates
+t5-batavia,5,The Dutch East India Company builds its capital,-6.1352,106.8133,"Batavia, Dutch East Indies",no coordinates
+t5-benz,5,Karl Benz patents the first motor car,49.4875,8.466,Benz Patent-Motorwagen,no coordinates
+t5-boudica,5,Boudica burns the first Roman capital of Britain,51.8892,0.9042,Boudican revolt,no coordinates
+t5-bounty-mutiny,5,The mutiny on the Bounty,-19.9,-175.1,Mutiny on the Bounty,no coordinates
+t5-cahokia,5,Cahokia’s Monks Mound rises,38.6604,-90.062,Monks Mound,no coordinates
+t5-canudos,5,The War of Canudos: the army destroys a backlands holy city,-9.96,-39.16,War of Canudos,no coordinates
+t5-champaran,5,Gandhi’s first satyagraha in India,26.88,84.5,Champaran Satyagraha,no coordinates
+t5-chillianwala,5,The Battle of Chillianwala: a bloody draw with the Sikhs,32.6667,73.6,Battle of Chillianwala,no coordinates
+t5-comstock,5,The Comstock Lode is discovered,39.3096,-119.6497,Comstock Lode,no coordinates
+t5-copernicus,5,Copernicus puts the Sun at the centre,54.3575,19.6847,Nicolaus Copernicus,no coordinates
+t5-diet-of-worms,5,Martin Luther refuses to recant before the emperor,49.63,8.36,Diet of Worms,no coordinates
+t5-diponegoro,5,The Java War: Prince Diponegoro is seized at peace talks,-7.4797,110.2177,Java War,no coordinates
+t5-dong-da,5,Emperor Quang Trung routs a Qing army,20.99,105.827,Battle of Ngọc Hồi-Đống Đa,no coordinates
+t5-donner,5,The Donner Party: snowbound emigrants turn to cannibalism,39.3236,-120.23,Donner Party,no coordinates
+t5-edict-nantes,5,Henry IV grants toleration to the Huguenots,47.2184,-1.5536,Edict of Nantes,no coordinates
+t5-elbe-day,5,Elbe Day: American and Soviet troops meet,51.5603,13.0072,Elbe Day,no coordinates
+t5-elephant-island,5,Shackleton’s men wait on a rocky island,-61.1333,-55.1167,Imperial Trans-Antarctic Expedition,no coordinates
+t5-eurovision-1956,5,The first Eurovision Song Contest,46.0037,8.9511,Eurovision Song Contest 1956,no coordinates
+t5-eylau,5,"The Battle of Eylau, fought in a snowstorm",54.3864,20.64,Battle of Eylau,no coordinates
+t5-federation,5,Australia becomes a nation,-33.898,151.233,Federation of Australia,no coordinates
+t5-great-heathen-army,5,The Vikings capture York,53.959,-1.0815,Great Heathen Army,no coordinates
+t5-ibn-battuta,5,"Ibn Battuta, a young lawyer, sets out on a 29-year journey",35.7595,-5.834,Ibn Battuta,no coordinates
+t5-inconfidencia,5,The Inconfidência Mineira (Tiradentes),-20.3856,-43.5035,Inconfidência Mineira,no coordinates
+t5-izmail,5,Suvorov storms a Danube fortress,45.35,28.84,Siege of Izmail,no coordinates
+t5-james-brooke,5,"James Brooke, an English adventurer, becomes Rajah of Sarawak",1.5533,110.3592,James Brooke,no coordinates
+t5-jose-marti,5,"José Martí, poet of independence, dies in his first battle",20.3,-76,José Martí,no coordinates
+t5-kandyan,5,The Kandyan Convention: the last Sinhalese kingdom falls,7.2906,80.6337,Kandyan Convention,no coordinates
+t5-kota-bharu,5,The Battle of Kota Bharu: Japan’s first landing of the Pacific War,6.1333,102.25,Battle of Kota Bharu,no coordinates
+t5-long-march-end,5,Mao’s Long March comes to an end,36.9263,108.1717,Long March,no coordinates
+t5-lucy,5,The fossil skeleton “Lucy” is discovered,11.1,40.58,Lucy (hominid),no coordinates
+t5-macartney,5,Britain’s first embassy to the Qianlong Emperor,40.9761,117.9406,Macartney Embassy,no coordinates
+t5-marengo,5,The Battle of Marengo: Napoleon’s narrow victory over the Austrians,44.8975,8.6869,Battle of Marengo,no coordinates
+t5-merv,5,The sack of Merv: the Mongols annihilate a great oasis city,37.6629,62.1922,Mongol invasion of the Khwarazmian Empire,no coordinates
+t5-mormon,5,Brigham Young’s pioneers reach their promised valley,40.7608,-111.891,Mormon pioneers,no coordinates
+t5-newport-rising,5,The Newport Rising (Chartists),51.588,-2.998,Newport Rising,no coordinates
+t5-oka,5,The Oka Crisis: a dispute over a golf course becomes an armed standoff,45.473,-74.088,Oka Crisis,no coordinates
+t5-olduvai,5,Mary Leakey finds “Nutcracker Man”,-2.99,35.35,Paranthropus boisei,no coordinates
+t5-omar-mukhtar,5,"Omar Mukhtar, the “Lion of the Desert”, is hanged",30.755,20.23,Omar al-Mukhtar,no coordinates
+t5-orakau,5,The Battle of Ōrākau: “We will fight on for ever”,-38.0167,175.4,Invasion of the Waikato,no coordinates
+t5-plataea,5,The Battle of Plataea,38.2211,23.2735,Battle of Plataea,no coordinates
+t5-pratapgad,5,Shivaji kills Afzal Khan with tiger claws,17.9372,73.5772,Battle of Pratapgarh,no coordinates
+t5-pt-109,5,John F. Kennedy’s patrol boat PT-109 is cut in two,-8.1,156.88,Patrol torpedo boat PT-109,no coordinates
+t5-pueblo-revolt,5,The Pueblo Revolt drives out the Spanish,35.687,-105.9378,Pueblo Revolt,no coordinates
+t5-queretaro,5,A Habsburg emperor is shot in Mexico,20.5888,-100.3899,Maximilian I of Mexico,no coordinates
+t5-rancagua,5,The Battle of Rancagua (Chilean War of Independence),-34.17,-70.74,Battle of Rancagua,no coordinates
+t5-rani-jhansi,5,"The Rani of Jhansi, the warrior queen of 1857, dies in battle",26.2183,78.1828,"Lakshmibai, Rani of Jhansi",no coordinates
+t5-red-river,5,Louis Riel’s Red River Resistance,49.8875,-97.1316,Red River Rebellion,no coordinates
+t5-riyadh-1902,5,The Battle of Riyadh: the young exile Ibn Saud seizes a mud-brick fort at dawn,24.6312,46.7134,Battle of Riyadh,no coordinates
+t5-rizal,5,José Rizal is shot,14.5826,120.9787,José Rizal,no coordinates
+t5-selma,5,Bloody Sunday on the Selma to Montgomery march,32.4058,-87.0185,Selma to Montgomery marches,no coordinates
+t5-sidi-ferruch,5,France invades Algeria,36.757,2.846,Invasion of Algiers (1830),no coordinates
+t5-siege-busan,5,The Japanese invasion of Korea begins,35.1028,129.0403,Siege of Busanjin,no coordinates
+t5-spartacus,5,The Third Servile War: Spartacus’s gladiators break out of their school,41.0833,14.25,Third Servile War,no coordinates
+t5-sputnik,5,Sputnik 1 is launched,45.92,63.342,Sputnik 1,no coordinates
+t5-taleh,5,Britain bombs the Dervish forts (Somaliland campaign),9.148,48.423,Somaliland campaign (1920),no coordinates
+t5-talikota,5,The Battle of Talikota (fall of Vijayanagara),16.474,76.311,Battle of Talikota,no coordinates
+t5-thaba-bosiu,5,Moshoeshoe defends his mountain fortress,-29.3667,27.6833,Moshoeshoe I,no coordinates
+t5-toulon,5,A young artillery officer named Bonaparte makes his name,43.1242,5.928,Siege of Toulon (1793),no coordinates
+t5-uganda-martyrs,5,The Uganda Martyrs: young Christian converts are burned alive,0.4583,32.6522,Uganda Martyrs,no coordinates
+t5-uganda-railway,5,"The Uganda Railway, the “Lunatic Express”, founds Nairobi as a depot",-1.2864,36.8172,Uganda Railway,no coordinates
+t5-vitoria,5,Wellington captures King Joseph’s baggage train,42.85,-2.67,Battle of Vitoria,no coordinates
+t5-volta,5,Volta builds the first battery,45.8081,9.0852,Voltaic pile,no coordinates
+t5-westphalia,5,The Peace of Westphalia ends the Thirty Years’ War,51.9619,7.6282,Peace of Westphalia,no coordinates
+t5-yara,5,Cuba’s Ten Years’ War begins,20.28,-77.15,Cry of Yara,no coordinates
+t5-yermak,5,"Yermak takes Qashliq, capital of the Khanate of Sibir",58.25,68.35,Yermak Timofeyevich,no coordinates
+t5-zeppelin,5,The first Zeppelin takes off,47.65,9.48,Zeppelin LZ 1,no coordinates
+t6-albazin,6,The siege of Albazin (Qing vs Russian Cossacks),53.383,124.083,Siege of Albazin,no coordinates
+t6-arica,6,Chilean troops storm the Morro of Arica,-18.48,-70.325,Battle of Arica,no coordinates
+t6-atbara,6,The Battle of Atbara: Kitchener storms a Mahdist camp,17.6,34,Battle of Atbara,no coordinates
+t6-bayeux-tapestry,6,The Norman Conquest is embroidered,49.2765,-0.7026,Bayeux Tapestry,no coordinates
+t6-berezina,6,Napoleon’s army escapes across a frozen river,54.3,28.37,Battle of Berezina,no coordinates
+t6-bombona,6,The Battle of Bomboná: Bolívar’s costly victory,1.2,-77.4,Pasto Campaign,no coordinates
+t6-book-of-kells,6,Monks finish the Book of Kells,53.7262,-6.8794,Book of Kells,no coordinates
+t6-bubat,6,The Battle of Bubat: a royal wedding becomes a massacre,-7.55,112.38,Battle of Bubat,no coordinates
+t6-burke-wills,6,Burke and Wills reach the northern coast of Australia,-17.72,140.78,Burke and Wills expedition,no coordinates
+t6-cancha-rayada,6,The Second Battle of Cancha Rayada: a night attack scatters San Martín’s army,-35.4,-71.6,Battle of Cancha Rayada (1818),no coordinates
+t6-carrhae,6,Parthian horse archers destroy Crassus’s legions,36.8636,39.0307,Battle of Carrhae,no coordinates
+t6-caxton,6,William Caxton prints the first book in English,51.2093,3.2247,William Caxton,no coordinates
+t6-centla,6,"A Maya town gives the Spanish twenty women, among them Malinche",18.4,-92.7,La Malinche,no coordinates
+t6-cerro-gordo,6,"The Battle of Cerro Gordo: a young engineer, Robert E. Lee, finds the way round",19.45,-96.63,Battle of Cerro Gordo,no coordinates
+t6-cholula,6,Cortés massacres a holy city,19.0573,-98.3027,Cholula massacre,no coordinates
+t6-clermont,6,Pope Urban II calls for the First Crusade,45.7808,3.0911,Council of Clermont,no coordinates
+t6-cynoscephalae,6,The Battle of Cynoscephalae: the legion beats the phalanx,39.3,22.6,Battle of Cynoscephalae,no coordinates
+t6-gagarin-landing,6,Yuri Gagarin lands after the first human spaceflight,51.2706,45.9972,Vostok 1,no coordinates
+t6-geronimo,6,Geronimo surrenders for the last time,31.6,-109.1,Geronimo,no coordinates
+t6-guadalupe-hidalgo,6,Mexico cedes California to the United States,19.4846,-99.1171,Treaty of Guadalupe Hidalgo,no coordinates
+t6-gundestrup,6,The silver Gundestrup cauldron is buried in a bog,56.8247,9.5583,Gundestrup cauldron,no coordinates
+t6-gura,6,The Battle of Gura (Ethiopian–Egyptian War),14.95,39,Battle of Gura,no coordinates
+t6-huarina,6,Gonzalo Pizarro wins by Lake Titicaca,-16.2,-68.6,Battle of Huarina,no coordinates
+t6-imphal,6,The Battle of Imphal,24.817,93.9368,Battle of Imphal,no coordinates
+t6-isurava,6,Australians hold the Kokoda Track at Isurava,-8.95,147.73,Battle of Isurava,no coordinates
+t6-jao-modo,6,The Kangxi Emperor defeats Galdan,47.7,107.2,Battle of Jao Modo,no coordinates
+t6-kalinga,6,Ashoka conquers Kalinga,20.1926,85.8406,Kalinga War,no coordinates
+t6-kunersdorf,6,The Battle of Kunersdorf: Frederick the Great’s worst defeat,52.35,14.58,Battle of Kunersdorf,no coordinates
+t6-lapita,6,Lapita potters reach the far Pacific,-21.13,164.8,Lapita culture,no coordinates
+t6-longewala,6,The Battle of Longewala: a desert post holds off a tank column,27.52,70.16,Battle of Longewala,no coordinates
+t6-mafeking,6,The siege of Mafeking,-25.865,25.644,Siege of Mafeking,no coordinates
+t6-mappa-mundi,6,"The Hereford Mappa Mundi, the largest surviving medieval world map, is drawn",52.0544,-2.7156,Hereford Mappa Mundi,no coordinates
+t6-mareth,6,Montgomery breaks the Mareth Line,33.6,10.3,Battle of the Mareth Line,no coordinates
+t6-mbwila,6,The Battle of Mbwila: the Portuguese kill the king of Kongo,-7.3,14.6,Battle of Mbwila,no coordinates
+t6-mixton,6,The Mixtón War,21,-103.4,Mixtón War,no coordinates
+t6-montgisard,6,A leper king defeats Saladin,31.9,34.9,Battle of Montgisard,no coordinates
+t6-nahavand,6,The Battle of Nahavand: the Sasanian Empire is broken,34.19,48.37,Battle of Nahavand,no coordinates
+t6-ngasaunggyan,6,The Battle of Ngasaunggyan: Mongol archers fight war elephants,24.4,97.9,Battle of Ngasaunggyan,no coordinates
+t6-ningyuan,6,Portuguese cannon stop Nurhaci,40.6,120.73,Battle of Ningyuan,no coordinates
+t6-nong-sarai,6,The Battle of Nong Sarai (Naresuan’s elephant duel),14.47,99.97,Battle of Nong Sarai,no coordinates
+t6-nsamankow,6,The Battle of Nsamankow: the Asante defeat a British governor,5.6,-0.4,Battle of Nsamankow,no coordinates
+t6-poyang,6,The Battle of Lake Poyang: the largest naval battle of the Middle Ages,29.1,116.3,Battle of Lake Poyang,no coordinates
+t6-rangiriri,6,The Battle of Rangiriri: the British storm a Māori pā,-37.43,175.13,Battle of Rangiriri,no coordinates
+t6-salsu,6,The Battle of Salsu: a Sui invasion army drowns in a river,39.6,125.6,Battle of Salsu,no coordinates
+t6-samugarh,6,The Battle of Samugarh: Aurangzeb defeats his brother Dara Shikoh for the throne,27.1,78,Battle of Samugarh,no coordinates
+t6-sarhu,6,The Battle of Sarhū: Nurhaci’s Manchus rout the Ming,41.9,124.2,Battle of Sarhū,no coordinates
+t6-sarikamish,6,The Battle of Sarikamish: an Ottoman army freezes,40.34,42.58,Battle of Sarikamish,no coordinates
+t6-sufetula,6,The Battle of Sufetula (Arab conquest of North Africa),35.24,9.12,Battle of Sufetula (647),no coordinates
+t6-takashima,6,A typhoon wrecks Kublai Khan’s invasion fleet,33.44,129.75,Mongol invasions of Japan,no coordinates
+t6-tarain-1192,6,Muhammad of Ghor defeats Prithviraj Chauhan,29.8,76.92,Second Battle of Tarain,no coordinates
+t6-taung,6,The ‘Taung Child’ skull is discovered,-27.62,24.65,Taung Child,no coordinates
+t6-tordesillas,6,Spain and Portugal sign the Treaty of Tordesillas,41.5019,-5.0003,Treaty of Tordesillas,no coordinates
+t6-tricamarum,6,The Battle of Tricamarum: Belisarius defeats the Vandals,36.85,9.9,Battle of Tricamarum,no coordinates
+t6-tulip-mania,6,The tulip bubble bursts,52.3874,4.6462,Tulip mania,no coordinates
+t6-ugra,6,Ivan III outstares the Golden Horde,54.6,35.9,Great Stand on the Ugra River,no coordinates
+t6-vinegar-hill,6,The Battle of Vinegar Hill: the United Irishmen make their stand,52.5,-6.55,Battle of Vinegar Hill,no coordinates
+t6-vittorio-veneto,6,The Battle of Vittorio Veneto: Italy’s final victory over Austria-Hungary,45.99,12.3,Battle of Vittorio Veneto,no coordinates
+t6-wayna-daga,6,Ethiopia and Portugal defeat the Adal Sultanate,12.2,37.6,Battle of Wayna Daga,no coordinates
+t6-whitby,6,The Synod of Whitby,54.4885,-0.608,Synod of Whitby,no coordinates
+t6-yungay,6,Chile breaks the Peru–Bolivian Confederation,-9.1393,-77.7445,Battle of Yungay,no coordinates
+t7-acosta-nu,7,The Battle of Acosta Ñu: children fight in Paraguay’s last battles,-25.42,-57.03,Battle of Acosta Ñu,no coordinates
+t7-antikythera,7,Divers recover the Antikythera mechanism,35.889,23.307,Antikythera mechanism,no coordinates
+t7-belovezha,7,Three leaders sign the accords dissolving the USSR,52.62,23.88,Belovezha Accords,no coordinates
+t7-boulcott,7,The Battle of Boulcott’s Farm: a dawn attack on a stockade,-41.2,174.92,Hutt Valley campaign,no coordinates
+t7-campaldino,7,The Battle of Campaldino: a young Dante fights in the cavalry,43.72,11.73,Battle of Campaldino,no coordinates
+t7-chausa,7,The Battle of Chausa (Sher Shah Suri vs Humayun),25.52,83.89,Battle of Chausa,no coordinates
+t7-coatit,7,The Battle of Coatit: Italy beats a Tigrayan army,14.83,39.27,Battle of Coatit,no coordinates
+t7-diaoyu,7,The siege of Diaoyucheng: the Great Khan Möngke dies before its walls,30.0103,106.2919,Siege of Diaoyucheng,no coordinates
+t7-dogali,7,Ras Alula destroys an Italian column,15.6,39.23,Battle of Dogali,no coordinates
+t7-gallabat,7,The Battle of Gallabat: Yohannes IV dies fighting the Mahdists,12.96,36.15,Battle of Gallabat,no coordinates
+t7-gujrat-1849,7,The Battle of Gujrat: the Sikh Empire falls,32.57,74.08,Battle of Gujrat,no coordinates
+t7-gulnabad,7,The Battle of Gulnabad (Hotaki Afghans vs the Safavids),32.62,51.8,Battle of Gulnabad,no coordinates
+t7-gwiju,7,The Battle of Gwiju: Goryeo destroys a Khitan army,40,125.2,Battle of Kuju,no coordinates
+t7-huamachuco,7,The Battle of Huamachuco: Peru’s last stand in the War of the Pacific,-7.81,-78.05,Battle of Huamachuco,no coordinates
+t7-hwangsanbeol,7,The Battle of Hwangsanbeol: Baekje’s last stand,36.19,127.12,Battle of Hwangsanbeol,no coordinates
+t7-jenner,7,Edward Jenner gives the first vaccination,51.6905,-2.459,Edward Jenner,no coordinates
+t7-kannauj,7,The Battle of Kannauj: Humayun loses his empire to Sher Shah Suri,27.05,79.92,Battle of Kannauj,no coordinates
+t7-katamanso,7,"The Battle of Katamanso (Asante vs the British, Danes and Ga)",5.75,-0.1,Katamanso War,no coordinates
+t7-kedukan-bukit,7,"The Kedukan Bukit inscription, the earliest record of Srivijaya",-2.99,104.75,Kedukan Bukit inscription,no coordinates
+t7-khalkhin-gol,7,Zhukov defeats Japan on the Mongolian border,47.7,118.6,Battles of Khalkhin Gol,no coordinates
+t7-lake-mungo,7,Mungo Lady and Mungo Man are buried,-33.73,143.05,Lake Mungo remains,no coordinates
+t7-las-piedras,7,The Battle of Las Piedras: Artigas wins Uruguay’s first victory,-34.73,-56.22,Battle of Las Piedras (1811),no coordinates
+t7-lewis-chessmen,7,"The Lewis chessmen, Norse chess pieces, are buried",58.18,-7.03,Lewis chessmen,no coordinates
+t7-mal-tiempo,7,The Battle of Mal Tiempo: Cuban horsemen charge with machetes,22.2,-80.2,Battle of Mal Tiempo,no coordinates
+t7-mapungubwe,7,The golden rhinoceros is buried at Mapungubwe,-22.1925,29.3897,Golden Rhinoceros of Mapungubwe,no coordinates
+t7-my-son,7,Champa’s kings build a holy valley of temples at Mỹ Sơn,15.764,108.124,Mỹ Sơn,no coordinates
+t7-myriokephalon,7,The Battle of Myriokephalon: Manuel I is ambushed in a mountain pass,38,31,Battle of Myriokephalon,no coordinates
+t7-nag-hammadi,7,Farmers find the Gnostic Gospels in Upper Egypt,26.1,32.35,Nag Hammadi library,no coordinates
+t7-ndondakusuka,7,The Battle of Ndondakusuka: Cetshwayo wins the Zulu succession,-29.2,31.4,Battle of Ndondakusuka,no coordinates
+t7-nechtansmere,7,The Battle of Dun Nechtain: the Picts stop the Northumbrians,56.63,-2.84,Battle of Dun Nechtain,no coordinates
+t7-nerchinsk,7,Russia and Qing China sign their first treaty,51.9798,116.5869,Treaty of Nerchinsk,no coordinates
+t7-numantia,7,Scipio starves out the Celtiberians of Numantia,41.8094,-2.4443,Numantine War,no coordinates
+t7-ohaeawai,7,The Battle of Ōhaeawai: a Māori pā defeats a British assault,-35.36,173.88,Battle of Ōhaeawai,no coordinates
+t7-ramkhamhaeng,7,The Ram Khamhaeng inscription is carved in a new Thai script,17.02,99.7,Ram Khamhaeng Inscription,no coordinates
+t7-ryukyu-1609,7,Satsuma invades the Ryukyu Kingdom,26.217,127.719,Invasion of Ryukyu,no coordinates
+t7-segale,7,"The Battle of Segale: Negus Mikael, father of a deposed emperor, is defeated",9.3,38.9,Battle of Segale,no coordinates
+t7-shaggy-ridge,7,The Battle of Shaggy Ridge (Finisterre Range campaign),-5.9,145.8,Battle of Shaggy Ridge,no coordinates
+t7-tabaruzaka,7,The Battle of Tabaruzaka: conscripts fight samurai in the rain,32.86,130.62,Battle of Tabaruzaka,no coordinates
+t7-tarapaca,7,The Battle of Tarapacá: Peru’s last victory of the War of the Pacific,-19.92,-69.51,Battle of Tarapacá,no coordinates
+t7-tarqui,7,The Battle of Tarqui (Gran Colombia–Peru War),-2.97,-79,Battle of Tarqui,no coordinates
+t7-tel-el-kebir,7,The Battle of Tel el-Kebir,30.56,31.78,Battle of Tell El Kebir,no coordinates
+t7-toro,7,The Battle of Toro: Ferdinand and Isabella secure their crown,41.52,-5.4,Battle of Toro,no coordinates
+t7-toski,7,The Battle of Toski: the Mahdist invasion is stopped,22.3,31.4,Battle of Toski,no coordinates
+t7-tupac-amaru,7,The Andean rebel Túpac Amaru II is executed,-13.5167,-71.9781,Túpac Amaru II,no coordinates
