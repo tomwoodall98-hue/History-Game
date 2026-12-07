@@ -17,6 +17,8 @@ import { parseStats, type DayStats } from './stats';
 import { parseLeaderboard, type Board, type Leaderboard } from './leaderboard';
 import { isClaimProblem, type ClaimProblem } from './username';
 import { MAX_ROUND_SCORE, MAX_SCORE, ROUNDS } from './scoring';
+import { isHintLevel, HINTS_PER_GAME } from './hints';
+import { allowedInPreview } from './site';
 
 export interface StatsConfig {
   /** https://<project>.supabase.co */
@@ -31,6 +33,8 @@ export interface Submission {
   date: string;
   total: number;
   rounds: number[];
+  /** Hints taken in each round, Q1 … Q7 (0–2 each); the round scores already have them taken off. */
+  hints?: number[];
 }
 
 /** A player's entry on the roll, as my_profile() returns it. */
@@ -47,6 +51,8 @@ export interface ServerResult {
   total: number;
   /** Round scores, Q1 … Q7. */
   rounds: number[];
+  /** Hints taken in each round (parseResults fills in 0s for results sent before hints, or a server without them). */
+  hints?: number[];
   /** Players that day, the player included. */
   players: number;
   /** Share of that day's players (0–100) who scored less. */
@@ -72,6 +78,10 @@ export interface StatsService {
 
 const isScore = (v: unknown, max: number): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= max;
 
+/** Seven rounds' hints, 0–2 each, within the game's budget. */
+export const isHintArray = (v: unknown): v is number[] =>
+  Array.isArray(v) && v.length === ROUNDS && v.every(isHintLevel) && v.reduce((a: number, b: number) => a + b, 0) <= HINTS_PER_GAME;
+
 /** Checks my_results()'s reply. A malformed row spoils the lot: better none than wrong ones. */
 export function parseResults(raw: unknown): ServerResult[] | null {
   if (!Array.isArray(raw)) return null;
@@ -84,10 +94,13 @@ export function parseResults(raw: unknown): ServerResult[] | null {
     if (!isScore(r.total, MAX_SCORE)) return null;
     if (!Array.isArray(r.rounds) || r.rounds.length !== ROUNDS || !r.rounds.every((x) => isScore(x, MAX_ROUND_SCORE))) return null;
     if (r.rounds.reduce((a: number, b: number) => a + b, 0) !== r.total) return null;
+    // Hints are optional: older rows, and servers not yet migrated, have none.
+    const hints = r.hints == null ? Array.from({ length: ROUNDS }, () => 0) : r.hints;
+    if (!isHintArray(hints)) return null;
     if (typeof r.players !== 'number' || !Number.isInteger(r.players) || r.players < 1) return null;
     if (typeof r.percentile !== 'number' || !Number.isFinite(r.percentile) || r.percentile < 0 || r.percentile > 100) return null;
     seen.add(r.date);
-    out.push({ date: r.date, total: r.total, rounds: [...r.rounds], players: r.players, percentile: r.percentile });
+    out.push({ date: r.date, total: r.total, rounds: [...r.rounds], hints: [...hints], players: r.players, percentile: r.percentile });
   }
   return out;
 }
@@ -138,9 +151,18 @@ export function isPrivilegedKey(key: string): boolean {
 /** One POST to the REST API: `read` turns the response into a value, and any failure gives `fallback`. */
 export type Caller = <T>(path: string, body: unknown, read: (res: Response) => Promise<T>, fallback: T, headers?: Record<string, string>) => Promise<T>;
 
+export interface CallerOptions {
+  /**
+   * A preview (not the production site, see site.ts): only read-only
+   * functions are called; every write gets its fallback without a request.
+   */
+  readOnly?: boolean;
+}
+
 /** POSTs with a timeout covering the whole exchange, body included. Never throws. */
-export function createCaller(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS): Caller {
+export function createCaller(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS, options: CallerOptions = {}): Caller {
   return async (path, body, read, fallback, headers = {}) => {
+    if (options.readOnly && !allowedInPreview(path)) return fallback;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
@@ -159,20 +181,35 @@ export function createCaller(config: StatsConfig, fetchImpl: typeof fetch = (...
   };
 }
 
-export function createStatsService(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS): StatsService {
-  const call = createCaller(config, fetchImpl, timeoutMs);
+export function createStatsService(
+  config: StatsConfig,
+  fetchImpl: typeof fetch = (...a) => fetch(...a),
+  timeoutMs = TIMEOUT_MS,
+  options: CallerOptions = {},
+): StatsService {
+  const call = createCaller(config, fetchImpl, timeoutMs, options);
+  const insert = (row: Record<string, unknown>) =>
+    call(
+      'daily_results',
+      row,
+      // 409: this player's result for the day is already in. 400 is kept apart:
+      // it is what a server without the hints column says (see below).
+      async (res) => (res.ok || res.status === 409 ? 'ok' : res.status === 400 ? 'bad-request' : 'failed'),
+      'failed' as 'ok' | 'bad-request' | 'failed',
+      // Nothing comes back: anon may insert but never read.
+      { Prefer: 'return=minimal' },
+    );
 
   return {
-    submit: ({ playerId, date, total, rounds }) =>
-      call(
-        'daily_results',
-        { player_id: playerId, puzzle_date: date, total, rounds },
-        // 409: this player's result for the day is already in.
-        async (res) => res.ok || res.status === 409,
-        false,
-        // Nothing comes back: anon may insert but never read.
-        { Prefer: 'return=minimal' },
-      ),
+    submit: async ({ playerId, date, total, rounds, hints }) => {
+      const row = { player_id: playerId, puzzle_date: date, total, rounds };
+      if (!hints) return (await insert(row)) === 'ok';
+      const first = await insert({ ...row, hints });
+      // A database not yet given the hints column (supabase/migrations/2026-12-hints.sql)
+      // refuses the unknown column with a 400: the result still counts without them.
+      if (first === 'bad-request') return (await insert(row)) === 'ok';
+      return first === 'ok';
+    },
     stats: (date, score) =>
       call('rpc/daily_stats', { p_date: date, p_score: score }, async (res) => (res.ok ? parseStats(await res.json()) : null), null),
     profile: (playerId) =>

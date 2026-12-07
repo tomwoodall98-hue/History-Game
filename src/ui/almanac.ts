@@ -23,6 +23,7 @@ import {
   type GuessDot,
 } from '../game/almanac';
 import { ERA_LABELS, ERA_SPANS, REGION_LABELS, type Era, type Region } from '../game/regions';
+import type { HintLevel } from '../game/hints';
 import { formatNumber } from '../game/scoring';
 import { ordinal, shortDay } from '../game/leaderboard';
 import { spreadPlateSVG, trendPlateSVG } from './almanacCharts';
@@ -170,6 +171,7 @@ export class AlmanacPage {
         this.section('The spread of your scores', h('div', { class: 'stats-plate', html: spreadPlateSVG(s) })),
         this.section('Your form', h('div', { class: 'stats-plate', html: trendPlateSVG(s.trend) })),
         this.section('Strengths and weaknesses', this.callouts(s)),
+        this.hintsSection(s),
         this.section(
           'By difficulty',
           this.table('Average points a round by difficulty, Round I easiest', s.byTier, (t: Tier) => `Round ${roman(t)}`),
@@ -265,6 +267,32 @@ export class AlmanacPage {
           ),
         ),
       ),
+    );
+  }
+
+  /** Hints used, and how games and rounds went with and without them. */
+  private hintsSection(s: AlmanacSummary): HTMLElement {
+    const { used, withHints, withoutHints, byHints } = s.hints;
+    if (!used) {
+      return this.section('Hints', h('p', { class: 'almanac-note' }, 'No hints used yet. Every game has three, each costing part of a round’s points.'));
+    }
+    const average = (g: { games: number; average: number | null }) => (g.average == null ? '—' : formatNumber(Math.round(g.average)));
+    const labels: Record<HintLevel, string> = { 0: 'No hints', 1: 'Continent', 2: 'Continent and region' };
+    return this.section(
+      'Hints',
+      h(
+        'dl',
+        { class: 'almanac-headline almanac-hints' },
+        h('div', null, h('dt', null, 'Hints used'), h('dd', null, formatNumber(used), ' ', h('small', null, `in ${plural(withHints.games, 'game')}`))),
+        h('div', null, h('dt', null, 'With hints'), h('dd', null, average(withHints), ' ', h('small', null, `average of ${plural(withHints.games, 'game')}`))),
+        h(
+          'div',
+          null,
+          h('dt', null, 'Without'),
+          h('dd', null, average(withoutHints), ' ', h('small', null, `average of ${plural(withoutHints.games, 'game')}`)),
+        ),
+      ),
+      this.table('Average points a round by hints taken', byHints, (k: HintLevel) => labels[k]),
     );
   }
 

@@ -56,8 +56,13 @@ export interface RoundResult {
   guess: LngLat | null;
   distanceKm: number;
   score: number;
-  /** The same-country floor, when it decided the score. */
+  /** The same-country floor, when it decided the score (before any hint). */
   countryFloor?: number;
+  /**
+   * Hints taken before confirming (1: continent, 2: continent and region);
+   * `score` already has them taken off. Left out when none were.
+   */
+  hints?: number;
 }
 
 export interface Puzzle {
@@ -87,6 +92,11 @@ export interface SavedGame {
   rounds: RoundResult[];
   /** A mark placed but not yet confirmed. */
   pendingGuess: LngLat | null;
+  /**
+   * Hints already taken in the round being played (0–2), kept so a reload
+   * can't take them back. Absent in games saved before hints.
+   */
+  pendingHints?: number;
   finished: boolean;
 }
 

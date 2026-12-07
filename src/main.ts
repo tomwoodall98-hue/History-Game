@@ -23,6 +23,7 @@ import { LocalStore } from './game/storage';
 import { CountryIndex, type CountryLookup } from './game/countries';
 import { createStatsService, statsConfig } from './game/statsApi';
 import { createLeagueService } from './game/leagueApi';
+import { isProductionHost } from './game/site';
 import { joinCodeFromSearch } from './game/leagues';
 import { SummaryCache } from './game/wikipedia';
 import { ReadingList } from './game/reading';
@@ -151,12 +152,17 @@ const loadCountries = (): Promise<CountryLookup | null> =>
       return null;
     }));
 
+// Anywhere but the production site (Netlify deploy previews, localhost…) is a
+// preview: it reads stats and leaderboards but never writes to the database,
+// and shows a banner saying so. See game/site.ts.
+const preview = !isProductionHost(location.hostname);
+
 // Anonymous daily stats (Supabase), if the build was given its URL and
 // publishable key. Without them the game simply has no stats panel.
 const statsCfg = statsConfig(import.meta.env);
-const statsService = statsCfg ? createStatsService(statsCfg) : null;
+const statsService = statsCfg ? createStatsService(statsCfg, undefined, undefined, { readOnly: preview }) : null;
 // Private leagues (supabase/leagues.sql) ride on the same project.
-const leagueService = statsCfg ? createLeagueService(statsCfg) : null;
+const leagueService = statsCfg ? createLeagueService(statsCfg, undefined, undefined, { readOnly: preview }) : null;
 
 
 // "Read more": Wikipedia summaries, fetched only for questions already
@@ -179,7 +185,7 @@ Promise.all([basePromise, questionsPromise])
     document.getElementById('loading')?.classList.add('done');
     // "Your Almanac" reads past games against the whole bank and the schedule.
     const bank = { questions, scheduledIds: (day: string) => scheduledIds(scheduleData as Schedule, day) };
-    const app = new App(root, map, puzzle, store, clock, loadCountries, statsService, summaries, reading, bank, { leagues: leagueService, joinCode });
+    const app = new App(root, map, puzzle, store, clock, loadCountries, statsService, summaries, reading, bank, { leagues: leagueService, joinCode, preview });
     app.start();
     void loadCountries();
     // Handy for debugging in the console.

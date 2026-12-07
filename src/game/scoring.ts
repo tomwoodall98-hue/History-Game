@@ -53,6 +53,18 @@ export function haversineKm(a: LngLat, b: LngLat): number {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+/** The point `km` from `from` on initial bearing `bearingDeg` (great circle), longitude in −180…180. */
+export function destination([lng, lat]: LngLat, km: number, bearingDeg: number): LngLat {
+  const δ = km / EARTH_RADIUS_KM;
+  const θ = toRad(bearingDeg);
+  const φ1 = toRad(lat);
+  const λ1 = toRad(lng);
+  const φ2 = Math.asin(Math.min(1, Math.max(-1, Math.sin(φ1) * Math.cos(δ) + Math.cos(φ1) * Math.sin(δ) * Math.cos(θ))));
+  const λ2 = λ1 + Math.atan2(Math.sin(θ) * Math.sin(δ) * Math.cos(φ1), Math.cos(δ) - Math.sin(φ1) * Math.sin(φ2));
+  const deg = (r: number) => (r * 180) / Math.PI;
+  return [((((deg(λ2) + 540) % 360) + 360) % 360) - 180, deg(φ2)];
+}
+
 export function scoringParams(q: Pick<Question, 'tier' | 'k' | 'bullseyeKm' | 'atSea'>): { k: number; bullseyeKm: number } {
   const d = TIER_DEFAULTS[q.tier];
   return { k: q.k ?? d.k * (q.atSea ? SEA_K_FACTOR : 1), bullseyeKm: q.bullseyeKm ?? d.bullseyeKm };
@@ -136,10 +148,15 @@ export function formatDistance(km: number, units: Units): string {
   return `${v < 10 ? nf1.format(v) : nf0.format(v)} ${units === 'km' ? 'km' : v === 1 ? 'mile' : 'miles'}`;
 }
 
-/** Spoiler-free share line, e.g. "Chronomap #42 — 5,830/7,000 🟩🟩🟨🟩🟧🟨🟥" ("Chronomap #42 · Archive — …" for a past day). */
-export function shareText(puzzle: number, scores: number[], url?: string, archive = false, topPercent: number | null = null): string {
+/**
+ * Spoiler-free share line, e.g. "Chronomap #42 — 5,830/7,000 🟩🟩🟨🟩🟧🟨🟥"
+ * ("Chronomap #42 · Archive — …" for a past day), with "💡×2" after the
+ * total when hints were taken.
+ */
+export function shareText(puzzle: number, scores: number[], url?: string, archive = false, topPercent: number | null = null, hints = 0): string {
   const total = scores.reduce((a, b) => a + b, 0);
   const top = topPercent != null ? ` · Top ${topPercent}%` : '';
-  const line = `Chronomap #${puzzle}${archive ? ' · Archive' : ''} — ${formatNumber(total)}/${formatNumber(MAX_SCORE)} ${scores.map(emojiFor).join('')}${top}`;
+  const bulbs = hints > 0 ? ` 💡×${hints}` : '';
+  const line = `Chronomap #${puzzle}${archive ? ' · Archive' : ''} — ${formatNumber(total)}/${formatNumber(MAX_SCORE)}${bulbs} ${scores.map(emojiFor).join('')}${top}`;
   return url ? `${line}\n${url}` : line;
 }

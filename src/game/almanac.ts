@@ -29,6 +29,7 @@ import { computeStats, type HistoryEntry } from './storage';
 import { BANDS, bandOf, type Rect } from './stats';
 import { MAX_ROUND_SCORE, MAX_SCORE } from './scoring';
 import { ERAS, REGIONS, eraOf, type Era, type Region } from './regions';
+import type { HintLevel } from './hints';
 
 /** A breakdown group needs this many rounds to be called strongest or weakest. */
 export const MIN_CALLOUT_ROUNDS = 5;
@@ -44,6 +45,8 @@ export interface AlmanacRound {
   /** Null when no position was kept (older games, and games known only to the server). */
   guess: LngLat | null;
   distanceKm: number | null;
+  /** Hints taken (0 for every game from before hints, which had none to take). */
+  hints: HintLevel;
 }
 
 export interface AlmanacGame {
@@ -61,6 +64,7 @@ export interface AlmanacGame {
 }
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const hintLevel = (n: number | undefined): HintLevel => (n === 1 || n === 2 ? n : 0);
 const sameScores = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => v === b[i]);
 
 function fromDevice(g: PlayedGame, ids: string[] | null): AlmanacGame {
@@ -72,6 +76,7 @@ function fromDevice(g: PlayedGame, ids: string[] | null): AlmanacGame {
       score,
       guess: known ? r.guess : null,
       distanceKm: known ? r.distanceKm : null,
+      hints: hintLevel(r?.hints),
     };
   });
   return { dateKey: g.dateKey, via: g.via, total: sum(g.scores), rounds, players: null, percentile: null, source: 'device' };
@@ -82,7 +87,7 @@ function fromServer(r: ServerResult, ids: string[] | null): AlmanacGame {
     dateKey: r.date,
     via: 'daily',
     total: r.total,
-    rounds: r.rounds.map((score, i) => ({ questionId: ids?.[i] ?? null, score, guess: null, distanceKm: null })),
+    rounds: r.rounds.map((score, i) => ({ questionId: ids?.[i] ?? null, score, guess: null, distanceKm: null, hints: hintLevel(r.hints?.[i]) })),
     players: r.players,
     percentile: r.percentile,
     source: 'server',
@@ -145,6 +150,18 @@ export interface GuessDot {
   distanceKm: number;
 }
 
+/** How the player has used hints, over the games counted. */
+export interface HintSummary {
+  /** Hints taken. */
+  used: number;
+  /** Games with at least one hint: how many, and their average total (null with none). */
+  withHints: { games: number; average: number | null };
+  /** Games with none. */
+  withoutHints: { games: number; average: number | null };
+  /** Average points a round by hints taken in it: none, the continent, the continent and region. */
+  byHints: Breakdown<HintLevel>[];
+}
+
 export interface AlmanacSummary {
   played: number;
   /** Average total; null with no games. */
@@ -171,6 +188,7 @@ export interface AlmanacSummary {
   unplaced: number;
   /** Rounds whose question isn't known (left out of the era and region breakdowns). */
   unknown: number;
+  hints: HintSummary;
 }
 
 class Tally<K extends string | number> {
@@ -237,6 +255,7 @@ export function summarise(games: AlmanacGame[], questions: ReadonlyMap<string, Q
   const tiers = new Tally<Tier>(TIERS);
   const eras = new Tally<Era>(ERAS);
   const regions = new Tally<Region>(REGIONS);
+  const byHints = new Tally<HintLevel>([0, 1, 2]);
   const guesses: GuessDot[] = [];
   let unplaced = 0;
   let unknown = 0;
@@ -245,6 +264,7 @@ export function summarise(games: AlmanacGame[], questions: ReadonlyMap<string, Q
       const q = r.questionId ? questions.get(r.questionId) : undefined;
       // Q1 … Q7 are tiers 1 … 7, so the tier is known even without the question.
       tiers.add(q?.tier ?? TIERS[i], r.score);
+      byHints.add(r.hints, r.score);
       if (q) {
         eras.add(eraOf(q.year), r.score);
         if (q.region) regions.add(q.region, r.score);
@@ -255,6 +275,9 @@ export function summarise(games: AlmanacGame[], questions: ReadonlyMap<string, Q
     });
   }
   const byEra = eras.rows();
+  const hinted = games.filter((g) => g.rounds.some((r) => r.hints > 0));
+  const unhinted = games.filter((g) => g.rounds.every((r) => r.hints === 0));
+  const group = (gs: AlmanacGame[]) => ({ games: gs.length, average: gs.length ? sum(gs.map((g) => g.total)) / gs.length : null });
   const byRegion = regions.rows().filter((r) => r.rounds > 0);
 
   return {
@@ -274,6 +297,12 @@ export function summarise(games: AlmanacGame[], questions: ReadonlyMap<string, Q
     guesses,
     unplaced,
     unknown,
+    hints: {
+      used: sum(games.flatMap((g) => g.rounds.map((r) => r.hints))),
+      withHints: group(hinted),
+      withoutHints: group(unhinted),
+      byHints: byHints.rows(),
+    },
   };
 }
 

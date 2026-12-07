@@ -66,6 +66,7 @@ class FakeMap {
   getGuess() {
     return this.guess;
   }
+  setHintCircle() {}
   clearMarkers() {
     this.guess = null;
   }

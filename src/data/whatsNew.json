@@ -1,9 +1,15 @@
 {
-  "version": "2026-12-leagues",
-  "showUntil": "2026-12-14",
+  "version": "2026-12-hints",
+  "showUntil": "2026-12-21",
   "heading": "Notice to Explorers",
-  "intro": "A few new instruments have been added to the expedition kit.",
+  "intro": "Hints are the newest instrument in the expedition kit, for the hardest rounds. The others below arrived lately too.",
   "items": [
+    {
+      "id": "hints",
+      "title": "Hints",
+      "description": "Stuck on a round? Take a hint, at a price. The continent (or, for an event at sea, the sea or ocean) costs a quarter of the round’s points; a circle on the globe with the answer somewhere inside it halves them, in all. You have three hints a game, to spend however you like, up to two a round.",
+      "howTo": "While a round is in play, tap “Hint: continent (−25%)” under the event, then “Hint: region (−50%)” for the circle. “Hints left” shows what remains of your three. Hints can’t be taken once you press “Confirm”, and they work in archive games and practice replays too."
+    },
     {
       "id": "leagues",
       "title": "Friend leagues",

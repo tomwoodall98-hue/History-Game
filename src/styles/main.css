@@ -218,6 +218,24 @@ button {
   pointer-events: none;
 }
 
+/* The region hint: a sepia wash, ruled hatching and a ring inked round twice. */
+.hint-wash {
+  fill: rgba(122, 72, 30, 0.1);
+}
+
+.hint-ring {
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.hint-ring-second {
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+
 .marker-inner.pop {
   animation: pop 0.38s cubic-bezier(0.2, 1.5, 0.4, 1) both;
   transform-box: fill-box;
@@ -3296,4 +3314,102 @@ a.ledger-row:focus-visible {
   .whats-new::backdrop {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------- hints --- */
+
+.hints {
+  margin: 6px 0 0;
+}
+
+.hint-text {
+  margin: 0 auto 2px;
+  max-width: 46ch;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.hint-circle-text {
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.hint-bulb {
+  font-style: normal;
+}
+
+.hint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin: 4px 0 0;
+}
+
+.hint-button[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hints-left {
+  font-family: var(--font-caps);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint-note {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.results-hints {
+  margin: -6px 0 10px;
+  font-family: var(--font-caps);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.b-hints {
+  margin-right: 3px;
+  font-size: 12px;
+  letter-spacing: -2px;
+}
+
+@media (max-width: 640px) {
+  .hint-text {
+    font-size: 16px;
+  }
+  .hint-circle-text,
+  .hint-note {
+    font-size: 15px;
+  }
+}
+
+/* ------------------------------------------------- preview banner --- */
+
+/* Anywhere but the production site: a small label, out of the way, that nothing is saved. */
+.preview-banner {
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--safe-top) + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 2px 10px 3px;
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  background: rgba(247, 240, 221, 0.92);
+  color: var(--red);
+  font-family: var(--font-caps);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
 }

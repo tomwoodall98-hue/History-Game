@@ -1,6 +1,6 @@
 -- Chronomap: a player's own daily results, for "Your Almanac".
 --
--- Run daily-stats.sql first (once), then paste this whole file into the
+-- Run daily-stats.sql first (once; it has the hints column this reads), then paste this whole file into the
 -- Supabase SQL Editor and run it. It is safe to run again.
 --
 -- What it sets up:
@@ -20,6 +20,7 @@ create index if not exists daily_results_player on public.daily_results (player_
 
 -- Returns a JSON array, oldest first:
 --   [{"date": "2026-11-06", "total": 4210, "rounds": [900, …] (Q1 … Q7),
+--     "hints": [0, 1, …] or null (results from before hints),
 --     "players": 37, "percentile": 64.86}, …]
 -- where percentile is the share of that day's players (0–100) who scored
 -- less, as daily_stats() works it out. An unknown id gives [].
@@ -36,6 +37,7 @@ as $$
         'date', m.puzzle_date,
         'total', m.total,
         'rounds', to_jsonb(m.rounds),
+        'hints', to_jsonb(m.hints),
         'players', s.players,
         'percentile', round(100.0 * s.below / s.players, 2)
       )

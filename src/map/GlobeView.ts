@@ -19,13 +19,14 @@
 import { geoGraticule, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Topology } from 'topojson-specification';
-import type { Feature, FeatureCollection, MultiLineString } from 'geojson';
+import type { Feature, FeatureCollection, LineString, MultiLineString, Polygon } from 'geojson';
 import { guessMarkerMarkup, sealMarkerMarkup } from './ornaments';
 import { DecorLayer } from './decorLayer';
 import type { Decoration } from './decorations';
 import { MountainLayer } from './mountainLayer';
 import type { Peak } from './mountains';
-import { mulberry32 } from '../game/schedule';
+import { hashSeed, mulberry32 } from '../game/schedule';
+import { destination } from '../game/scoring';
 import { fastView, prepare, preparePolygons, traceLines, tracePolygons, type Prepared, type PreparedPolygon } from './fastOrtho';
 import { CELL_COLS, CELL_DEG, CELL_ROWS, cellBounds, cellId, type GlobeBase } from './globeData';
 import {
@@ -224,6 +225,9 @@ export class GlobeView {
   private dotsG!: SVGGElement;
   private dots: { p: LngLat; el: SVGCircleElement }[] = [];
   private dotHandler: ((index: number) => void) | null = null;
+  /** The region hint's circle: a hatched wash and an inked ring, under everything else. */
+  private hintG!: SVGGElement;
+  private hint: { area: Polygon; strokes: LineString[] } | null = null;
 
   constructor(
     private readonly container: HTMLElement,
@@ -697,6 +701,15 @@ export class GlobeView {
 
   private buildOverlay(): void {
     const ov = this.overlay;
+    // Fine diagonal hatching, ruled like an engraver's shading.
+    const defs = el('defs', {}, ov);
+    const hatch = el('pattern', { id: 'cm-hint-hatch', patternUnits: 'userSpaceOnUse', width: 5, height: 5, patternTransform: 'rotate(-38)' }, defs);
+    el('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: PALETTE.ink, 'stroke-width': 0.8, 'stroke-opacity': 0.38 }, hatch);
+    this.hintG = el('g', { class: 'hint-circle', visibility: 'hidden' }, ov);
+    el('path', { class: 'hint-wash' }, this.hintG);
+    el('path', { class: 'hint-hatch', fill: 'url(#cm-hint-hatch)' }, this.hintG);
+    el('path', { class: 'hint-ring', fill: 'none' }, this.hintG);
+    el('path', { class: 'hint-ring hint-ring-second', fill: 'none' }, this.hintG);
     this.reviewG = el('g', { class: 'review' }, ov);
     this.dotsG = el('g', { class: 'dots' }, ov);
     this.routeShadowEl = el('path', { class: 'route-shadow', fill: 'none' }, ov);
@@ -712,6 +725,14 @@ export class GlobeView {
   }
 
   private updateOverlay(): void {
+    if (this.hint) {
+      const [wash, hatch, ring, second] = Array.from(this.hintG.children) as SVGPathElement[];
+      const area = this.path(this.hint.area) ?? '';
+      wash.setAttribute('d', area);
+      hatch.setAttribute('d', area);
+      ring.setAttribute('d', this.path(this.hint.strokes[0]) ?? '');
+      second.setAttribute('d', this.path(this.hint.strokes[1]) ?? '');
+    }
     this.placeMarker(this.guessEl, this.guess);
     this.placeMarker(this.sealEl, this.answer);
     const d = this.route ? this.routePath(this.route.from, this.route.to, this.route.u) : '';
@@ -1069,6 +1090,52 @@ export class GlobeView {
     this.guess = null;
     this.answer = null;
     this.route = null;
+    this.setHintCircle(null);
+    this.invalidate();
+  }
+
+  /**
+   * Shades the region hint's circle (null: none), beneath the marks: a
+   * hatched wash with a ring inked round it twice by hand. The wobble only
+   * ever bulges outwards, so the ink never cuts inside the true circle and
+   * the answer is always within what is drawn. It is the same each time for
+   * the same circle.
+   */
+  setHintCircle(circle: { centre: LngLat; radiusKm: number } | null): void {
+    if (!circle) {
+      if (!this.hint) return;
+      this.hint = null;
+      this.hintG.setAttribute('visibility', 'hidden');
+      for (const p of Array.from(this.hintG.children)) p.removeAttribute('d');
+      return;
+    }
+    const rand = mulberry32(hashSeed(`${circle.centre.join()}/${circle.radiusKm}`));
+    const n = 144;
+    // One pass of the pen: a few slow wobbles, all outwards (0.3%–2.1% of the radius).
+    const pass = (from: number, to: number): LngLat[] => {
+      const [a, b, c] = [rand(), rand(), rand()].map((x) => x * 2 * Math.PI);
+      const steps = Math.round((n * (to - from)) / 360);
+      return Array.from({ length: steps + 1 }, (_, i) => {
+        const deg = from + ((to - from) * i) / steps;
+        const t = (deg * Math.PI) / 180;
+        const wobble = 0.012 + 0.005 * Math.sin(2 * t + a) + 0.0025 * Math.sin(5 * t + b) + 0.0015 * Math.sin(9 * t + c);
+        return destination(circle.centre, circle.radiusKm * (1 + wobble), deg);
+      });
+    };
+    const outline = pass(0, 360);
+    outline[outline.length - 1] = outline[0];
+    // Clockwise (bearings increasing), so d3 shades the inside, not the rest of the world.
+    const area: Polygon = { type: 'Polygon', coordinates: [outline] };
+    const start = rand() * 360;
+    this.hint = {
+      area,
+      // The first stroke goes round once; the second starts elsewhere and overshoots a little, as a pen does.
+      strokes: [
+        { type: 'LineString', coordinates: outline },
+        { type: 'LineString', coordinates: pass(start, start + 335) },
+      ],
+    };
+    this.hintG.setAttribute('visibility', 'visible');
     this.invalidate();
   }
 

@@ -4,7 +4,7 @@
  * that touches a player's leagues sends their player id, which is what
  * authorises it; nothing here ever receives another player's id.
  */
-import { createCaller, TIMEOUT_MS, type StatsConfig } from './statsApi';
+import { createCaller, TIMEOUT_MS, type CallerOptions, type StatsConfig } from './statsApi';
 import type { Board } from './leaderboard';
 import {
   parseLeagueAction,
@@ -50,8 +50,14 @@ export interface LeagueService {
 
 const UNAVAILABLE: LeagueAction = { ok: false, reason: 'unavailable' };
 
-export function createLeagueService(config: StatsConfig, fetchImpl: typeof fetch = (...a) => fetch(...a), timeoutMs = TIMEOUT_MS): LeagueService {
-  const call = createCaller(config, fetchImpl, timeoutMs);
+export function createLeagueService(
+  config: StatsConfig,
+  fetchImpl: typeof fetch = (...a) => fetch(...a),
+  timeoutMs = TIMEOUT_MS,
+  /** In a preview, only reads go through: founding, joining and managing leagues are refused (see site.ts). */
+  options: CallerOptions = {},
+): LeagueService {
+  const call = createCaller(config, fetchImpl, timeoutMs, options);
   const action = (fn: string, body: Record<string, unknown>) =>
     call(`rpc/${fn}`, body, async (res) => (res.ok ? parseLeagueAction(await res.json()) : UNAVAILABLE), UNAVAILABLE);
 

@@ -292,7 +292,11 @@ test('an empty almanac', () => {
 
 test('the server’s results are checked before use', () => {
   const ok = [server('2026-11-10', S1, 10, 64.5), server('2026-11-11', S2)];
-  assert.deepEqual(parseResults(JSON.parse(JSON.stringify(ok))), ok);
+  const none = [0, 0, 0, 0, 0, 0, 0];
+  // Rows from before hints (or a server without the column) read as no hints taken.
+  assert.deepEqual(parseResults(JSON.parse(JSON.stringify(ok))), ok.map((r) => ({ ...r, hints: none })));
+  assert.deepEqual(parseResults([{ ...ok[0], hints: null }]), [{ ...ok[0], hints: none }]);
+  assert.deepEqual(parseResults([{ ...ok[0], hints: [2, 1, 0, 0, 0, 0, 0] }]), [{ ...ok[0], hints: [2, 1, 0, 0, 0, 0, 0] }]);
   assert.deepEqual(parseResults([]), []);
   for (const bad of [
     null,
@@ -303,6 +307,9 @@ test('the server’s results are checked before use', () => {
     [{ ...ok[0], rounds: [...S1.slice(1), 1001], total: S1.slice(1).reduce((a, b) => a + b, 0) + 1001 }],
     [{ ...ok[0], players: 0 }],
     [{ ...ok[0], percentile: 101 }],
+    [{ ...ok[0], hints: [3, 0, 0, 0, 0, 0, 0] }],
+    [{ ...ok[0], hints: [2, 2, 0, 0, 0, 0, 0] }],
+    [{ ...ok[0], hints: [0, 0, 0] }],
     [ok[0], ok[0]],
   ]) {
     assert.equal(parseResults(bad), null, JSON.stringify(bad)?.slice(0, 80));
