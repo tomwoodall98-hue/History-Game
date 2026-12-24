@@ -94,13 +94,14 @@ function pick(pool: string[], state: TierState, tier: Tier, dateKey: string): st
 
 /**
  * The schedule extended to cover `until`, using the current bank. Days
- * already in the schedule are kept as they are.
+ * already in the schedule are kept as they are, and `oneOff` questions are
+ * never drawn.
  */
 export function extendSchedule(s: Schedule, questions: Question[], until: string): Schedule {
   const total = daysBetween(s.start, until) + 1;
   if (total <= s.days.length) return s;
   const pools = TIERS.map((t) => {
-    const pool = questions.filter((q) => q.tier === t).map((q) => q.id);
+    const pool = questions.filter((q) => q.tier === t && !q.oneOff).map((q) => q.id);
     if (!pool.length) throw new Error(`No questions in tier ${t}`);
     return pool.sort();
   });

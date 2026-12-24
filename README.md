@@ -805,6 +805,14 @@ Questions live in [`src/data/questions.json`](src/data/questions.json):
 | `note`        | One or two sentences. If the location is disputed, use the scholarly consensus and say so here.     |
 | `source`      | The Wikipedia article about the event itself, never the place it happened (see below). **Read more** shows its summary. |
 
+**One-off questions.** An optional `"oneOff": true` marks a question written
+for one special day (such as Christmas Day 2026). It is left out of the pools,
+so `npm run schedule:extend`, with or without `--refresh`, never draws it; put
+its id in that day's row of `src/data/schedule.json` by hand. Do this by the
+day before at the latest, and don't `--refresh` while the special day is still
+more than a day away: that would redraw it with ordinary questions. The day
+counts towards scores, streaks, stats and leaderboards like any other.
+
 **Choosing the source.** Always link the article about the historical event,
 not the place: *Treaty of Versailles*, not *Hall of Mirrors*; *Assassination of
 Mahatma Gandhi*, not *Gandhi Smriti*; *Sinking of the Titanic*, not *Wreck of

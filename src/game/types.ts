@@ -48,6 +48,11 @@ export interface Question {
    * reading" books in Read more.
    */
   topics?: string[];
+  /**
+   * Written for one special day and placed in the schedule by hand: never
+   * drawn into any other day.
+   */
+  oneOff?: boolean;
 }
 
 export interface RoundResult {

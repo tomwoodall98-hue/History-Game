@@ -193,7 +193,7 @@ function sentences(text: string): number {
   return (cleaned.match(/[.!?]['"’”)]*(?=\s+[A-Z'"‘“(]|\s*$)/g) ?? []).length;
 }
 
-const KEYS = ['id', 'event', 'dateDisplay', 'year', 'tier', 'lat', 'lng', 'k', 'bullseyeKm', 'atSea', 'country', 'region', 'note', 'source', 'topics'];
+const KEYS = ['id', 'event', 'dateDisplay', 'year', 'tier', 'lat', 'lng', 'k', 'bullseyeKm', 'atSea', 'country', 'region', 'note', 'source', 'topics', 'oneOff'];
 /** "Further reading" topics (data/reading/topics.json). */
 const READING_TOPICS = resolve(ROOT, 'data/reading/topics.json');
 const topicIds = existsSync(READING_TOPICS)

@@ -11,6 +11,12 @@ for everything; the essentials:
   `src/styles/main.css`. British English in all player-facing text, with
   typographic quotes and apostrophes.
 
+- `"oneOff": true` on a question (`src/data/questions.json`) keeps it out of
+  the pools, so `extendSchedule`/`refreshSchedule` never draw it. Place it by
+  hand in its special day's row of `src/data/schedule.json`; a
+  `schedule:extend -- --refresh` run more than a day before that day would
+  redraw the row.
+
 ## "What's new" announcements
 
 The notice returning players see is data only: `src/data/whatsNew.json`
