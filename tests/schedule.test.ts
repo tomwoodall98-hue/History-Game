@@ -101,3 +101,37 @@ test('refreshing redraws only future days, and brings new questions in', () => {
   const soon = new Set(s.days.slice(keep, keep + cycle).flat().filter((id) => fresh.has(id)));
   assert.equal(soon.size, fresh.size);
 });
+
+const CHRISTMAS = '2026-12-25';
+const CHRISTMAS_IDS = [
+  't1-xmas-nativity', 't2-xmas-william-crowned', 't3-xmas-silent-night', 't4-xmas-christmas-island',
+  't5-xmas-st-nicholas', 't6-xmas-greccio', 't7-xmas-eggnog-riot',
+];
+const oneOffs = new Set(ids(bank.filter((q) => q.oneOff)));
+const oneOffsIn = (days: string[][]) => days.flat().filter((id) => oneOffs.has(id));
+
+test('Christmas Day 2026 (No. 50) plays exactly its seven one-off questions', () => {
+  const puzzle = dailyPuzzle(bank, schedule, CHRISTMAS);
+  assert.equal(puzzle.number, 50);
+  assert.deepEqual(ids(puzzle.questions), CHRISTMAS_IDS);
+  assert.ok(puzzle.questions.every((q) => q.oneOff === true));
+});
+
+test('no other scheduled day contains a one-off question', () => {
+  const christmas = daysBetween(schedule.start, CHRISTMAS);
+  assert.deepEqual(oneOffsIn(schedule.days.filter((_, i) => i !== christmas)), []);
+});
+
+test('extending and refreshing never draw a one-off question', () => {
+  // Far enough for every tier's pool to run out and start again, twice over.
+  const cycle = Math.max(...TIERS.map((t) => bank.filter((q) => q.tier === t).length));
+  const extended = extendSchedule(schedule, bank, addDays(scheduleEnd(schedule), 2 * cycle));
+  assert.deepEqual(oneOffsIn(extended.days.slice(schedule.days.length)), []);
+  // Refreshing after Christmas Day keeps it and draws no one-off into the days that follow.
+  const after = addDays(CHRISTMAS, 1);
+  const refreshed = refreshSchedule(schedule, bank, after);
+  assert.deepEqual(scheduledIds(refreshed, CHRISTMAS), CHRISTMAS_IDS);
+  assert.deepEqual(oneOffsIn(refreshed.days.slice(daysBetween(schedule.start, after))), []);
+  // Even redrawn from launch, the one-offs stay out.
+  assert.deepEqual(oneOffsIn(refreshSchedule(schedule, bank, schedule.start).days), []);
+});
